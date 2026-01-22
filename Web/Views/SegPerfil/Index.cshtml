@@ -1,0 +1,391 @@
+﻿@using Model
+@using Blo
+@model SEG_ROL_USUARIO
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<script type='text/javascript'>
+
+    function AddAdjunto() {
+        $("#myModalAdjuntos").modal("show");
+
+    }
+
+    function AddFirma() {
+        $("#myModalFirmas").modal("show");
+
+    }
+
+    function cambiarcontra() {
+        $("#contrasena").val("");
+        $("#Confirmarcontrasena").val("");
+        $("#btncambiar").hide();
+        $("#cambiarContrasena").show();
+    }
+
+    function ocultar() {
+        $("#contrasena").val("");
+        $("#Confirmarcontrasena").val("");
+        $("#btncambiar").show();
+        $("#cambiarContrasena").hide();
+    }
+
+    function cambiar() {
+        if ($("#contrasena").val() == $("#Confirmarcontrasena").val()) {
+            if ($("#contrasena").val().length >= 5) {
+                if ($("#contrasena").val() != "" && $("#Confirmarcontrasena").val() != "") {
+                    $.ajax({
+                        url: "../SegPerfil/GuardarContrasena",
+                        type: "POST",
+                        data: { contrasena: $("#Confirmarcontrasena").val() },
+                    })
+                        .done(function (data, textStatus, jqXHR) {
+                            $("#contrasena").val("");
+                            $("#Confirmarcontrasena").val("");
+                            $("#btncambiar").show();
+                            $("#cambiarContrasena").hide();
+                            $().toastmessage('showSuccessToast', "Contraseña Guardada");
+                        })
+                        .fail(function (data, textStatus, jqXHR) {
+                            $().toastmessage('showErrorToast', data.mensaje);
+                        });
+                } else {
+                    $().toastmessage('showErrorToast', "Las contraseñas no deben de estar vacías");
+                }
+            }
+            else {
+                $().toastmessage('showErrorToast', "La contraseña debe contener almenos 5 caracteres");
+            }
+        }
+        else {
+            $().toastmessage('showErrorToast', "Las contraseñas deben de coincidir");
+        }
+    }
+
+    $(document).ready(function () {
+
+        $("#cambiarContrasena").hide();
+
+        $("#Archivos").filestyle({
+            buttonName: 'btn-info',
+            buttonText: 'Seleccione un documento'
+        });
+
+        $('#formAdjuntos').formValidation({
+            icon: {
+                valid: 'glyphicon glyphicon-ok',
+                invalid: 'glyphicon glyphicon-remove',
+                validating: 'glyphicon glyphicon-refresh'
+            },
+            fields: {
+                Archivos: {
+                    validators: {
+                        notEmpty: {
+                            message: 'Debe seleccionar un documento'
+                        },
+                        file: {
+                            extension: 'png,jpg,jpeg,gif',
+                            type: 'image/jpeg,image/png,image/gif',
+                            maxSize: 25000000,
+                            message: 'El tamaño del documento no debe superar 25MB y éste debe ser del tipo: .PNG, ,JPEG,.JPG, .GIF'
+                        }
+                    }
+                }
+            } //<<<<<<fin fields>>>>>>>>>>>>>>>>
+        }) //<<<<<formValidation>>>>>>>>>>
+            .on('success.field.fv', function (e, data) {
+                var $parent = data.element.parents('.form-group');
+                $parent.removeClass('has-success');
+                data.element.data('fv.icon').hide();
+            })
+            .on('success.form.fv', function (e) {
+                e.preventDefault();
+
+                var $form = $(e.target);
+                var bv = $form.data('formValidation');
+                var formData = new FormData(e.target);
+
+                $.ajax({
+                    url: $form.attr("action"), type: e.target.method, data: formData,
+                    mimeType: "multipart/form-data",
+                    contentType: false,
+                    cache: false,
+                    processData: false,
+                })
+                    .done(function () {
+                        $("#myModalAdjuntos").modal("hide");
+                        location.reload();
+
+                    })
+                    .fail(function () {
+                        $("#myModalAdjuntos").modal("hide");
+                        $().toastmessage('showErrorToast', "No es posible realizar la transaccion");
+                    });
+
+            });
+
+        //AL CERRAR EL MODAL SE REESTABLECN LOS VALORES
+        $('#myModalAdjuntos').on('hide.bs.modal', function () {
+            $('#formAdjuntos').trigger("reset"); // Resetea los valores de todos campos
+            $("#formAdjuntos").formValidation('resetForm'); // Elimina las clases de validacion
+        });
+
+
+        $("#Firma").filestyle({
+            buttonName: 'btn-info',
+            buttonText: 'Seleccione una Firma'
+        });
+
+        $('#formFirmas').formValidation({
+            icon: {
+                valid: 'glyphicon glyphicon-ok',
+                invalid: 'glyphicon glyphicon-remove',
+                validating: 'glyphicon glyphicon-refresh'
+            },
+            fields: {
+                Firma: {
+                    validators: {
+                        notEmpty: {
+                            message: 'Debe seleccionar una imagen para firma'
+                        },
+                        file: {
+                            extension: 'png,jpg,jpeg,gif',
+                            type: 'image/jpeg,image/png,image/gif',
+                            maxSize: 25000000,
+                            message: 'El tamaño de la firma no debe superar 25MB y éste debe ser del tipo: .PNG, ,JPEG,.JPG, .GIF'
+                        }
+                    }
+                }
+            } //<<<<<<fin fields>>>>>>>>>>>>>>>>
+        }) //<<<<<formValidation>>>>>>>>>>
+            .on('success.field.fv', function (e, data) {
+                var $parent = data.element.parents('.form-group');
+                $parent.removeClass('has-success');
+                data.element.data('fv.icon').hide();
+            })
+            .on('success.form.fv', function (e) {
+                e.preventDefault();
+
+                var $form = $(e.target);
+                var bv = $form.data('formValidation');
+                var formData = new FormData(e.target);
+
+                $.ajax({
+                    url: $form.attr("action"), type: e.target.method, data: formData,
+                    mimeType: "multipart/form-data",
+                    contentType: false,
+                    cache: false,
+                    processData: false,
+                })
+                    .done(function () {
+                        $("#myModalFirmas").modal("hide");
+                        location.reload();
+
+                    })
+                    .fail(function () {
+                        $("#myModalFirmas").modal("hide");
+                        $().toastmessage('showErrorToast', "No es posible Cargar la Firma");
+                    });
+
+            });
+
+        //AL CERRAR EL MODAL SE REESTABLECN LOS VALORES
+        $('#myModalFirmas').on('hide.bs.modal', function () {
+            $('#formFirmas').trigger("reset"); // Resetea los valores de todos campos
+            $("#formFirmas").formValidation('resetForm'); // Elimina las clases de validacion
+        });
+
+    });
+
+
+</script>
+
+<section class="content">
+
+    <div class="row">
+        <div class="col-md-3">
+
+            <!-- Profile Image -->
+            <div class="box box-primary">
+                <div class="box-body box-profile">
+                    <img class="profile-user-img img-responsive img-circle" src="~/SegPerfil/VerFoto" alt="Foto Perfil de Usuario">
+
+                    <h3 class="profile-username text-center">@Session["MyNombre"].ToString().ToUpper()</h3>
+
+                    <p class="text-muted text-center">@Session["MyRol"].ToString().ToUpper()</p>
+
+                    <a href="#" class="btn btn-primary btn-block" onclick="AddAdjunto()" id="btncambiarImagen"><b>Cambiar Imagen</b></a>
+                    <br />
+                    <a href="#" class="btn btn-primary btn-block" onclick="cambiarcontra()" id="btncambiar"><b>Cambiar Contraseña</b></a>
+
+                    <div class="row" id="cambiarContrasena">
+                        <br />
+                        <div class="col-md-12">
+                            <label style="text-align:center">Contraseña</label>
+                            <input type="password" class="form-control" id="contrasena">
+                            <br />
+
+                            <label style="text-align:center">Confirmar Contraseña</label>
+                            <input type="password" class="form-control" id="Confirmarcontrasena">
+                            <br />
+                            <div class="row ">
+                                <div class="col-md-6 text-center">
+
+                                    <button class="btn btn-primary" onclick="cambiar()">Aceptar</button>
+                                </div>
+
+                                <div class="col-md-6 text-center">
+
+                                    <button class="btn btn-default" onclick="ocultar()">Cancelar</button>&nbsp;&nbsp;
+                                </div>
+                            </div>
+
+
+                        </div>
+                    </div>
+
+                    <br />
+                    <img class="profile-user-img img-responsive img-circle" src="~/SegPerfil/VerFirma" alt="Firma de Usuario">
+                    <br />
+                    <a href="#" class="btn btn-primary btn-block" onclick="AddFirma()" id="btncambiarFirma"><b>Cambiar Firma</b></a>
+                </div>
+                <!-- /.box-body -->
+            </div>
+            <!-- /.box -->
+
+        </div>
+        <!-- /.col -->
+        <div class="col-md-9">
+            <div class="box box-primary">
+                <ul class="nav nav-tabs"></ul>
+                <div class="tab-content">
+                    <h3 style="text-align:center">Perfil</h3>
+                    <div class="tab-pane active" id="settings">
+                        <form class="form-horizontal">
+                            <div class="form-group">
+                                <br />
+                                <label for="Name" class="col-sm-2 control-label">Nombre </label>
+
+                                <div class="col-sm-8">
+                                    <input type="email" class="form-control" id="nombre" value="@Model.NOMBRE" disabled>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="inputEmail" class="col-sm-2 control-label">Usuario</label>
+                                <div class="col-sm-8">
+                                    <input type="text" class="form-control" id="correo" value="@Model.USUARIO" disabled>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="inputEmail" class="col-sm-2 control-label">Correo</label>
+                                <div class="col-sm-8">
+                                    <input type="text" class="form-control" id="correo" value="@Model.CORREO" disabled>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="inputEmail" class="col-sm-2 control-label">Estado</label>
+                                <div class="col-sm-8">
+                                    <input type="text" class="form-control" id="correo" value="@Model.ESTADO" disabled>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="inputEmail" class="col-sm-2 control-label">Rol</label>
+                                <div class="col-sm-8">
+                                    <input type="text" class="form-control" id="correo" value="@Model.SEG_ROL.DESCRIPCION" disabled>
+                                </div>
+                            </div>
+
+
+                            <br />
+                        </form>
+                    </div>
+                    <!-- /.tab-pane -->
+                </div>
+                <!-- /.tab-content -->
+            </div>
+            <!-- /.nav-tabs-custom -->
+        </div>
+        <!-- /.col -->
+    </div>
+    <!-- /.row -->
+
+</section>
+
+<!--MODAL ADJUNTAR ARCHIVOS-->
+<div id='myModalAdjuntos' class='modal fade' data-backdrop="static">
+    <div class="modal-dialog">
+        <form id="formAdjuntos" action="/SegPerfil/SaveImagen" enctype="multipart/form-data" method="post">
+
+            <div class="panel panel-primary">
+                <div class="panel-heading">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+                    Cambiar Imagen
+                </div>
+                <div class="panel-body">
+                    <!--ID_Adjuntos es el ID de esta entidad se debe cambiar porque en la vista
+                    principal no pueden existir elementos con el mismo id
+                    para evitar problemas con el envio a nuestro controller se mantiene el name con el nombre original-->
+                    <input id="ID_Adjuntos" type="hidden" name="ID" value="">
+
+                    <div class="row">
+                        <!--INFORMACION GENERAL-->
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <input id="Archivos" type="file" name="Archivos" /><br />
+
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="panel-footer text-right">
+                    <button class="btn btn-default" data-dismiss="modal">@PropertiesBlo.btnCancelar</button>
+                    <input type="submit" id="btnGuardarAdjuntos" value="@PropertiesBlo.btnGuardar" class="btn btn-primary">
+                </div>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+<!--MODAL ADJUNTAR FIRMA-->
+<div id='myModalFirmas' class='modal fade' data-backdrop="static">
+    <div class="modal-dialog">
+        <form id="formFirmas" action="/SegPerfil/Savefirma" enctype="multipart/form-data" method="post">
+
+            <div class="panel panel-primary">
+                <div class="panel-heading">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+                    Cambiar Firma
+                </div>
+                <div class="panel-body">
+                    <!--ID_Adjuntos es el ID de esta entidad se debe cambiar porque en la vista
+                    principal no pueden existir elementos con el mismo id
+                    para evitar problemas con el envio a nuestro controller se mantiene el name con el nombre original-->
+                    <input id="ID_Firmas" type="hidden" name="ID" value="">
+
+                    <div class="row">
+                        <!--INFORMACION GENERAL-->
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <input id="Firma" type="file" name="Firma" /><br />
+
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="panel-footer text-right">
+                    <button class="btn btn-default" data-dismiss="modal">@PropertiesBlo.btnCancelar</button>
+                    <input type="submit" id="btnGuardarFirmas" value="@PropertiesBlo.btnGuardar" class="btn btn-primary">
+                </div>
+            </div>
+
+        </form>
+
+    </div>
+</div>

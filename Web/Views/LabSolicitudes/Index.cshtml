@@ -1,0 +1,399 @@
+﻿@using Blo
+@using Model
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@section Scripts {
+    <script type='text/javascript'>
+
+
+        function ConvertirEnExamen(e) {            
+            window.location.href = "../LabExamenes?id=" + e.data.record.ID_PACIENTE+"&idSol="+e.data.record.ID;
+        }
+
+        $(document).ready(function () {
+
+
+            var grid;
+
+      //      editando = false;
+
+            //PERMITE LLENAR LOS CAMPOS CON SUS CORESPONDIENTES VALORES
+            function Edit(e) {
+
+     //           editando =  true;
+
+                //ID Examen
+                $("#ID").val(e.data.record.ID);
+                //Hospital
+                $("#ID_HOSPITAL").val(e.data.record.ID_HOSPITAL);
+                $("#ID_HOSPITAL").change();
+                //Tipo Muestra
+                $("#ID_TIPO_MUESTRA").val(e.data.record.ID_TIPO_MUESTRA);
+                $("#ID_TIPO_MUESTRA").change();
+                //Cliente
+                $("#ID_CLIENTE").val(e.data.record.ID_CLIENTE);
+                $("#ID_CLIENTE").change();
+                //Colaborador
+                $("#ID_COLABORADOR").val(e.data.record.ID_COLABORADOR);
+                $("#ID_COLABORADOR").change();
+                //Paciente
+                $("#ID_PACIENTE").val(e.data.record.ID_PACIENTE);
+                $("#ID_PACIENTE").change();
+                //Estado
+                $("#ESTADO").val(e.data.record.ESTADO);
+                $("#ESTADO").change();
+                //Descripcion
+                $("#DESCRIPCION").val(e.data.record.DESCRIPCION);
+                //Solicitud REFERENCIA
+                $("#SOLICITUD").val(e.data.record.SOLICITUD);
+                //Estado Colaborador
+                $("#ESTADO_COLABORADOR").val(e.data.record.ESTADO_COLABORADOR);
+                $("#ESTADO_COLABORADOR").change();
+                //Fecha muestra
+                $("#FECHA_MUESTRA").val(formatDate(e.data.record.FECHA_MUESTRA, 'dd/mm/yyyy'));
+                //$("#FECHA_MUESTRA").change();
+
+
+            //    editando = false;
+
+                $("#myModal").modal("show");
+            }
+
+            //REALIZA LA LLAMADA A UN MODAL PARA UN NUEVO REGUISTRO
+            function Add() {
+                $("#ID").val(""); //campos ocultos
+                $("#ID_HOSPITAL").val("");
+                $("#ID_HOSPITAL").change();
+                $("#ID_TIPO_MUESTRA").val("");
+                $("#ID_TIPO_MUESTRA").change();
+                $("#ID_CLIENTE").val("");
+                $("#ID_CLIENTE").change();
+                $("#ID_COLABORADOR").val(0);
+                $("#ID_COLABORADOR").change();
+                $("#ID_PACIENTE").val("");
+                $("#ID_PACIENTE").change();
+                $("#ESTADO").val("");
+                $("#ESTADO").change();
+                $("#DESCRIPCION").val("");
+                $("#SOLICITUD").val("");
+                $("#FECHA_MUESTRA").val("");
+                $("#ESTADO_COLABORADOR").val("");
+                $("#ESTADO_COLABORADOR").change();
+
+                $("#myModal").modal("show");
+            }
+
+            //EVENTO PARA ELIMINAR UN REGISTRO
+            function Remove(e) {
+                bootbox.confirm("@PropertiesBlo.msgConfirmacion", function (result) {
+                    if (result) {
+                        $.ajax({ url: "../LabSolicitudes/Remove", type: "POST", data: { id: e.data.record.ID } })
+                            .done(function (data, textStatus, jqXHR) {
+                                grid.reload();
+                                Mensajes(data.mensaje);
+                            })
+                            .fail(function (data, textStatus, jqXHR) {
+                                $().toastmessage('showErrorToast', "@PropertiesBlo.msgFallo");
+                            });
+                    }
+                });
+            }
+
+
+            //AQUI SE ESTABLACEN LAS PROPIEDADES Y EVENTOS DEL GRID
+            grid = $("#gridSolicitudes").grid({
+                uiLibrary: "bootstrap",                
+                minWidth: 600,
+                columns: [
+                    { field: "SOLICITUD", title: "Referencia", sortable: true },
+                    { field: "FECHA_MUESTRA", title: "Fecha", type: 'date', format: 'dd/mm/yyyy', width: 90, sortable: true  },
+                    { field: "HOSPITAL", title: "Hospital", sortable: true },
+                    { field: "TIPO_MUESTRA", title: "Tipo de Muestra", sortable: true },
+                    { field: "CLIENTE", title: "Médico" , sortable: true },
+                    { field: "DESCRIPCION", title: "Indicaciones" },
+                    { field: "ESTADO", title: "Estado", sortable: true },
+                    { field: "COLABORADOR", title: "Colaborador", sortable: true },
+                    { field: "ESTADO_COLABORADOR", title: "Estado del Colaborador", sortable: true },
+                    //{ title: "", field: "CREAR_EXAMEN", width: 42, type: "icon", icon: "glyphicon-plus btn btn-success btn-xs", tooltip: "Crear Examen", events: { "click": ConvertirEnExamen } },
+                    { title: "", field: "Edit", width: 42, type: "icon", icon: "glyphicon-pencil btn btn-default btn-xs", tooltip: "Editar", events: { "click": Edit } },
+                    { title: "", field: "Delete", width: 42, type: "icon", icon: "glyphicon-trash btn btn-danger btn-xs", tooltip: "Eliminar", events: { "click": Remove } }
+                ],
+                pager: { enable: true, limit: 10, sizes: [5, 10, 20, 100] }
+            });
+            
+            grid.reload();
+
+
+
+            //EVENTOS DE BOTONES
+            $("#btnAgregarSolicitudes").on("click", Add);
+            $("#btnGuardarSolicitudes").on("click", function () {
+                bootbox.confirm("@PropertiesBlo.msgConfirmacion", function (result) {
+                    if (result)
+                        $("#formSolicitudes").submit();
+                });
+            });
+
+            //VALIDACIONES DEL FORMULARIO
+            $('#formSolicitudes').formValidation({
+                icon: {
+                    valid: 'glyphicon glyphicon-ok',
+                    invalid: 'glyphicon glyphicon-remove',
+                    validating: 'glyphicon glyphicon-refresh'
+                },
+                fields: {
+                    ID_CLIENTE: {
+                        validators: {
+                            notEmpty: {
+                                message: '@PropertiesBlo.msgRequerido'
+                            }
+                        }
+                    },
+                    ID_HOSPITAL: {
+                        validators: {
+                            notEmpty: {
+                                message: '@PropertiesBlo.msgRequerido'
+                            }
+                        }
+                    },
+                    FECHA_MUESTRA: {
+                        validators: {
+                            notEmpty: {
+                                message: '@PropertiesBlo.msgRequerido'
+                            }
+                        }
+                    },
+                    ID_TIPO_MUESTRA: {
+                        validators: {
+                            notEmpty: {
+                                message: '@PropertiesBlo.msgRequerido'
+                            }
+                        }
+                    },
+                    DESCRIPCION: {
+                        validators: {
+                            notEmpty: {
+                                message: '@PropertiesBlo.msgRequerido'
+                            }
+                        }
+                    }
+                }
+            })
+
+                //<<<<<FormValidation - Inicio de eventos de validacion>>>>>>>>>>
+                .on('success.field.fv', function (e, data) {
+                    var $parent = data.element.parents('.form-group');
+                    $parent.removeClass('has-success');
+                    data.element.data('fv.icon').hide();
+                })
+                .on('success.form.fv', function (e) {
+                    e.preventDefault();
+
+                    var $form = $(e.target);
+                    var bv = $form.data('formValidation');
+
+                        //Envio de datos
+                        $.ajax({ url: $form.attr('action'), type: "POST", data: $("#formSolicitudes").serialize() })
+                            .done(function (data, textStatus, jqXHR) {
+                                $("#myModal").modal("hide");
+                                Mensajes(data.mensaje);
+                                grid.reload();
+                            })
+                            .fail(function (data, textStatus, jqXHR) {
+                                $("#myModal").modal("hide");
+                                $().toastmessage('showErrorToast', "@PropertiesBlo.msgFallo");
+                            });
+                });
+
+
+            //AL CERRAR EL MODAL SE REESTABLECN LOS VALORES
+            $('#myModal').on('hide.bs.modal', function () {
+                $('#formSolicitudes').trigger("reset"); // Resetea los valores de todos campos
+                $("#formSolicitudes").formValidation('resetForm'); // Elimina las clases de validacion
+            })
+
+             //Anular ENTER en etiquetas input
+            $('textarea').keypress(function (e) {
+                if (e.which == 13) {
+                    return false;
+                }
+            })
+
+        //Asignacion de Select2 a una clase CSS
+            //$(".select2-single").select2({
+            //    language: "es",
+            //    width: '100%'
+            //});
+
+            //AGREGAR MAS HOSPITALES //EVENTOS DE BOTONES
+            //REALIZA LA LLAMADA A UN MODAL PARA UN NUEVO REGISTRO
+            function AddHospital() {
+                $("#myModalHospital").modal("show");
+            }
+
+            $("#btnAgregarHospital").on("click", AddHospital);
+
+
+
+         });
+    </script>
+}
+
+<!-- Content Header (Page header) -->
+<section class="content-header">
+    <h1>
+        SOLICITUDES
+        <small>RECEPCIÓN</small>
+    </h1>
+</section>
+
+
+<!-- Main content -->
+<section class="content" style="padding-top:0; padding-bottom:0; ">
+    <div class="box box-primary" style="margin-bottom:0; ">
+        <div class="box-body">
+
+            <div class="row">
+                <div class="col-md-3">
+                    <button type="button" id="btnAgregarSolicitudes" class="btn btn-primary pull-left"><span class='glyphicon glyphicon-plus'></span>@PropertiesBlo.btnNuevo</button>
+                </div>
+            </div>
+            <div class="table-responsive" style="overflow-y: hidden; ">
+                @*Definicion de tabla y origen da datos (Metodo del controller)*@
+                <table id="gridSolicitudes" data-source="@Url.Action("GetSolicitudes")"></table>
+            </div>
+        </div>
+    </div><!-- /.box -->
+</section><!-- /.content -->
+<!--MODAL-->
+<div id='myModal' class='modal fade custom-width in' data-backdrop="static">
+    <div class="modal-dialog" style="width :50%">
+        <form id="formSolicitudes" action="/LabSolicitudes/Save" method="post">
+
+            <div class="panel panel-primary">
+                <div class="panel-heading">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">x</button>
+                    Solicitud
+                </div>
+                <div class="panel-body">
+                    <input id="ID" type="hidden" name="ID" value="">
+                    @*<input id="ID_PACIENTE" type="hidden" name="ID_PACIENTE" value="@ViewBag.ID_PACIENTE">*@
+
+
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label for="ID_TIPO_MUESTRA">Tipo de Muestra:</label>
+                                <select id=ID_TIPO_MUESTRA name=ID_TIPO_MUESTRA class="form-control select2-single">
+                                    <option value="">Seleccione ...</option>
+                                    @foreach (PAT_TIPO_MUESTRA item in (List<PAT_TIPO_MUESTRA>)ViewBag.tipoMuestras)
+                                    {
+                                        <option value=@item.ID>@item.NOMBRE</option>
+                                    }
+                                </select>
+                            </div>
+                            
+                            @if (Session["MyRol"].ToString() != "Cliente")
+                            {
+                                <div class="form-group">
+                                    <label for="ID_HOSPITAL">Hospital:</label>
+
+                                    <select id=ID_HOSPITAL name=ID_HOSPITAL class="form-control select2-single">
+                                        <option value="0">SIN ASIGNAR HOSPITAL</option>
+                                        @foreach (ADM_HOSPITALES item in (List<ADM_HOSPITALES>)ViewBag.hospitales)
+                                        {
+                                            <option value=@item.ID>@item.NOMBRE</option>
+                                        }
+                                    </select>
+                                </div>
+                                @*<div class="form-group">
+                                    <label for="ID_PACIENTE">Paciente:</label>
+                                    <select id=ID_PACIENTE name=ID_PACIENTE class="form-control select2-single">
+                                        <option value="34172">SIN ASIGNAR PACIENTE</option>
+                                        @foreach (PAT_PACIENTES item in (List<PAT_PACIENTES>)ViewBag.pacientes)
+                                        {
+                                            <option value=@item.ID>@item.NOMBRE</option>
+                                        }
+                                    </select>
+                                </div>*@
+                                <div class="form-group">
+                                    <label for="ID_CLIENTE">Médico Remitente:</label>
+                                    <select id=ID_CLIENTE name=ID_CLIENTE class="form-control select2-single">
+                                        <option value="">Seleccione ...</option>
+                                        @foreach (ADM_CLIENTES item in (List<ADM_CLIENTES>)ViewBag.clientes)
+                                        {
+                                            <option value=@item.ID>@item.NOMBRE</option>
+                                        }
+                                    </select>
+                                </div>
+                                @*<div class="form-group">
+                                    <label for="ESTADO">Estado:</label>
+                                    <select id=ESTADO name=ESTADO class="form-control select2-single">
+                                        <option value="">Seleccione ...</option>
+                                        <option value="CREADO">CREADO</option>
+                                        <option value="ASIGNADO">ASIGNADO</option>
+                                        <option value="ANULADO">ANULADO</option>
+                                        <option value="COMPLETADO">COMPLETADO</option>
+                                    </select>
+                                </div>*@
+                            }
+                            @*@if (Session["MyRol"].ToString() != "Cliente")
+        {*@
+                            @*<div class="form-group">
+            <label for="ID_COLABORADOR">Colaborador:</label>
+            <select id=ID_COLABORADOR name=ID_COLABORADOR class="form-control select2-single">
+                <option value="">Seleccione ...</option>
+                @foreach (ADM_COLABORADORES item in (List<ADM_COLABORADORES>)ViewBag.colaboradores)
+                {
+                    <option value=@item.ID>@item.DESCRIPCION</option>
+                }
+            </select>
+        </div>*@
+
+
+
+
+
+                            @*<div class="form-group">
+            <label for="ESTADO_COLABORADOR">Seguimiento:</label>
+            <select id=ESTADO_COLABORADOR name=ESTADO_COLABORADOR class="form-control select2-single">
+                <option value="">Seleccione ...</option>
+                <option value="ASIGNADO">ASIGNADO</option>
+                <option value="RUTA">EN RUTA</option>
+                <option value="COMPLETADO">COMPLETADO</option>
+            </select>
+        </div>*@
+                            @*}*@
+                        @*</div>
+                        <div class="col-md-6">*@                          
+
+                            <div class="form-group">
+                                <label for="DESCRIPCION">Descripción y detalles:</label>
+                                <textarea class="form-control " id="DESCRIPCION" name="DESCRIPCION" type="text" rows="5" maxlength="8000"> </textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="SOLICITUD">Referencia:</label>
+                                <input class="form-control " id="SOLICITUD" name="SOLICITUD" readonly type="text"> 
+                            </div>    
+                            <div class="form-group">
+                                <label for="FECHA_MUESTRA">Fecha Muestra:</label>
+                                <input class="form-control dpicker" id="FECHA_MUESTRA" name="FECHA_MUESTRA" type="text">
+                            </div>
+
+                        </div>
+                    </div>                   
+
+                    
+                </div>
+                <div class="panel-footer text-right">
+                    @*<input id="ESTADO" type="hidden" name="ESTADO">*@
+
+                    <button class="btn btn-default" data-dismiss="modal">@PropertiesBlo.btnCancelar</button>
+                    <input type="button" id="btnGuardarSolicitudes" value="@PropertiesBlo.btnGuardar" class="btn btn-primary">
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

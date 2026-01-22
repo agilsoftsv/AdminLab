@@ -1,0 +1,54 @@
+
+=========================== 2025-09-19 11:06:33,458 =========================== 
+=============================================================================== 
+System.InvalidOperationException: La secuencia no contiene elementos
+   en System.Linq.Enumerable.First[TSource](IEnumerable`1 source)
+   en Web.Controllers.Laboratorio.LabSolicitudesController.Save(PAT_SOLICITUD data) en C:\Users\jos_a\Source\Repos\ORGANIZACION\LabPatologico\Web\Controllers\Laboratorio\LabSolicitudesController.cs:línea 189
+
+
+=========================== 2025-09-19 11:12:24,333 =========================== 
+=============================================================================== 
+System.InvalidOperationException: La secuencia no contiene elementos
+   en System.Linq.Enumerable.First[TSource](IEnumerable`1 source)
+   en Web.Controllers.Laboratorio.LabSolicitudesController.Save(PAT_SOLICITUD data) en C:\Users\jos_a\Source\Repos\ORGANIZACION\LabPatologico\Web\Controllers\Laboratorio\LabSolicitudesController.cs:línea 189
+
+
+=========================== 2025-09-19 11:24:19,834 =========================== 
+=============================================================================== 
+System.Exception: Hospital genérico 'GEN-HOSPITAL' no está registrado.
+   en Web.Controllers.Laboratorio.LabSolicitudesController.Save(PAT_SOLICITUD data) en C:\Users\jos_a\Source\Repos\ORGANIZACION\LabPatologico\Web\Controllers\Laboratorio\LabSolicitudesController.cs:línea 194
+
+
+=========================== 2025-09-19 16:29:35,692 =========================== 
+=============================================================================== 
+System.Transactions.TransactionAbortedException: Se anuló la transacción. ---> System.TimeoutException: Tiempo de espera de la transacción
+   --- Fin del seguimiento de la pila de la excepción interna ---
+   en System.Transactions.TransactionStateAborted.CreateAbortingClone(InternalTransaction tx)
+   en System.Transactions.DependentTransaction..ctor(IsolationLevel isoLevel, InternalTransaction internalTransaction, Boolean blocking)
+   en System.Transactions.Transaction.DependentClone(DependentCloneOption cloneOption)
+   en System.Transactions.TransactionScope.SetCurrent(Transaction newCurrent)
+   en System.Transactions.TransactionScope.PushScope()
+   en System.Transactions.TransactionScope..ctor(TransactionScopeOption scopeOption, TransactionScopeAsyncFlowOption asyncFlowOption)
+   en Blo.GenericBlo`1.Save(T entity) en C:\Users\jos_a\Source\Repos\ORGANIZACION\LabPatologico\Blo\GenericBlo.cs:línea 301
+   en View.Controllers.Seguridad.SegRolUsuarioController.Save(SEG_ROL_USUARIO data, Int32[] ID_CLIENTE, Int32[] ID_HOSPITAL) en C:\Users\jos_a\Source\Repos\ORGANIZACION\LabPatologico\Web\Controllers\Seguridad\SegRolUsuarioController.cs:línea 180
+
+
+=========================== 2025-09-19 18:36:58,300 =========================== 
+=============================================================================== 
+Error validando permisos para el metodo SAVE: System.Exception: No tiene permiso para: AGREGAR
+   en Dao.GenericDao`1.ValidarSave(Int64 id) en C:\Users\jos_a\Source\Repos\ORGANIZACION\LabPatologico\Dao\GenericDao.cs:línea 528
+
+
+=========================== 2025-09-19 18:36:58,368 =========================== 
+=============================================================================== 
+System.Exception: No tiene permiso para: AGREGAR
+   en Dao.GenericDao`1.ValidarSave(Int64 id) en C:\Users\jos_a\Source\Repos\ORGANIZACION\LabPatologico\Dao\GenericDao.cs:línea 535
+   en Blo.GenericBlo`1.ValidarSave(Int64 id) en C:\Users\jos_a\Source\Repos\ORGANIZACION\LabPatologico\Blo\GenericBlo.cs:línea 326
+
+
+=========================== 2025-09-19 18:36:58,428 =========================== 
+=============================================================================== 
+System.Exception: No tiene permiso para: AGREGAR
+   en Blo.GenericBlo`1.ValidarSave(Int64 id) en C:\Users\jos_a\Source\Repos\ORGANIZACION\LabPatologico\Blo\GenericBlo.cs:línea 332
+   en Web.Controllers.Laboratorio.LabSolicitudesController.Save(PAT_SOLICITUD data) en C:\Users\jos_a\Source\Repos\ORGANIZACION\LabPatologico\Web\Controllers\Laboratorio\LabSolicitudesController.cs:línea 145
+

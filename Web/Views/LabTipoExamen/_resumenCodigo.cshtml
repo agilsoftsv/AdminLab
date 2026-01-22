@@ -1,0 +1,61 @@
+﻿@using Model
+
+@model  VIEW_EXAMENES
+@{
+    Layout = null;
+}
+
+<div class="row">
+   <br />
+    <div class='col-md-4'>
+        <div class="form-group">
+            <label>Código:</label>
+            <input class="form-control " value="@Model.CODIGO" readonly type="text" maxlength="15">
+        </div>        
+        
+    </div>
+    <div class='col-md-8'>
+        <div class="form-group">
+            <label>Estudio:</label>
+            <input class="form-control " value="@Model.EXAMEN" readonly  type="text" maxlength="500" />
+        </div>              
+        
+    </div>
+</div>
+
+<div class="row">
+    <div class='col-md-8'>
+        <div class="form-group">
+            <label>Muestra:</label>
+            <input class="form-control " value="@Model.MUESTRA" type="text" readonly maxlength="500" />
+        </div>
+    </div>      
+    <div class='col-md-4'>
+        <div class="form-group">
+            <label>Creado:</label>
+            <input class="form-control " value="@Model.CREADO_EN.Date.ToString("dd/MM/yyyy")" type="text" readonly maxlength="10" />
+        </div>
+    </div>      
+</div>
+    <div class="row">
+    <div class='col-md-8'>
+        <div class="form-group">
+            <label>Médico:</label>
+            <input class="form-control " value="@Model.CLIENTE" type="text" readonly maxlength="250" />
+        </div>
+    </div>
+    <div class='col-md-4'>
+        <div class="form-group">
+            <label>Estado:</label>
+            <input class="form-control " value="@Model.ESTADO_EXAMEN" type="text" readonly maxlength="250" />
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class='col-md-12'>
+        <div class="form-group">
+            <label>Paciente:</label>
+            <input class="form-control " value="@Model.PACIENTE" readonly type="text" maxlength="15">
+        </div>
+    </div>
+</div>

@@ -1,0 +1,252 @@
+@using Blo
+@using Model
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@section Scripts {
+<script src="~/Content/plugins/EditorHTML/ckeditor.js"></script>
+    <script type='text/javascript'>
+        $(document).ready(function () {
+           var grid;
+
+             //PERMITE LLENAR LOS CAMPOS CON SUS CORESPONDIENTES VALORES
+             function Edit(e) {
+                 $("#ID").val(e.data.record.ID);
+                 $("#ID_EXAMEN").val(e.data.record.ID_EXAMEN);
+                $("#NOMBRE_PLANTILLA").val(e.data.record.NOMBRE_PLANTILLA);
+                $("#TIPO_PLANTILLA").val(e.data.record.TIPO_PLANTILLA);
+
+                 CKEDITOR.instances.PLANTILLA.setData(e.data.record.PLANTILLA);
+
+                $("#myModal").modal("show");
+             }
+
+             //REALIZA LA LLAMADA A UN MODAL PARA UN NUEVO REGUISTRO
+             function Add() {
+                 $("#ID").val(""); //campos ocultos
+                  CKEDITOR.instances.PLANTILLA.setData("");
+                  $("#NOMBRE_PLANTILLA").val("");                  
+                  $("#PLANTILLA").val("");                  
+                  $("#ID_EXAMEN").val(0);
+                  $("#ID_EXAMEN").change();
+                  $("#TIPO_PLANTILLA").val("");
+                  $("#TIPO_PLANTILLA").change();
+                $("#myModal").modal("show");
+             }
+
+             //EVENTO PARA ELIMINAR UN REGISTRO
+             function Remove(e) {
+                bootbox.confirm("@PropertiesBlo.msgConfirmacion", function (result) {
+                    if (result) {
+                        $.ajax({ url: "../LabExamenPlantilla/Remove",type:"POST", data: { id: e.data.record.ID } })
+                        .done(function (data, textStatus, jqXHR) {
+                            grid.reload();
+                            Mensajes(data.mensaje);
+                        })
+                        .fail(function (data, textStatus, jqXHR) {
+                            $().toastmessage('showErrorToast', "@PropertiesBlo.msgFallo");
+                        });
+                    }
+                });
+             }
+
+             //AQUI SE ESTABLACEN LAS PROPIEDADES Y EVENTOS DEL GRID
+             grid = $("#gridExamenPlantilla").grid({
+                uiLibrary: "bootstrap",
+                minWidth: 600,
+                columns: [
+                   { field:"NOMBRE_PLANTILLA",title:"Nombre Plantilla",sortable: true },
+                   { field: "EXAMEN", title: "Tipo Examen" },
+                   { field: "TIPO_PLANTILLA", title: "Tipo Plantilla", sortable: true },
+                   //{ field: "PLANTILLA", title: "Contenido", sortable: true },
+                    { title: "", field: "Edit", width: 42, type: "icon", icon: "glyphicon-pencil btn btn-default btn-xs", tooltip: "Editar", events: { "click": Edit } },
+                    { title: "", field: "Delete", width: 42, type: "icon", icon: "glyphicon-trash btn btn-danger btn-xs", tooltip: "Eliminar", events: { "click": Remove } }
+                ],
+                pager: { enable: true, limit: 10, sizes: [5, 10, 20,100] }
+             });
+
+             //EVENTO QUE PERMITE BUSCAR POR TODOS LOS CAMPOS
+             function Search() {
+                 grid.reload({ page: 1, searchString: $("#txtBuscar").val() });
+             }
+
+             $('#txtBuscar').keypress(function (e) {
+                 if (e.which == 13) {
+                     Search();
+                 }
+             });
+
+             //EVENTOS DE BOTONES
+             $("#btnAgregarExamenPlantilla").on("click", Add);
+             $("#btnBuscar").on("click", Search);
+
+             //VALIDACIONES DEL FORMULARIO
+             $('#formExamenPlantilla').formValidation({
+                   icon: {
+                       valid: 'glyphicon glyphicon-ok',
+                       invalid: 'glyphicon glyphicon-remove',
+                       validating: 'glyphicon glyphicon-refresh'
+                   },
+                   fields: {
+                       NOMBRE_PLANTILLA: {
+                           validators: {
+                               notEmpty: {
+                                       message: '@PropertiesBlo.msgRequerido'
+                                    }
+                           }
+                    },
+                       ID_EXAMEN: {
+                           validators: {
+                               notEmpty: {
+                                       message: '@PropertiesBlo.msgRequerido'
+                                    }
+                           }
+                       },
+                       TIPO_PLANTILLA: {
+                           validators: {
+                               notEmpty: {
+                                       message: '@PropertiesBlo.msgRequerido'
+                               }
+                           }
+                       },
+                       PLANTILLA: {
+                           validators: {
+                               notEmpty: {
+                                       message: '@PropertiesBlo.msgRequerido'
+                                    }
+                           }
+                       },
+
+                }
+             })
+
+             //<<<<<FormValidation - Inicio de eventos de validacion>>>>>>>>>>
+             .on('success.field.fv', function (e, data) {
+               var $parent = data.element.parents('.form-group');
+               $parent.removeClass('has-success');
+               data.element.data('fv.icon').hide();
+             })
+             .on('success.form.fv', function (e) {
+               e.preventDefault();
+               var $form = $(e.target);
+               var bv = $form.data('formValidation');
+
+
+               for (instance in CKEDITOR.instances) {
+                   CKEDITOR.instances[instance].updateElement();
+               }
+
+
+               //Envio de datos
+               $.ajax({ url: $form.attr('action'), type: "POST", data: $form.serialize() })
+                   .done(function (data, textStatus, jqXHR) {
+                       $("#myModal").modal("hide");
+                       Mensajes(data.mensaje);
+             
+                       grid.reload();
+                   })
+                   .fail(function (data, textStatus, jqXHR) {
+                       $("#myModal").modal("hide");
+                       $().toastmessage('showErrorToast', "@PropertiesBlo.msgFallo");
+                   });
+               });
+
+             //AL CERRAR EL MODAL SE REESTABLECN LOS VALORES
+             $('#myModal').on('hide.bs.modal', function () {
+                   $('#formExamenPlantilla').trigger("reset"); // Resetea los valores de todos campos
+                   $("#formExamenPlantilla").formValidation('resetForm'); // Elimina las clases de validacion
+             })
+         });
+     </script>
+}
+
+<!-- Content Header (Page header) -->
+<section class="content-header">
+   <h1>
+   PLANTILLAS EXAMEN
+       <small>LABORATORIO</small>
+   </h1>
+</section>
+
+
+<!-- Main content -->
+<section class="content" style="padding-top:0; padding-bottom:0; ">
+   <div class="box box-primary" style="margin-bottom:0; ">
+       <div class="box-body">
+           
+            <div class="row">
+                <div class="col-md-3">
+                    <button type="button" id="btnAgregarExamenPlantilla" class="btn btn-primary pull-left"><span class='glyphicon glyphicon-plus'></span>@PropertiesBlo.btnNuevo</button>
+                </div>
+                <div class="col-md-9 ">
+                    <div class="input-group pull-right">
+                        <input type="text" id="txtBuscar" class="form-control" placeholder="Buscar ...">
+                        <span class="input-group-btn">
+                            <button type="submit" id="btnBuscar" class="btn btn-primary"><span class='glyphicon glyphicon glyphicon-search'></span></button>
+                        </span>
+                    </div>
+                </div>
+            </div>
+           <div class="table-responsive" style="overflow-y: hidden; ">
+               @*Definicion de tabla y origen da datos (Metodo del controller)*@
+               <table id="gridExamenPlantilla" data-source="@Url.Action("GetExamenesPlantillas")"></table>
+           </div>
+       </div>
+   </div><!-- /.box -->
+</section><!-- /.content -->
+
+
+<!--MODAL-->
+<div id='myModal' class='modal fade' data-backdrop="static">
+   <div class="modal-dialog" style="width:60%;">
+       <form id="formExamenPlantilla" action="/LabExamenPlantilla/Save" method="post">
+
+           <div class="panel panel-primary">
+               <div class="panel-heading">
+                   <button type="button"class="close" data-dismiss="modal" aria-hidden="true">x</button>
+                   Plantilla para Examen
+               </div>
+               <div class="panel-body">
+                   <input id="ID" type="hidden" name="ID" value="">
+                   
+                       <div class="form-group">
+                           <label for="NOMBRE">Nombre:</label>
+                           <input class="form-control " id="NOMBRE_PLANTILLA" name="NOMBRE_PLANTILLA" type="text" maxlength="500" />
+                       </div>
+                   
+                   
+                           <div class="form-group">
+                               <select id="ID_EXAMEN" name="ID_EXAMEN" class="form-control">
+                                   <option value="0">Seleccione</option>
+                                   @foreach (var item in (List<PAT_TIPO_EXAMEN>)ViewBag.tipoExamen)
+                                   {
+                                       <option value=@item.ID>@item.NOMBRE</option>
+                                   }
+                               </select>
+                           </div>
+                   
+                           <div class="form-group">
+                               <select id="TIPO_PLANTILLA" name="TIPO_PLANTILLA" class="form-control">
+                                   <option value="">Seleccione</option>
+                                   <option value="MICROSCOPICO">MICROSCOPICO</option>
+                                   <option value="MACROSCOPICO">MACROSCOPICO</option>
+                                   <option value="DIAGNOSTICO">DIAGNOSTICO</option>
+
+                               </select>
+                           </div>
+                       
+                       <div class="form-group" id="divPlantDiag">
+                           <label for="PLANTILLA">Plantilla:</label>
+                           <textarea id="PLANTILLA" name="PLANTILLA" class="ckeditor"></textarea>
+                       </div>
+
+                   </div>
+                 <div class="panel-footer text-right">
+                       <button class="btn btn-default" data-dismiss="modal">@PropertiesBlo.btnCancelar</button>
+                       <input type="submit" id="btnGuardarExamenPlantilla" value="@PropertiesBlo.btnGuardar" class="btn btn-primary">
+                 </div>
+              </div>
+       </form>
+   </div>
+</div>

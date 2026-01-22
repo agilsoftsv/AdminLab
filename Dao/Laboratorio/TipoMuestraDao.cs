@@ -1,0 +1,14 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using Model;
+
+namespace Dao.Laboratorio
+{
+    public class TipoMuestraDao : GenericDao<PAT_TIPO_MUESTRA>, ITipoMuestraDao
+    {
+        
+    }
+}

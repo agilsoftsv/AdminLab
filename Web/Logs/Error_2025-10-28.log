@@ -1,0 +1,371 @@
+
+=========================== 2025-10-28 04:27:02,331 =========================== 
+=============================================================================== 
+Microsoft.Reporting.WebForms.LocalProcessingException: Se ha producido un error durante el procesamiento local de informes. ---> Microsoft.Reporting.DefinitionInvalidException: La definición del informe 'C:\Users\jos_a\Source\Repos\ORGANIZACION\LabPatologico\Web\Reportes\rptResultadoExamen.rdlc' no es válida. ---> Microsoft.ReportingServices.ReportProcessing.ReportPublishingException: La expresión BackgroundImageValue del objeto ‘ReportSection0’ de tipo sección de informe hace referencia al campo ‘IMG_FONDO’. Las expresiones de elementos de informe solo pueden hacer referencia a campos en el ámbito del conjunto de datos actual o, si están dentro de un agregado, en el ámbito de conjunto de datos. Los nombres de los campos deben estar deletreados correctamente.
+   en Microsoft.ReportingServices.ReportPublishing.ReportPublishing.InternalCreateIntermediateFormat(Stream definitionStream, String& description, String& language, ParameterInfoCollection& parameters, DataSourceInfoCollection& dataSources, DataSetInfoCollection& sharedDataSetReferences, UserLocationFlags& userReferenceLocation, ArrayList& dataSetsName, Boolean& hasExternalImages, Boolean& hasHyperlinks, Byte[]& dataSetsHash)
+   en Microsoft.ReportingServices.ReportProcessing.ReportProcessing.CompileOdpReport(PublishingContext reportPublishingContext, PublishingErrorContext errorContext, String& reportDescription, String& reportLanguage, ParameterInfoCollection& parameters, DataSourceInfoCollection& dataSources, DataSetInfoCollection& sharedDataSetReferences, UserLocationFlags& userReferenceLocation, ArrayList& dataSetsName, Boolean& hasExternalImages, Boolean& hasHyperlinks, Byte[]& dataSetsHash)
+   en Microsoft.ReportingServices.ReportProcessing.ReportProcessing.CreateIntermediateFormat(PublishingContext reportPublishingContext)
+   en Microsoft.Reporting.ReportCompiler.CompileReport(ICatalogItemContext context, Byte[] reportDefinition, Boolean generateExpressionHostWithRefusedPermissions, ControlSnapshot& snapshot)
+   --- Fin del seguimiento de la pila de la excepción interna ---
+   en Microsoft.Reporting.ReportCompiler.CompileReport(ICatalogItemContext context, Byte[] reportDefinition, Boolean generateExpressionHostWithRefusedPermissions, ControlSnapshot& snapshot)
+   en Microsoft.Reporting.LocalService.GetCompiledReport(PreviewItemContext itemContext, Boolean rebuild, ControlSnapshot& snapshot)
+   en Microsoft.Reporting.LocalService.CompileReport()
+   en Microsoft.Reporting.WebForms.LocalReport.EnsureExecutionSession()
+   --- Fin del seguimiento de la pila de la excepción interna ---
+   en Microsoft.Reporting.WebForms.LocalReport.EnsureExecutionSession()
+   en Microsoft.Reporting.WebForms.LocalReport.InternalRender(String format, Boolean allowInternalRenderers, String deviceInfo, PageCountMode pageCountMode, CreateAndRegisterStream createStreamCallback, Warning[]& warnings)
+   en Microsoft.Reporting.WebForms.LocalReport.InternalRender(String format, Boolean allowInternalRenderers, String deviceInfo, PageCountMode pageCountMode, String& mimeType, String& encoding, String& fileNameExtension, String[]& streams, Warning[]& warnings)
+   en Microsoft.Reporting.WebForms.LocalReport.Render(String format, String deviceInfo, PageCountMode pageCountMode, String& mimeType, String& encoding, String& fileNameExtension, String[]& streams, Warning[]& warnings)
+   en Microsoft.Reporting.WebForms.Report.Render(String format, String deviceInfo)
+   en Web.Controllers.BaseController.ImprimirPDF(ReportViewer reporte, String nombre) en C:\Users\jos_a\Source\Repos\ORGANIZACION\LabPatologico\Web\Controllers\BaseController.cs:línea 469
+
+
+=========================== 2025-10-28 04:27:02,421 =========================== 
+=============================================================================== 
+System.ArgumentException: Error al imprimir en PDF el Reporte: rptResultadoExamen
+   en Web.Controllers.BaseController.ImprimirPDF(ReportViewer reporte, String nombre) en C:\Users\jos_a\Source\Repos\ORGANIZACION\LabPatologico\Web\Controllers\BaseController.cs:línea 475
+   en Web.Controllers.BaseController.LoadReport(String nombre, String formato, Boolean conImagenes, List`1 parametros, IEnumerable`1 query, String nombreDataSet, IEnumerable`1 query2, String nombreDataSet2, IEnumerable`1 query3, String nombreDataSet3, IEnumerable`1 query4, String nombreDataSet4, IEnumerable`1 query5, String nombreDataSet5) en C:\Users\jos_a\Source\Repos\ORGANIZACION\LabPatologico\Web\Controllers\BaseController.cs:línea 436
+
+
+=========================== 2025-10-28 04:27:02,472 =========================== 
+=============================================================================== 
+System.ArgumentException: Error al cargar el Reporte: rptResultadoExamen
+   en Web.Controllers.BaseController.LoadReport(String nombre, String formato, Boolean conImagenes, List`1 parametros, IEnumerable`1 query, String nombreDataSet, IEnumerable`1 query2, String nombreDataSet2, IEnumerable`1 query3, String nombreDataSet3, IEnumerable`1 query4, String nombreDataSet4, IEnumerable`1 query5, String nombreDataSet5) en C:\Users\jos_a\Source\Repos\ORGANIZACION\LabPatologico\Web\Controllers\BaseController.cs:línea 451
+   en View.Controllers.Laboratorio.LabExamenesDiagnosticoController.Reporte(Int64 id) en C:\Users\jos_a\Source\Repos\ORGANIZACION\LabPatologico\Web\Controllers\Laboratorio\LabExamenesDiagnosticoController.cs:línea 199
+
+
+=========================== 2025-10-28 04:27:55,197 =========================== 
+=============================================================================== 
+Microsoft.Reporting.WebForms.LocalProcessingException: Se ha producido un error durante el procesamiento local de informes. ---> Microsoft.Reporting.DefinitionInvalidException: La definición del informe 'C:\Users\jos_a\Source\Repos\ORGANIZACION\LabPatologico\Web\Reportes\rptResultadoExamen.rdlc' no es válida. ---> Microsoft.ReportingServices.ReportProcessing.ReportPublishingException: La expresión BackgroundImageValue del objeto ‘ReportSection0’ de tipo sección de informe hace referencia al campo ‘IMG_FONDO’. Las expresiones de elementos de informe solo pueden hacer referencia a campos en el ámbito del conjunto de datos actual o, si están dentro de un agregado, en el ámbito de conjunto de datos. Los nombres de los campos deben estar deletreados correctamente.
+   en Microsoft.ReportingServices.ReportPublishing.ReportPublishing.InternalCreateIntermediateFormat(Stream definitionStream, String& description, String& language, ParameterInfoCollection& parameters, DataSourceInfoCollection& dataSources, DataSetInfoCollection& sharedDataSetReferences, UserLocationFlags& userReferenceLocation, ArrayList& dataSetsName, Boolean& hasExternalImages, Boolean& hasHyperlinks, Byte[]& dataSetsHash)
+   en Microsoft.ReportingServices.ReportProcessing.ReportProcessing.CompileOdpReport(PublishingContext reportPublishingContext, PublishingErrorContext errorContext, String& reportDescription, String& reportLanguage, ParameterInfoCollection& parameters, DataSourceInfoCollection& dataSources, DataSetInfoCollection& sharedDataSetReferences, UserLocationFlags& userReferenceLocation, ArrayList& dataSetsName, Boolean& hasExternalImages, Boolean& hasHyperlinks, Byte[]& dataSetsHash)
+   en Microsoft.ReportingServices.ReportProcessing.ReportProcessing.CreateIntermediateFormat(PublishingContext reportPublishingContext)
+   en Microsoft.Reporting.ReportCompiler.CompileReport(ICatalogItemContext context, Byte[] reportDefinition, Boolean generateExpressionHostWithRefusedPermissions, ControlSnapshot& snapshot)
+   --- Fin del seguimiento de la pila de la excepción interna ---
+   en Microsoft.Reporting.ReportCompiler.CompileReport(ICatalogItemContext context, Byte[] reportDefinition, Boolean generateExpressionHostWithRefusedPermissions, ControlSnapshot& snapshot)
+   en Microsoft.Reporting.LocalService.GetCompiledReport(PreviewItemContext itemContext, Boolean rebuild, ControlSnapshot& snapshot)
+   en Microsoft.Reporting.LocalService.CompileReport()
+   en Microsoft.Reporting.WebForms.LocalReport.EnsureExecutionSession()
+   --- Fin del seguimiento de la pila de la excepción interna ---
+   en Microsoft.Reporting.WebForms.LocalReport.EnsureExecutionSession()
+   en Microsoft.Reporting.WebForms.LocalReport.InternalRender(String format, Boolean allowInternalRenderers, String deviceInfo, PageCountMode pageCountMode, CreateAndRegisterStream createStreamCallback, Warning[]& warnings)
+   en Microsoft.Reporting.WebForms.LocalReport.InternalRender(String format, Boolean allowInternalRenderers, String deviceInfo, PageCountMode pageCountMode, String& mimeType, String& encoding, String& fileNameExtension, String[]& streams, Warning[]& warnings)
+   en Microsoft.Reporting.WebForms.LocalReport.Render(String format, String deviceInfo, PageCountMode pageCountMode, String& mimeType, String& encoding, String& fileNameExtension, String[]& streams, Warning[]& warnings)
+   en Microsoft.Reporting.WebForms.Report.Render(String format, String deviceInfo)
+   en Web.Controllers.BaseController.ImprimirPDF(ReportViewer reporte, String nombre) en C:\Users\jos_a\Source\Repos\ORGANIZACION\LabPatologico\Web\Controllers\BaseController.cs:línea 469
+
+
+=========================== 2025-10-28 04:27:55,244 =========================== 
+=============================================================================== 
+System.ArgumentException: Error al imprimir en PDF el Reporte: rptResultadoExamen
+   en Web.Controllers.BaseController.ImprimirPDF(ReportViewer reporte, String nombre) en C:\Users\jos_a\Source\Repos\ORGANIZACION\LabPatologico\Web\Controllers\BaseController.cs:línea 475
+   en Web.Controllers.BaseController.LoadReport(String nombre, String formato, Boolean conImagenes, List`1 parametros, IEnumerable`1 query, String nombreDataSet, IEnumerable`1 query2, String nombreDataSet2, IEnumerable`1 query3, String nombreDataSet3, IEnumerable`1 query4, String nombreDataSet4, IEnumerable`1 query5, String nombreDataSet5) en C:\Users\jos_a\Source\Repos\ORGANIZACION\LabPatologico\Web\Controllers\BaseController.cs:línea 436
+
+
+=========================== 2025-10-28 04:31:00,152 =========================== 
+=============================================================================== 
+System.ArgumentException: Error al cargar el Reporte: rptResultadoExamen
+   en Web.Controllers.BaseController.LoadReport(String nombre, String formato, Boolean conImagenes, List`1 parametros, IEnumerable`1 query, String nombreDataSet, IEnumerable`1 query2, String nombreDataSet2, IEnumerable`1 query3, String nombreDataSet3, IEnumerable`1 query4, String nombreDataSet4, IEnumerable`1 query5, String nombreDataSet5) en C:\Users\jos_a\Source\Repos\ORGANIZACION\LabPatologico\Web\Controllers\BaseController.cs:línea 451
+   en View.Controllers.Laboratorio.LabExamenesDiagnosticoController.Reporte(Int64 id) en C:\Users\jos_a\Source\Repos\ORGANIZACION\LabPatologico\Web\Controllers\Laboratorio\LabExamenesDiagnosticoController.cs:línea 199
+
+
+=========================== 2025-10-28 04:33:18,759 =========================== 
+=============================================================================== 
+Microsoft.Reporting.WebForms.LocalProcessingException: Se ha producido un error durante el procesamiento local de informes. ---> Microsoft.Reporting.DefinitionInvalidException: La definición del informe 'C:\Users\jos_a\Source\Repos\ORGANIZACION\LabPatologico\Web\Reportes\rptResultadoExamen.rdlc' no es válida. ---> Microsoft.ReportingServices.ReportProcessing.ReportPublishingException: La expresión BackgroundImageValue del objeto ‘ReportSection0’ de tipo sección de informe hace referencia al campo ‘IMG_FONDO’. Las expresiones de elementos de informe solo pueden hacer referencia a campos en el ámbito del conjunto de datos actual o, si están dentro de un agregado, en el ámbito de conjunto de datos. Los nombres de los campos deben estar deletreados correctamente.
+   en Microsoft.ReportingServices.ReportPublishing.ReportPublishing.InternalCreateIntermediateFormat(Stream definitionStream, String& description, String& language, ParameterInfoCollection& parameters, DataSourceInfoCollection& dataSources, DataSetInfoCollection& sharedDataSetReferences, UserLocationFlags& userReferenceLocation, ArrayList& dataSetsName, Boolean& hasExternalImages, Boolean& hasHyperlinks, Byte[]& dataSetsHash)
+   en Microsoft.ReportingServices.ReportProcessing.ReportProcessing.CompileOdpReport(PublishingContext reportPublishingContext, PublishingErrorContext errorContext, String& reportDescription, String& reportLanguage, ParameterInfoCollection& parameters, DataSourceInfoCollection& dataSources, DataSetInfoCollection& sharedDataSetReferences, UserLocationFlags& userReferenceLocation, ArrayList& dataSetsName, Boolean& hasExternalImages, Boolean& hasHyperlinks, Byte[]& dataSetsHash)
+   en Microsoft.ReportingServices.ReportProcessing.ReportProcessing.CreateIntermediateFormat(PublishingContext reportPublishingContext)
+   en Microsoft.Reporting.ReportCompiler.CompileReport(ICatalogItemContext context, Byte[] reportDefinition, Boolean generateExpressionHostWithRefusedPermissions, ControlSnapshot& snapshot)
+   --- Fin del seguimiento de la pila de la excepción interna ---
+   en Microsoft.Reporting.ReportCompiler.CompileReport(ICatalogItemContext context, Byte[] reportDefinition, Boolean generateExpressionHostWithRefusedPermissions, ControlSnapshot& snapshot)
+   en Microsoft.Reporting.LocalService.GetCompiledReport(PreviewItemContext itemContext, Boolean rebuild, ControlSnapshot& snapshot)
+   en Microsoft.Reporting.LocalService.CompileReport()
+   en Microsoft.Reporting.WebForms.LocalReport.EnsureExecutionSession()
+   --- Fin del seguimiento de la pila de la excepción interna ---
+   en Microsoft.Reporting.WebForms.LocalReport.EnsureExecutionSession()
+   en Microsoft.Reporting.WebForms.LocalReport.InternalRender(String format, Boolean allowInternalRenderers, String deviceInfo, PageCountMode pageCountMode, CreateAndRegisterStream createStreamCallback, Warning[]& warnings)
+   en Microsoft.Reporting.WebForms.LocalReport.InternalRender(String format, Boolean allowInternalRenderers, String deviceInfo, PageCountMode pageCountMode, String& mimeType, String& encoding, String& fileNameExtension, String[]& streams, Warning[]& warnings)
+   en Microsoft.Reporting.WebForms.LocalReport.Render(String format, String deviceInfo, PageCountMode pageCountMode, String& mimeType, String& encoding, String& fileNameExtension, String[]& streams, Warning[]& warnings)
+   en Microsoft.Reporting.WebForms.Report.Render(String format, String deviceInfo)
+   en Web.Controllers.BaseController.ImprimirPDF(ReportViewer reporte, String nombre) en C:\Users\jos_a\Source\Repos\ORGANIZACION\LabPatologico\Web\Controllers\BaseController.cs:línea 469
+
+
+=========================== 2025-10-28 04:33:18,871 =========================== 
+=============================================================================== 
+System.ArgumentException: Error al imprimir en PDF el Reporte: rptResultadoExamen
+   en Web.Controllers.BaseController.ImprimirPDF(ReportViewer reporte, String nombre) en C:\Users\jos_a\Source\Repos\ORGANIZACION\LabPatologico\Web\Controllers\BaseController.cs:línea 475
+   en Web.Controllers.BaseController.LoadReport(String nombre, String formato, Boolean conImagenes, List`1 parametros, IEnumerable`1 query, String nombreDataSet, IEnumerable`1 query2, String nombreDataSet2, IEnumerable`1 query3, String nombreDataSet3, IEnumerable`1 query4, String nombreDataSet4, IEnumerable`1 query5, String nombreDataSet5) en C:\Users\jos_a\Source\Repos\ORGANIZACION\LabPatologico\Web\Controllers\BaseController.cs:línea 436
+
+
+=========================== 2025-10-28 04:33:18,928 =========================== 
+=============================================================================== 
+System.ArgumentException: Error al cargar el Reporte: rptResultadoExamen
+   en Web.Controllers.BaseController.LoadReport(String nombre, String formato, Boolean conImagenes, List`1 parametros, IEnumerable`1 query, String nombreDataSet, IEnumerable`1 query2, String nombreDataSet2, IEnumerable`1 query3, String nombreDataSet3, IEnumerable`1 query4, String nombreDataSet4, IEnumerable`1 query5, String nombreDataSet5) en C:\Users\jos_a\Source\Repos\ORGANIZACION\LabPatologico\Web\Controllers\BaseController.cs:línea 451
+   en View.Controllers.Laboratorio.LabExamenesDiagnosticoController.Reporte(Int64 id) en C:\Users\jos_a\Source\Repos\ORGANIZACION\LabPatologico\Web\Controllers\Laboratorio\LabExamenesDiagnosticoController.cs:línea 160
+
+
+=========================== 2025-10-28 08:14:45,007 =========================== 
+=============================================================================== 
+Microsoft.Reporting.WebForms.LocalProcessingException: Se ha producido un error durante el procesamiento local de informes. ---> Microsoft.Reporting.DefinitionInvalidException: La definición del informe 'C:\Users\jos_a\Source\Repos\ORGANIZACION\LabPatologico\Web\Reportes\rptResultadoExamen.rdlc' no es válida. ---> Microsoft.ReportingServices.ReportProcessing.ReportPublishingException: La expresión BackgroundImageValue del objeto ‘ReportSection0’ de tipo sección de informe hace referencia al campo ‘IMG_FONDO’. Las expresiones de elementos de informe solo pueden hacer referencia a campos en el ámbito del conjunto de datos actual o, si están dentro de un agregado, en el ámbito de conjunto de datos. Los nombres de los campos deben estar deletreados correctamente.
+   en Microsoft.ReportingServices.ReportPublishing.ReportPublishing.InternalCreateIntermediateFormat(Stream definitionStream, String& description, String& language, ParameterInfoCollection& parameters, DataSourceInfoCollection& dataSources, DataSetInfoCollection& sharedDataSetReferences, UserLocationFlags& userReferenceLocation, ArrayList& dataSetsName, Boolean& hasExternalImages, Boolean& hasHyperlinks, Byte[]& dataSetsHash)
+   en Microsoft.ReportingServices.ReportProcessing.ReportProcessing.CompileOdpReport(PublishingContext reportPublishingContext, PublishingErrorContext errorContext, String& reportDescription, String& reportLanguage, ParameterInfoCollection& parameters, DataSourceInfoCollection& dataSources, DataSetInfoCollection& sharedDataSetReferences, UserLocationFlags& userReferenceLocation, ArrayList& dataSetsName, Boolean& hasExternalImages, Boolean& hasHyperlinks, Byte[]& dataSetsHash)
+   en Microsoft.ReportingServices.ReportProcessing.ReportProcessing.CreateIntermediateFormat(PublishingContext reportPublishingContext)
+   en Microsoft.Reporting.ReportCompiler.CompileReport(ICatalogItemContext context, Byte[] reportDefinition, Boolean generateExpressionHostWithRefusedPermissions, ControlSnapshot& snapshot)
+   --- Fin del seguimiento de la pila de la excepción interna ---
+   en Microsoft.Reporting.ReportCompiler.CompileReport(ICatalogItemContext context, Byte[] reportDefinition, Boolean generateExpressionHostWithRefusedPermissions, ControlSnapshot& snapshot)
+   en Microsoft.Reporting.LocalService.GetCompiledReport(PreviewItemContext itemContext, Boolean rebuild, ControlSnapshot& snapshot)
+   en Microsoft.Reporting.LocalService.CompileReport()
+   en Microsoft.Reporting.WebForms.LocalReport.EnsureExecutionSession()
+   --- Fin del seguimiento de la pila de la excepción interna ---
+   en Microsoft.Reporting.WebForms.LocalReport.EnsureExecutionSession()
+   en Microsoft.Reporting.WebForms.LocalReport.InternalRender(String format, Boolean allowInternalRenderers, String deviceInfo, PageCountMode pageCountMode, CreateAndRegisterStream createStreamCallback, Warning[]& warnings)
+   en Microsoft.Reporting.WebForms.LocalReport.InternalRender(String format, Boolean allowInternalRenderers, String deviceInfo, PageCountMode pageCountMode, String& mimeType, String& encoding, String& fileNameExtension, String[]& streams, Warning[]& warnings)
+   en Microsoft.Reporting.WebForms.LocalReport.Render(String format, String deviceInfo, PageCountMode pageCountMode, String& mimeType, String& encoding, String& fileNameExtension, String[]& streams, Warning[]& warnings)
+   en Microsoft.Reporting.WebForms.Report.Render(String format, String deviceInfo)
+   en Web.Controllers.BaseController.ImprimirPDF(ReportViewer reporte, String nombre) en C:\Users\jos_a\Source\Repos\ORGANIZACION\LabPatologico\Web\Controllers\BaseController.cs:línea 469
+
+
+=========================== 2025-10-28 08:14:45,172 =========================== 
+=============================================================================== 
+System.ArgumentException: Error al imprimir en PDF el Reporte: rptResultadoExamen
+   en Web.Controllers.BaseController.ImprimirPDF(ReportViewer reporte, String nombre) en C:\Users\jos_a\Source\Repos\ORGANIZACION\LabPatologico\Web\Controllers\BaseController.cs:línea 475
+   en Web.Controllers.BaseController.LoadReport(String nombre, String formato, Boolean conImagenes, List`1 parametros, IEnumerable`1 query, String nombreDataSet, IEnumerable`1 query2, String nombreDataSet2, IEnumerable`1 query3, String nombreDataSet3, IEnumerable`1 query4, String nombreDataSet4, IEnumerable`1 query5, String nombreDataSet5) en C:\Users\jos_a\Source\Repos\ORGANIZACION\LabPatologico\Web\Controllers\BaseController.cs:línea 436
+
+
+=========================== 2025-10-28 08:17:27,542 =========================== 
+=============================================================================== 
+Microsoft.Reporting.WebForms.LocalProcessingException: Se ha producido un error durante el procesamiento local de informes. ---> Microsoft.Reporting.DefinitionInvalidException: La definición del informe 'C:\Users\jos_a\Source\Repos\ORGANIZACION\LabPatologico\Web\Reportes\rptResultadoExamen.rdlc' no es válida. ---> Microsoft.ReportingServices.ReportProcessing.ReportPublishingException: La expresión BackgroundImageValue del objeto ‘ReportSection0’ de tipo sección de informe hace referencia al campo ‘IMG_FONDO’. Las expresiones de elementos de informe solo pueden hacer referencia a campos en el ámbito del conjunto de datos actual o, si están dentro de un agregado, en el ámbito de conjunto de datos. Los nombres de los campos deben estar deletreados correctamente.
+   en Microsoft.ReportingServices.ReportPublishing.ReportPublishing.InternalCreateIntermediateFormat(Stream definitionStream, String& description, String& language, ParameterInfoCollection& parameters, DataSourceInfoCollection& dataSources, DataSetInfoCollection& sharedDataSetReferences, UserLocationFlags& userReferenceLocation, ArrayList& dataSetsName, Boolean& hasExternalImages, Boolean& hasHyperlinks, Byte[]& dataSetsHash)
+   en Microsoft.ReportingServices.ReportProcessing.ReportProcessing.CompileOdpReport(PublishingContext reportPublishingContext, PublishingErrorContext errorContext, String& reportDescription, String& reportLanguage, ParameterInfoCollection& parameters, DataSourceInfoCollection& dataSources, DataSetInfoCollection& sharedDataSetReferences, UserLocationFlags& userReferenceLocation, ArrayList& dataSetsName, Boolean& hasExternalImages, Boolean& hasHyperlinks, Byte[]& dataSetsHash)
+   en Microsoft.ReportingServices.ReportProcessing.ReportProcessing.CreateIntermediateFormat(PublishingContext reportPublishingContext)
+   en Microsoft.Reporting.ReportCompiler.CompileReport(ICatalogItemContext context, Byte[] reportDefinition, Boolean generateExpressionHostWithRefusedPermissions, ControlSnapshot& snapshot)
+   --- Fin del seguimiento de la pila de la excepción interna ---
+   en Microsoft.Reporting.ReportCompiler.CompileReport(ICatalogItemContext context, Byte[] reportDefinition, Boolean generateExpressionHostWithRefusedPermissions, ControlSnapshot& snapshot)
+   en Microsoft.Reporting.LocalService.GetCompiledReport(PreviewItemContext itemContext, Boolean rebuild, ControlSnapshot& snapshot)
+   en Microsoft.Reporting.LocalService.CompileReport()
+   en Microsoft.Reporting.WebForms.LocalReport.EnsureExecutionSession()
+   --- Fin del seguimiento de la pila de la excepción interna ---
+   en Microsoft.Reporting.WebForms.LocalReport.EnsureExecutionSession()
+   en Microsoft.Reporting.WebForms.LocalReport.InternalRender(String format, Boolean allowInternalRenderers, String deviceInfo, PageCountMode pageCountMode, CreateAndRegisterStream createStreamCallback, Warning[]& warnings)
+   en Microsoft.Reporting.WebForms.LocalReport.InternalRender(String format, Boolean allowInternalRenderers, String deviceInfo, PageCountMode pageCountMode, String& mimeType, String& encoding, String& fileNameExtension, String[]& streams, Warning[]& warnings)
+   en Microsoft.Reporting.WebForms.LocalReport.Render(String format, String deviceInfo, PageCountMode pageCountMode, String& mimeType, String& encoding, String& fileNameExtension, String[]& streams, Warning[]& warnings)
+   en Microsoft.Reporting.WebForms.Report.Render(String format, String deviceInfo)
+   en Web.Controllers.BaseController.ImprimirPDF(ReportViewer reporte, String nombre) en C:\Users\jos_a\Source\Repos\ORGANIZACION\LabPatologico\Web\Controllers\BaseController.cs:línea 469
+
+
+=========================== 2025-10-28 08:17:27,655 =========================== 
+=============================================================================== 
+System.ArgumentException: Error al imprimir en PDF el Reporte: rptResultadoExamen
+   en Web.Controllers.BaseController.ImprimirPDF(ReportViewer reporte, String nombre) en C:\Users\jos_a\Source\Repos\ORGANIZACION\LabPatologico\Web\Controllers\BaseController.cs:línea 475
+   en Web.Controllers.BaseController.LoadReport(String nombre, String formato, Boolean conImagenes, List`1 parametros, IEnumerable`1 query, String nombreDataSet, IEnumerable`1 query2, String nombreDataSet2, IEnumerable`1 query3, String nombreDataSet3, IEnumerable`1 query4, String nombreDataSet4, IEnumerable`1 query5, String nombreDataSet5) en C:\Users\jos_a\Source\Repos\ORGANIZACION\LabPatologico\Web\Controllers\BaseController.cs:línea 436
+
+
+=========================== 2025-10-28 08:17:27,709 =========================== 
+=============================================================================== 
+System.ArgumentException: Error al cargar el Reporte: rptResultadoExamen
+   en Web.Controllers.BaseController.LoadReport(String nombre, String formato, Boolean conImagenes, List`1 parametros, IEnumerable`1 query, String nombreDataSet, IEnumerable`1 query2, String nombreDataSet2, IEnumerable`1 query3, String nombreDataSet3, IEnumerable`1 query4, String nombreDataSet4, IEnumerable`1 query5, String nombreDataSet5) en C:\Users\jos_a\Source\Repos\ORGANIZACION\LabPatologico\Web\Controllers\BaseController.cs:línea 451
+   en View.Controllers.Laboratorio.LabExamenesDiagnosticoController.Reporte(Int64 id) en C:\Users\jos_a\Source\Repos\ORGANIZACION\LabPatologico\Web\Controllers\Laboratorio\LabExamenesDiagnosticoController.cs:línea 161
+
+
+=========================== 2025-10-28 08:22:13,102 =========================== 
+=============================================================================== 
+Microsoft.Reporting.WebForms.LocalProcessingException: Se ha producido un error durante el procesamiento local de informes. ---> Microsoft.Reporting.DefinitionInvalidException: La definición del informe 'C:\Users\jos_a\Source\Repos\ORGANIZACION\LabPatologico\Web\Reportes\rptResultadoExamen.rdlc' no es válida. ---> Microsoft.ReportingServices.ReportProcessing.ReportPublishingException: La expresión BackgroundImageValue del objeto ‘ReportSection0’ de tipo sección de informe hace referencia al campo ‘IMG_FONDO’. Las expresiones de elementos de informe solo pueden hacer referencia a campos en el ámbito del conjunto de datos actual o, si están dentro de un agregado, en el ámbito de conjunto de datos. Los nombres de los campos deben estar deletreados correctamente.
+   en Microsoft.ReportingServices.ReportPublishing.ReportPublishing.InternalCreateIntermediateFormat(Stream definitionStream, String& description, String& language, ParameterInfoCollection& parameters, DataSourceInfoCollection& dataSources, DataSetInfoCollection& sharedDataSetReferences, UserLocationFlags& userReferenceLocation, ArrayList& dataSetsName, Boolean& hasExternalImages, Boolean& hasHyperlinks, Byte[]& dataSetsHash)
+   en Microsoft.ReportingServices.ReportProcessing.ReportProcessing.CompileOdpReport(PublishingContext reportPublishingContext, PublishingErrorContext errorContext, String& reportDescription, String& reportLanguage, ParameterInfoCollection& parameters, DataSourceInfoCollection& dataSources, DataSetInfoCollection& sharedDataSetReferences, UserLocationFlags& userReferenceLocation, ArrayList& dataSetsName, Boolean& hasExternalImages, Boolean& hasHyperlinks, Byte[]& dataSetsHash)
+   en Microsoft.ReportingServices.ReportProcessing.ReportProcessing.CreateIntermediateFormat(PublishingContext reportPublishingContext)
+   en Microsoft.Reporting.ReportCompiler.CompileReport(ICatalogItemContext context, Byte[] reportDefinition, Boolean generateExpressionHostWithRefusedPermissions, ControlSnapshot& snapshot)
+   --- Fin del seguimiento de la pila de la excepción interna ---
+   en Microsoft.Reporting.ReportCompiler.CompileReport(ICatalogItemContext context, Byte[] reportDefinition, Boolean generateExpressionHostWithRefusedPermissions, ControlSnapshot& snapshot)
+   en Microsoft.Reporting.LocalService.GetCompiledReport(PreviewItemContext itemContext, Boolean rebuild, ControlSnapshot& snapshot)
+   en Microsoft.Reporting.LocalService.CompileReport()
+   en Microsoft.Reporting.WebForms.LocalReport.EnsureExecutionSession()
+   --- Fin del seguimiento de la pila de la excepción interna ---
+   en Microsoft.Reporting.WebForms.LocalReport.EnsureExecutionSession()
+   en Microsoft.Reporting.WebForms.LocalReport.InternalRender(String format, Boolean allowInternalRenderers, String deviceInfo, PageCountMode pageCountMode, CreateAndRegisterStream createStreamCallback, Warning[]& warnings)
+   en Microsoft.Reporting.WebForms.LocalReport.InternalRender(String format, Boolean allowInternalRenderers, String deviceInfo, PageCountMode pageCountMode, String& mimeType, String& encoding, String& fileNameExtension, String[]& streams, Warning[]& warnings)
+   en Microsoft.Reporting.WebForms.LocalReport.Render(String format, String deviceInfo, PageCountMode pageCountMode, String& mimeType, String& encoding, String& fileNameExtension, String[]& streams, Warning[]& warnings)
+   en Microsoft.Reporting.WebForms.Report.Render(String format, String deviceInfo)
+   en Web.Controllers.BaseController.ImprimirPDF(ReportViewer reporte, String nombre) en C:\Users\jos_a\Source\Repos\ORGANIZACION\LabPatologico\Web\Controllers\BaseController.cs:línea 469
+
+
+=========================== 2025-10-28 08:22:13,163 =========================== 
+=============================================================================== 
+System.ArgumentException: Error al imprimir en PDF el Reporte: rptResultadoExamen
+   en Web.Controllers.BaseController.ImprimirPDF(ReportViewer reporte, String nombre) en C:\Users\jos_a\Source\Repos\ORGANIZACION\LabPatologico\Web\Controllers\BaseController.cs:línea 475
+   en Web.Controllers.BaseController.LoadReport(String nombre, String formato, Boolean conImagenes, List`1 parametros, IEnumerable`1 query, String nombreDataSet, IEnumerable`1 query2, String nombreDataSet2, IEnumerable`1 query3, String nombreDataSet3, IEnumerable`1 query4, String nombreDataSet4, IEnumerable`1 query5, String nombreDataSet5) en C:\Users\jos_a\Source\Repos\ORGANIZACION\LabPatologico\Web\Controllers\BaseController.cs:línea 436
+
+
+=========================== 2025-10-28 08:22:22,613 =========================== 
+=============================================================================== 
+System.ArgumentException: Error al cargar el Reporte: rptResultadoExamen
+   en Web.Controllers.BaseController.LoadReport(String nombre, String formato, Boolean conImagenes, List`1 parametros, IEnumerable`1 query, String nombreDataSet, IEnumerable`1 query2, String nombreDataSet2, IEnumerable`1 query3, String nombreDataSet3, IEnumerable`1 query4, String nombreDataSet4, IEnumerable`1 query5, String nombreDataSet5) en C:\Users\jos_a\Source\Repos\ORGANIZACION\LabPatologico\Web\Controllers\BaseController.cs:línea 451
+   en View.Controllers.Laboratorio.LabExamenesDiagnosticoController.Reporte(Int64 id) en C:\Users\jos_a\Source\Repos\ORGANIZACION\LabPatologico\Web\Controllers\Laboratorio\LabExamenesDiagnosticoController.cs:línea 161
+
+
+=========================== 2025-10-28 09:30:15,521 =========================== 
+=============================================================================== 
+Microsoft.Reporting.WebForms.LocalProcessingException: Se ha producido un error durante el procesamiento local de informes. ---> Microsoft.Reporting.DefinitionInvalidException: La definición del informe 'C:\Users\jos_a\Source\Repos\ORGANIZACION\LabPatologico\Web\Reportes\rptResultadoExamen.rdlc' no es válida. ---> Microsoft.ReportingServices.ReportProcessing.ReportPublishingException: La expresión BackgroundImageValue del objeto ‘ReportSection0’ de tipo sección de informe hace referencia al campo ‘IMG_FONDO’. Las expresiones de elementos de informe solo pueden hacer referencia a campos en el ámbito del conjunto de datos actual o, si están dentro de un agregado, en el ámbito de conjunto de datos. Los nombres de los campos deben estar deletreados correctamente.
+   en Microsoft.ReportingServices.ReportPublishing.ReportPublishing.InternalCreateIntermediateFormat(Stream definitionStream, String& description, String& language, ParameterInfoCollection& parameters, DataSourceInfoCollection& dataSources, DataSetInfoCollection& sharedDataSetReferences, UserLocationFlags& userReferenceLocation, ArrayList& dataSetsName, Boolean& hasExternalImages, Boolean& hasHyperlinks, Byte[]& dataSetsHash)
+   en Microsoft.ReportingServices.ReportProcessing.ReportProcessing.CompileOdpReport(PublishingContext reportPublishingContext, PublishingErrorContext errorContext, String& reportDescription, String& reportLanguage, ParameterInfoCollection& parameters, DataSourceInfoCollection& dataSources, DataSetInfoCollection& sharedDataSetReferences, UserLocationFlags& userReferenceLocation, ArrayList& dataSetsName, Boolean& hasExternalImages, Boolean& hasHyperlinks, Byte[]& dataSetsHash)
+   en Microsoft.ReportingServices.ReportProcessing.ReportProcessing.CreateIntermediateFormat(PublishingContext reportPublishingContext)
+   en Microsoft.Reporting.ReportCompiler.CompileReport(ICatalogItemContext context, Byte[] reportDefinition, Boolean generateExpressionHostWithRefusedPermissions, ControlSnapshot& snapshot)
+   --- Fin del seguimiento de la pila de la excepción interna ---
+   en Microsoft.Reporting.ReportCompiler.CompileReport(ICatalogItemContext context, Byte[] reportDefinition, Boolean generateExpressionHostWithRefusedPermissions, ControlSnapshot& snapshot)
+   en Microsoft.Reporting.LocalService.GetCompiledReport(PreviewItemContext itemContext, Boolean rebuild, ControlSnapshot& snapshot)
+   en Microsoft.Reporting.LocalService.CompileReport()
+   en Microsoft.Reporting.WebForms.LocalReport.EnsureExecutionSession()
+   --- Fin del seguimiento de la pila de la excepción interna ---
+   en Microsoft.Reporting.WebForms.LocalReport.EnsureExecutionSession()
+   en Microsoft.Reporting.WebForms.LocalReport.InternalRender(String format, Boolean allowInternalRenderers, String deviceInfo, PageCountMode pageCountMode, CreateAndRegisterStream createStreamCallback, Warning[]& warnings)
+   en Microsoft.Reporting.WebForms.LocalReport.InternalRender(String format, Boolean allowInternalRenderers, String deviceInfo, PageCountMode pageCountMode, String& mimeType, String& encoding, String& fileNameExtension, String[]& streams, Warning[]& warnings)
+   en Microsoft.Reporting.WebForms.LocalReport.Render(String format, String deviceInfo, PageCountMode pageCountMode, String& mimeType, String& encoding, String& fileNameExtension, String[]& streams, Warning[]& warnings)
+   en Microsoft.Reporting.WebForms.Report.Render(String format, String deviceInfo)
+   en Web.Controllers.BaseController.ImprimirPDF(ReportViewer reporte, String nombre) en C:\Users\jos_a\Source\Repos\ORGANIZACION\LabPatologico\Web\Controllers\BaseController.cs:línea 469
+
+
+=========================== 2025-10-28 09:30:15,628 =========================== 
+=============================================================================== 
+System.ArgumentException: Error al imprimir en PDF el Reporte: rptResultadoExamen
+   en Web.Controllers.BaseController.ImprimirPDF(ReportViewer reporte, String nombre) en C:\Users\jos_a\Source\Repos\ORGANIZACION\LabPatologico\Web\Controllers\BaseController.cs:línea 475
+   en Web.Controllers.BaseController.LoadReport(String nombre, String formato, Boolean conImagenes, List`1 parametros, IEnumerable`1 query, String nombreDataSet, IEnumerable`1 query2, String nombreDataSet2, IEnumerable`1 query3, String nombreDataSet3, IEnumerable`1 query4, String nombreDataSet4, IEnumerable`1 query5, String nombreDataSet5) en C:\Users\jos_a\Source\Repos\ORGANIZACION\LabPatologico\Web\Controllers\BaseController.cs:línea 436
+
+
+=========================== 2025-10-28 09:30:15,689 =========================== 
+=============================================================================== 
+System.ArgumentException: Error al cargar el Reporte: rptResultadoExamen
+   en Web.Controllers.BaseController.LoadReport(String nombre, String formato, Boolean conImagenes, List`1 parametros, IEnumerable`1 query, String nombreDataSet, IEnumerable`1 query2, String nombreDataSet2, IEnumerable`1 query3, String nombreDataSet3, IEnumerable`1 query4, String nombreDataSet4, IEnumerable`1 query5, String nombreDataSet5) en C:\Users\jos_a\Source\Repos\ORGANIZACION\LabPatologico\Web\Controllers\BaseController.cs:línea 451
+   en View.Controllers.Laboratorio.LabExamenesDiagnosticoController.Reporte(Int64 id) en C:\Users\jos_a\Source\Repos\ORGANIZACION\LabPatologico\Web\Controllers\Laboratorio\LabExamenesDiagnosticoController.cs:línea 161
+
+
+=========================== 2025-10-28 10:04:14,423 =========================== 
+=============================================================================== 
+Microsoft.Reporting.WebForms.LocalProcessingException: Se ha producido un error durante el procesamiento local de informes. ---> Microsoft.Reporting.DefinitionInvalidException: La definición del informe 'C:\Users\jos_a\Source\Repos\ORGANIZACION\LabPatologico\Web\Reportes\rptResultadoExamen.rdlc' no es válida. ---> Microsoft.ReportingServices.ReportProcessing.ReportPublishingException: La expresión BackgroundImageValue del objeto ‘ReportSection0’ de tipo sección de informe hace referencia al campo ‘IMG_FONDO’. Las expresiones de elementos de informe solo pueden hacer referencia a campos en el ámbito del conjunto de datos actual o, si están dentro de un agregado, en el ámbito de conjunto de datos. Los nombres de los campos deben estar deletreados correctamente.
+   en Microsoft.ReportingServices.ReportPublishing.ReportPublishing.InternalCreateIntermediateFormat(Stream definitionStream, String& description, String& language, ParameterInfoCollection& parameters, DataSourceInfoCollection& dataSources, DataSetInfoCollection& sharedDataSetReferences, UserLocationFlags& userReferenceLocation, ArrayList& dataSetsName, Boolean& hasExternalImages, Boolean& hasHyperlinks, Byte[]& dataSetsHash)
+   en Microsoft.ReportingServices.ReportProcessing.ReportProcessing.CompileOdpReport(PublishingContext reportPublishingContext, PublishingErrorContext errorContext, String& reportDescription, String& reportLanguage, ParameterInfoCollection& parameters, DataSourceInfoCollection& dataSources, DataSetInfoCollection& sharedDataSetReferences, UserLocationFlags& userReferenceLocation, ArrayList& dataSetsName, Boolean& hasExternalImages, Boolean& hasHyperlinks, Byte[]& dataSetsHash)
+   en Microsoft.ReportingServices.ReportProcessing.ReportProcessing.CreateIntermediateFormat(PublishingContext reportPublishingContext)
+   en Microsoft.Reporting.ReportCompiler.CompileReport(ICatalogItemContext context, Byte[] reportDefinition, Boolean generateExpressionHostWithRefusedPermissions, ControlSnapshot& snapshot)
+   --- Fin del seguimiento de la pila de la excepción interna ---
+   en Microsoft.Reporting.ReportCompiler.CompileReport(ICatalogItemContext context, Byte[] reportDefinition, Boolean generateExpressionHostWithRefusedPermissions, ControlSnapshot& snapshot)
+   en Microsoft.Reporting.LocalService.GetCompiledReport(PreviewItemContext itemContext, Boolean rebuild, ControlSnapshot& snapshot)
+   en Microsoft.Reporting.LocalService.CompileReport()
+   en Microsoft.Reporting.WebForms.LocalReport.EnsureExecutionSession()
+   --- Fin del seguimiento de la pila de la excepción interna ---
+   en Microsoft.Reporting.WebForms.LocalReport.EnsureExecutionSession()
+   en Microsoft.Reporting.WebForms.LocalReport.InternalRender(String format, Boolean allowInternalRenderers, String deviceInfo, PageCountMode pageCountMode, CreateAndRegisterStream createStreamCallback, Warning[]& warnings)
+   en Microsoft.Reporting.WebForms.LocalReport.InternalRender(String format, Boolean allowInternalRenderers, String deviceInfo, PageCountMode pageCountMode, String& mimeType, String& encoding, String& fileNameExtension, String[]& streams, Warning[]& warnings)
+   en Microsoft.Reporting.WebForms.LocalReport.Render(String format, String deviceInfo, PageCountMode pageCountMode, String& mimeType, String& encoding, String& fileNameExtension, String[]& streams, Warning[]& warnings)
+   en Microsoft.Reporting.WebForms.Report.Render(String format, String deviceInfo)
+   en Web.Controllers.BaseController.ImprimirPDF(ReportViewer reporte, String nombre) en C:\Users\jos_a\Source\Repos\ORGANIZACION\LabPatologico\Web\Controllers\BaseController.cs:línea 469
+
+
+=========================== 2025-10-28 10:04:14,532 =========================== 
+=============================================================================== 
+System.ArgumentException: Error al imprimir en PDF el Reporte: rptResultadoExamen
+   en Web.Controllers.BaseController.ImprimirPDF(ReportViewer reporte, String nombre) en C:\Users\jos_a\Source\Repos\ORGANIZACION\LabPatologico\Web\Controllers\BaseController.cs:línea 475
+   en Web.Controllers.BaseController.LoadReport(String nombre, String formato, Boolean conImagenes, List`1 parametros, IEnumerable`1 query, String nombreDataSet, IEnumerable`1 query2, String nombreDataSet2, IEnumerable`1 query3, String nombreDataSet3, IEnumerable`1 query4, String nombreDataSet4, IEnumerable`1 query5, String nombreDataSet5) en C:\Users\jos_a\Source\Repos\ORGANIZACION\LabPatologico\Web\Controllers\BaseController.cs:línea 436
+
+
+=========================== 2025-10-28 10:04:14,599 =========================== 
+=============================================================================== 
+System.ArgumentException: Error al cargar el Reporte: rptResultadoExamen
+   en Web.Controllers.BaseController.LoadReport(String nombre, String formato, Boolean conImagenes, List`1 parametros, IEnumerable`1 query, String nombreDataSet, IEnumerable`1 query2, String nombreDataSet2, IEnumerable`1 query3, String nombreDataSet3, IEnumerable`1 query4, String nombreDataSet4, IEnumerable`1 query5, String nombreDataSet5) en C:\Users\jos_a\Source\Repos\ORGANIZACION\LabPatologico\Web\Controllers\BaseController.cs:línea 451
+   en View.Controllers.Laboratorio.LabExamenesDiagnosticoController.Reporte(Int64 id) en C:\Users\jos_a\Source\Repos\ORGANIZACION\LabPatologico\Web\Controllers\Laboratorio\LabExamenesDiagnosticoController.cs:línea 197
+
+
+=========================== 2025-10-28 10:08:01,583 =========================== 
+=============================================================================== 
+Microsoft.Reporting.WebForms.LocalProcessingException: Se ha producido un error durante el procesamiento local de informes. ---> Microsoft.Reporting.DefinitionInvalidException: La definición del informe 'C:\Users\jos_a\Source\Repos\ORGANIZACION\LabPatologico\Web\Reportes\rptResultadoExamen.rdlc' no es válida. ---> Microsoft.ReportingServices.ReportProcessing.ReportPublishingException: La expresión BackgroundImageValue del objeto ‘ReportSection0’ de tipo sección de informe hace referencia al campo ‘IMG_FONDO’. Las expresiones de elementos de informe solo pueden hacer referencia a campos en el ámbito del conjunto de datos actual o, si están dentro de un agregado, en el ámbito de conjunto de datos. Los nombres de los campos deben estar deletreados correctamente.
+   en Microsoft.ReportingServices.ReportPublishing.ReportPublishing.InternalCreateIntermediateFormat(Stream definitionStream, String& description, String& language, ParameterInfoCollection& parameters, DataSourceInfoCollection& dataSources, DataSetInfoCollection& sharedDataSetReferences, UserLocationFlags& userReferenceLocation, ArrayList& dataSetsName, Boolean& hasExternalImages, Boolean& hasHyperlinks, Byte[]& dataSetsHash)
+   en Microsoft.ReportingServices.ReportProcessing.ReportProcessing.CompileOdpReport(PublishingContext reportPublishingContext, PublishingErrorContext errorContext, String& reportDescription, String& reportLanguage, ParameterInfoCollection& parameters, DataSourceInfoCollection& dataSources, DataSetInfoCollection& sharedDataSetReferences, UserLocationFlags& userReferenceLocation, ArrayList& dataSetsName, Boolean& hasExternalImages, Boolean& hasHyperlinks, Byte[]& dataSetsHash)
+   en Microsoft.ReportingServices.ReportProcessing.ReportProcessing.CreateIntermediateFormat(PublishingContext reportPublishingContext)
+   en Microsoft.Reporting.ReportCompiler.CompileReport(ICatalogItemContext context, Byte[] reportDefinition, Boolean generateExpressionHostWithRefusedPermissions, ControlSnapshot& snapshot)
+   --- Fin del seguimiento de la pila de la excepción interna ---
+   en Microsoft.Reporting.ReportCompiler.CompileReport(ICatalogItemContext context, Byte[] reportDefinition, Boolean generateExpressionHostWithRefusedPermissions, ControlSnapshot& snapshot)
+   en Microsoft.Reporting.LocalService.GetCompiledReport(PreviewItemContext itemContext, Boolean rebuild, ControlSnapshot& snapshot)
+   en Microsoft.Reporting.LocalService.CompileReport()
+   en Microsoft.Reporting.WebForms.LocalReport.EnsureExecutionSession()
+   --- Fin del seguimiento de la pila de la excepción interna ---
+   en Microsoft.Reporting.WebForms.LocalReport.EnsureExecutionSession()
+   en Microsoft.Reporting.WebForms.LocalReport.InternalRender(String format, Boolean allowInternalRenderers, String deviceInfo, PageCountMode pageCountMode, CreateAndRegisterStream createStreamCallback, Warning[]& warnings)
+   en Microsoft.Reporting.WebForms.LocalReport.InternalRender(String format, Boolean allowInternalRenderers, String deviceInfo, PageCountMode pageCountMode, String& mimeType, String& encoding, String& fileNameExtension, String[]& streams, Warning[]& warnings)
+   en Microsoft.Reporting.WebForms.LocalReport.Render(String format, String deviceInfo, PageCountMode pageCountMode, String& mimeType, String& encoding, String& fileNameExtension, String[]& streams, Warning[]& warnings)
+   en Microsoft.Reporting.WebForms.Report.Render(String format, String deviceInfo)
+   en Web.Controllers.BaseController.ImprimirPDF(ReportViewer reporte, String nombre) en C:\Users\jos_a\Source\Repos\ORGANIZACION\LabPatologico\Web\Controllers\BaseController.cs:línea 469
+
+
+=========================== 2025-10-28 10:08:01,649 =========================== 
+=============================================================================== 
+System.ArgumentException: Error al imprimir en PDF el Reporte: rptResultadoExamen
+   en Web.Controllers.BaseController.ImprimirPDF(ReportViewer reporte, String nombre) en C:\Users\jos_a\Source\Repos\ORGANIZACION\LabPatologico\Web\Controllers\BaseController.cs:línea 475
+   en Web.Controllers.BaseController.LoadReport(String nombre, String formato, Boolean conImagenes, List`1 parametros, IEnumerable`1 query, String nombreDataSet, IEnumerable`1 query2, String nombreDataSet2, IEnumerable`1 query3, String nombreDataSet3, IEnumerable`1 query4, String nombreDataSet4, IEnumerable`1 query5, String nombreDataSet5) en C:\Users\jos_a\Source\Repos\ORGANIZACION\LabPatologico\Web\Controllers\BaseController.cs:línea 436
+
+
+=========================== 2025-10-28 10:08:01,709 =========================== 
+=============================================================================== 
+System.ArgumentException: Error al cargar el Reporte: rptResultadoExamen
+   en Web.Controllers.BaseController.LoadReport(String nombre, String formato, Boolean conImagenes, List`1 parametros, IEnumerable`1 query, String nombreDataSet, IEnumerable`1 query2, String nombreDataSet2, IEnumerable`1 query3, String nombreDataSet3, IEnumerable`1 query4, String nombreDataSet4, IEnumerable`1 query5, String nombreDataSet5) en C:\Users\jos_a\Source\Repos\ORGANIZACION\LabPatologico\Web\Controllers\BaseController.cs:línea 451
+   en View.Controllers.Laboratorio.LabExamenesDiagnosticoController.Reporte(Int64 id) en C:\Users\jos_a\Source\Repos\ORGANIZACION\LabPatologico\Web\Controllers\Laboratorio\LabExamenesDiagnosticoController.cs:línea 197
+
+
+=========================== 2025-10-28 10:11:06,669 =========================== 
+=============================================================================== 
+Microsoft.Reporting.WebForms.LocalProcessingException: Se ha producido un error durante el procesamiento local de informes. ---> Microsoft.Reporting.DefinitionInvalidException: La definición del informe 'C:\Users\jos_a\Source\Repos\ORGANIZACION\LabPatologico\Web\Reportes\rptResultadoExamen.rdlc' no es válida. ---> Microsoft.ReportingServices.ReportProcessing.ReportPublishingException: La expresión BackgroundImageValue del objeto ‘ReportSection0’ de tipo sección de informe hace referencia al campo ‘IMG_FONDO’. Las expresiones de elementos de informe solo pueden hacer referencia a campos en el ámbito del conjunto de datos actual o, si están dentro de un agregado, en el ámbito de conjunto de datos. Los nombres de los campos deben estar deletreados correctamente.
+   en Microsoft.ReportingServices.ReportPublishing.ReportPublishing.InternalCreateIntermediateFormat(Stream definitionStream, String& description, String& language, ParameterInfoCollection& parameters, DataSourceInfoCollection& dataSources, DataSetInfoCollection& sharedDataSetReferences, UserLocationFlags& userReferenceLocation, ArrayList& dataSetsName, Boolean& hasExternalImages, Boolean& hasHyperlinks, Byte[]& dataSetsHash)
+   en Microsoft.ReportingServices.ReportProcessing.ReportProcessing.CompileOdpReport(PublishingContext reportPublishingContext, PublishingErrorContext errorContext, String& reportDescription, String& reportLanguage, ParameterInfoCollection& parameters, DataSourceInfoCollection& dataSources, DataSetInfoCollection& sharedDataSetReferences, UserLocationFlags& userReferenceLocation, ArrayList& dataSetsName, Boolean& hasExternalImages, Boolean& hasHyperlinks, Byte[]& dataSetsHash)
+   en Microsoft.ReportingServices.ReportProcessing.ReportProcessing.CreateIntermediateFormat(PublishingContext reportPublishingContext)
+   en Microsoft.Reporting.ReportCompiler.CompileReport(ICatalogItemContext context, Byte[] reportDefinition, Boolean generateExpressionHostWithRefusedPermissions, ControlSnapshot& snapshot)
+   --- Fin del seguimiento de la pila de la excepción interna ---
+   en Microsoft.Reporting.ReportCompiler.CompileReport(ICatalogItemContext context, Byte[] reportDefinition, Boolean generateExpressionHostWithRefusedPermissions, ControlSnapshot& snapshot)
+   en Microsoft.Reporting.LocalService.GetCompiledReport(PreviewItemContext itemContext, Boolean rebuild, ControlSnapshot& snapshot)
+   en Microsoft.Reporting.LocalService.CompileReport()
+   en Microsoft.Reporting.WebForms.LocalReport.EnsureExecutionSession()
+   --- Fin del seguimiento de la pila de la excepción interna ---
+   en Microsoft.Reporting.WebForms.LocalReport.EnsureExecutionSession()
+   en Microsoft.Reporting.WebForms.LocalReport.InternalRender(String format, Boolean allowInternalRenderers, String deviceInfo, PageCountMode pageCountMode, CreateAndRegisterStream createStreamCallback, Warning[]& warnings)
+   en Microsoft.Reporting.WebForms.LocalReport.InternalRender(String format, Boolean allowInternalRenderers, String deviceInfo, PageCountMode pageCountMode, String& mimeType, String& encoding, String& fileNameExtension, String[]& streams, Warning[]& warnings)
+   en Microsoft.Reporting.WebForms.LocalReport.Render(String format, String deviceInfo, PageCountMode pageCountMode, String& mimeType, String& encoding, String& fileNameExtension, String[]& streams, Warning[]& warnings)
+   en Microsoft.Reporting.WebForms.Report.Render(String format, String deviceInfo)
+   en Web.Controllers.BaseController.ImprimirPDF(ReportViewer reporte, String nombre) en C:\Users\jos_a\Source\Repos\ORGANIZACION\LabPatologico\Web\Controllers\BaseController.cs:línea 469
+
+
+=========================== 2025-10-28 10:11:06,714 =========================== 
+=============================================================================== 
+System.ArgumentException: Error al imprimir en PDF el Reporte: rptResultadoExamen
+   en Web.Controllers.BaseController.ImprimirPDF(ReportViewer reporte, String nombre) en C:\Users\jos_a\Source\Repos\ORGANIZACION\LabPatologico\Web\Controllers\BaseController.cs:línea 475
+   en Web.Controllers.BaseController.LoadReport(String nombre, String formato, Boolean conImagenes, List`1 parametros, IEnumerable`1 query, String nombreDataSet, IEnumerable`1 query2, String nombreDataSet2, IEnumerable`1 query3, String nombreDataSet3, IEnumerable`1 query4, String nombreDataSet4, IEnumerable`1 query5, String nombreDataSet5) en C:\Users\jos_a\Source\Repos\ORGANIZACION\LabPatologico\Web\Controllers\BaseController.cs:línea 436
+
+
+=========================== 2025-10-28 10:12:31,973 =========================== 
+=============================================================================== 
+System.ArgumentException: Error al cargar el Reporte: rptResultadoExamen
+   en Web.Controllers.BaseController.LoadReport(String nombre, String formato, Boolean conImagenes, List`1 parametros, IEnumerable`1 query, String nombreDataSet, IEnumerable`1 query2, String nombreDataSet2, IEnumerable`1 query3, String nombreDataSet3, IEnumerable`1 query4, String nombreDataSet4, IEnumerable`1 query5, String nombreDataSet5) en C:\Users\jos_a\Source\Repos\ORGANIZACION\LabPatologico\Web\Controllers\BaseController.cs:línea 451
+   en View.Controllers.Laboratorio.LabExamenesDiagnosticoController.Reporte(Int64 id) en C:\Users\jos_a\Source\Repos\ORGANIZACION\LabPatologico\Web\Controllers\Laboratorio\LabExamenesDiagnosticoController.cs:línea 197
+
+
+=========================== 2025-10-28 11:21:43,654 =========================== 
+=============================================================================== 
+Microsoft.Reporting.WebForms.LocalProcessingException: Se ha producido un error durante el procesamiento local de informes. ---> Microsoft.Reporting.DefinitionInvalidException: La definición del informe 'C:\Users\jos_a\Source\Repos\ORGANIZACION\LabPatologico\Web\Reportes\rptResultadoExamen.rdlc' no es válida. ---> Microsoft.ReportingServices.ReportProcessing.ReportPublishingException: La expresión BackgroundImageValue del objeto ‘ReportSection0’ de tipo sección de informe hace referencia al campo ‘IMG_FONDO’. Las expresiones de elementos de informe solo pueden hacer referencia a campos en el ámbito del conjunto de datos actual o, si están dentro de un agregado, en el ámbito de conjunto de datos. Los nombres de los campos deben estar deletreados correctamente.
+   en Microsoft.ReportingServices.ReportPublishing.ReportPublishing.InternalCreateIntermediateFormat(Stream definitionStream, String& description, String& language, ParameterInfoCollection& parameters, DataSourceInfoCollection& dataSources, DataSetInfoCollection& sharedDataSetReferences, UserLocationFlags& userReferenceLocation, ArrayList& dataSetsName, Boolean& hasExternalImages, Boolean& hasHyperlinks, Byte[]& dataSetsHash)
+   en Microsoft.ReportingServices.ReportProcessing.ReportProcessing.CompileOdpReport(PublishingContext reportPublishingContext, PublishingErrorContext errorContext, String& reportDescription, String& reportLanguage, ParameterInfoCollection& parameters, DataSourceInfoCollection& dataSources, DataSetInfoCollection& sharedDataSetReferences, UserLocationFlags& userReferenceLocation, ArrayList& dataSetsName, Boolean& hasExternalImages, Boolean& hasHyperlinks, Byte[]& dataSetsHash)
+   en Microsoft.ReportingServices.ReportProcessing.ReportProcessing.CreateIntermediateFormat(PublishingContext reportPublishingContext)
+   en Microsoft.Reporting.ReportCompiler.CompileReport(ICatalogItemContext context, Byte[] reportDefinition, Boolean generateExpressionHostWithRefusedPermissions, ControlSnapshot& snapshot)
+   --- Fin del seguimiento de la pila de la excepción interna ---
+   en Microsoft.Reporting.ReportCompiler.CompileReport(ICatalogItemContext context, Byte[] reportDefinition, Boolean generateExpressionHostWithRefusedPermissions, ControlSnapshot& snapshot)
+   en Microsoft.Reporting.LocalService.GetCompiledReport(PreviewItemContext itemContext, Boolean rebuild, ControlSnapshot& snapshot)
+   en Microsoft.Reporting.LocalService.CompileReport()
+   en Microsoft.Reporting.WebForms.LocalReport.EnsureExecutionSession()
+   --- Fin del seguimiento de la pila de la excepción interna ---
+   en Microsoft.Reporting.WebForms.LocalReport.EnsureExecutionSession()
+   en Microsoft.Reporting.WebForms.LocalReport.InternalRender(String format, Boolean allowInternalRenderers, String deviceInfo, PageCountMode pageCountMode, CreateAndRegisterStream createStreamCallback, Warning[]& warnings)
+   en Microsoft.Reporting.WebForms.LocalReport.InternalRender(String format, Boolean allowInternalRenderers, String deviceInfo, PageCountMode pageCountMode, String& mimeType, String& encoding, String& fileNameExtension, String[]& streams, Warning[]& warnings)
+   en Microsoft.Reporting.WebForms.LocalReport.Render(String format, String deviceInfo, PageCountMode pageCountMode, String& mimeType, String& encoding, String& fileNameExtension, String[]& streams, Warning[]& warnings)
+   en Microsoft.Reporting.WebForms.Report.Render(String format, String deviceInfo)
+   en Web.Controllers.BaseController.ImprimirPDF(ReportViewer reporte, String nombre) en C:\Users\jos_a\Source\Repos\ORGANIZACION\LabPatologico\Web\Controllers\BaseController.cs:línea 469
+
+
+=========================== 2025-10-28 11:21:43,740 =========================== 
+=============================================================================== 
+System.ArgumentException: Error al imprimir en PDF el Reporte: rptResultadoExamen
+   en Web.Controllers.BaseController.ImprimirPDF(ReportViewer reporte, String nombre) en C:\Users\jos_a\Source\Repos\ORGANIZACION\LabPatologico\Web\Controllers\BaseController.cs:línea 475
+   en Web.Controllers.BaseController.LoadReport(String nombre, String formato, Boolean conImagenes, List`1 parametros, IEnumerable`1 query, String nombreDataSet, IEnumerable`1 query2, String nombreDataSet2, IEnumerable`1 query3, String nombreDataSet3, IEnumerable`1 query4, String nombreDataSet4, IEnumerable`1 query5, String nombreDataSet5) en C:\Users\jos_a\Source\Repos\ORGANIZACION\LabPatologico\Web\Controllers\BaseController.cs:línea 436
+

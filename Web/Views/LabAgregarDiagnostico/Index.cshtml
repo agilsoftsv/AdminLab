@@ -1,0 +1,633 @@
+﻿@using Blo
+@using Model
+@model PAT_EXAMENES
+@{
+    PAT_TIPO_EXAMEN tipoExamen = (PAT_TIPO_EXAMEN)ViewBag.tipoExamen;
+
+    bool minsal =false;
+
+    if(ViewBag.Minsal!=null)
+    {
+        minsal = ViewBag.Minsal;
+    }
+
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@section Scripts {
+    <script src="~/Content/plugins/EditorHTML/ckeditor.js"></script>
+    <script src="~/Content/Plugins/load-image.all.min.js"></script>
+    <script type='text/javascript'>
+
+        /*
+        =========================================================
+        * CAMBIAR TAMAÑO A IMAGEN
+        =========================================================
+        cambia las dimensiones de una imagen y asigna el valor base64
+        a un input hiden para luego ser enviado al web service
+        */
+        function ResizeImage(dataImagen, idInput) {
+            loadImage(
+                dataImagen,
+                function (img) {
+                    var canvas = document.createElement("canvas");
+                    var ctx = canvas.getContext("2d");
+                    var MAX_WIDTH = 500;
+                    var MAX_HEIGHT = 500;
+                    var width = img.width;
+                    var height = img.height;
+
+                    if (width > MAX_WIDTH) {
+                        height *= MAX_WIDTH / width;
+                        width = MAX_WIDTH;
+                    }
+
+                    if (height > MAX_HEIGHT) {
+                        width *= MAX_HEIGHT / height;
+                        height = MAX_HEIGHT;
+                    }
+
+                    canvas.width = width;
+                    canvas.height = height;
+                    ctx.drawImage(img, 0, 0, width, height);
+
+                    data = canvas.toDataURL("image/jpeg").replace(/^data:image\/[a-z]+;base64,/, "");
+                    $(idInput).val(data);
+
+                }, {
+                    orientation: true
+                }
+            );
+        }
+
+
+        $(document).ready(function () {
+            var gridMacro;
+            var gridMicro;
+            var gridDiag;
+
+
+            $('#FOTO').on('change', function (evt) {
+                var fileElement = evt.target;
+
+                //Cambiar resolucion de imagen
+                var ext = fileElement.value.substring(fileElement.value.lastIndexOf(".")).toUpperCase();
+
+                if (ext == ".JPG" || ext == ".JPEG" || ext == ".PNG") {
+                    var target = evt.dataTransfer || evt.target;
+                    var file = target && target.files && target.files[0];
+                    ResizeImage(file, "#FOTO_BASE64");
+                }
+            });
+
+            if ('@minsal' == 'True') {
+                $("#ES_POSITIVO").val('True');
+                document.getElementById("ES_POSITIVO").checked = true;
+            }
+            else {
+                document.getElementById("ES_POSITIVO").checked = false;
+            }
+
+            
+            //$("#ES_POSITIVO").change();
+
+
+           if ('@tipoExamen.MACROSCOPICO'=='True')
+           {
+               $("#divMacro").show();
+           }
+           else
+           {
+               $("#divMacro").hide();
+           }
+
+           if ('@tipoExamen.MICROSCOPICO' == 'True')
+           {
+               $("#divMicro").show();
+           }
+           else
+           {
+               $("#divMicro").hide();
+           }
+
+           if ('@tipoExamen.DIAGNOSTICO' == 'True')
+           {
+               $("#divDiag").show();
+           }
+           else
+           {
+               $("#divDiag").hide();
+           }
+
+            //REALIZA LA LLAMADA A UN MODAL PARA UN NUEVO REGUISTRO
+            function AddMacro() {
+                $("#TIPO_MUESTRA").val(@PAT_EXAMENES.TIPO_MUESTRA_MACROSCOPICO);
+                $("#myModal").modal("show");
+            }
+
+            function AddMicro() {
+                $("#TIPO_MUESTRA").val(@PAT_EXAMENES.TIPO_MUESTRA_MICROSCOPICO);
+                $("#myModal").modal("show");
+            }
+
+            function AddDiag() {
+                $("#TIPO_MUESTRA").val(@PAT_EXAMENES.TIPO_MUESTRA_DIAGNOSTICO);
+                $("#myModal").modal("show");
+            }
+
+            //EVENTO PARA ELIMINAR UN REGISTRO
+            function Remove(e) {
+                bootbox.confirm("@PropertiesBlo.msgConfirmacion", function (result) {
+                    if (result) {
+                        $.ajax({ url: "../LabAgregarDiagnostico/RemoveImg",type:"POST", data: { id: e.data.record.ID } })
+                            .done(function (data, textStatus, jqXHR) {
+
+                           if (e.data.record.TIPO_MUESTA == '@PAT_EXAMENES.TIPO_MUESTRA_MACROSCOPICO') {
+                               gridMacro.reload({id:@ViewBag.ID_EXAMEN});
+                           }
+                           else if (e.data.record.TIPO_MUESTA == '@PAT_EXAMENES.TIPO_MUESTRA_MICROSCOPICO') {
+                               gridMicro.reload({id:@ViewBag.ID_EXAMEN});
+                           }
+                           else {
+                               gridDiag.reload({id:@ViewBag.ID_EXAMEN});
+                           }
+
+                           Mensajes(data.mensaje);
+                       })
+                        .fail(function (data, textStatus, jqXHR) {
+                            $().toastmessage('showErrorToast', "@PropertiesBlo.msgFallo");
+                       });
+                   }
+               });
+             }
+
+           //AQUI SE ESTABLACEN LAS PROPIEDADES Y EVENTOS DEL GRID
+           gridMacro = $("#gridImgMacro").grid({
+               uiLibrary: "bootstrap",
+               minWidth: 600,
+                autoLoad: false,
+                columns: [
+                    { field: "BASE64", title: "Foto", width: 100 },
+                    { field:"FOTO_NOMBRE",title:"Nombre" },
+                    { title: "", field: "Delete", width: 42, type: "icon", icon: "glyphicon-trash btn btn-danger btn-xs", tooltip: "Eliminar", events: { "click": Remove } }
+                ]
+            });
+
+           gridMacro.reload({ id:@ViewBag.ID_EXAMEN});
+
+             //AQUI SE ESTABLACEN LAS PROPIEDADES Y EVENTOS DEL GRID
+             gridMicro = $("#gridImgMicro").grid({
+                 uiLibrary: "bootstrap",
+                 minWidth: 600,
+                 autoLoad: false,
+                 columns: [
+                     { field: "BASE64", title: "Foto", width: 100 },
+                     { field: "FOTO_NOMBRE", title: "Nombre" },
+                     { title: "", field: "Delete", width: 42, type: "icon", icon: "glyphicon-trash btn btn-danger btn-xs", tooltip: "Eliminar", events: { "click": Remove } }
+                 ]
+           });
+
+            gridMicro.reload({ id:@ViewBag.ID_EXAMEN});
+
+             //AQUI SE ESTABLACEN LAS PROPIEDADES Y EVENTOS DEL GRID
+             gridDiag = $("#gridImgDiag").grid({
+                 uiLibrary: "bootstrap",
+                 minWidth: 600,
+                 autoLoad: false,
+                 columns: [
+                     { field: "BASE64", title: "Foto", width: 100 },
+                     { field: "FOTO_NOMBRE", title: "Nombre" },
+                     { title: "", field: "Accion", width: 42, type: "icon", icon: "glyphicon-trash btn btn-danger btn-xs", tooltip: "Eliminar", events: { "click": Remove } }
+                 ]
+             });
+             gridDiag.reload({ id:@ViewBag.ID_EXAMEN});
+
+             gridMacro.on("cellDataBound", function (e, $wrapper, id, column, record) {
+                 if (column.field == "BASE64") {
+                     $wrapper.html('<img src="' + record.BASE64 +'" alt="Foto" width="75" height="75" ><br/>');
+                 }
+             });
+
+
+             gridMicro.on("cellDataBound", function (e, $wrapper, id, column, record) {
+                 if (column.field == "BASE64") {
+                     $wrapper.html('<img src="' + record.BASE64 + '" alt="Foto" width="75" height="75" ><br/>');
+                 }
+            });
+
+
+             gridDiag.on("cellDataBound", function (e, $wrapper, id, column, record) {
+                 if (column.field == "BASE64") {
+                     $wrapper.html('<img src="' + record.BASE64 + '" alt="Foto" width="75" height="75" ><br/>');
+                 }
+             });
+
+
+
+             //EVENTOS DE BOTONES
+             $("#btnAgregarImgMacro").on("click", AddMacro);
+             $("#btnAgregarImgMicro").on("click", AddMicro);
+             $("#btnAgregarImgDiag").on("click", AddDiag);
+
+
+          //VALIDACIONES DEL FORMULARIO
+          $('#formImg').formValidation({
+            icon: {
+                valid: 'glyphicon glyphicon-ok',
+                invalid: 'glyphicon glyphicon-remove',
+                validating: 'glyphicon glyphicon-refresh'
+            },
+            fields: {
+                FOTO: {
+                    validators: {
+                        notEmpty: {
+                            message: 'Debe seleccionar una fotografía'
+                        },
+                        file: {
+                            extension: 'png,jpg,jpeg,gif',
+                            type: 'image/jpeg,image/png,image/gif',
+                            maxSize: 25000000,
+                            message: 'El tamaño del documento no debe superar 25MB y éste debe ser del tipo: .PNG, ,JPEG,.JPG, .GIF'
+                        }
+                    }
+                }
+            } //<<<<<<fin fields>>>>>>>>>>>>>>>>
+        }) //<<<<<formValidation>>>>>>>>>>
+            .on('success.field.fv', function (e, data) {
+                var $parent = data.element.parents('.form-group');
+                $parent.removeClass('has-success');
+                data.element.data('fv.icon').hide();
+            })
+            .on('success.form.fv', function (e) {
+                e.preventDefault();
+               var $form = $(e.target);
+               var bv = $form.data('formValidation');
+
+               var datos = {
+                   ID_EXAMEN: $("#ID_EXAMEN").val(),
+                   TIPO_MUESTRA: $("#TIPO_MUESTRA").val(),
+                   FOTO_BASE64: $("#FOTO_BASE64").val(),
+                   NOMBRE: $("#NOMBRE").val()
+               }
+
+               //Envio de datos
+               $.ajax({
+                   url: $form.attr('action'), type: "POST", data: datos})
+                   .done(function (data, textStatus, jqXHR) {
+                            if ($("#TIPO_MUESTRA").val() == @PAT_EXAMENES.TIPO_MUESTRA_MACROSCOPICO){
+                                gridMacro.reload({id:@ViewBag.ID_EXAMEN});
+                            }
+                            else if ($("#TIPO_MUESTRA").val() == @PAT_EXAMENES.TIPO_MUESTRA_MICROSCOPICO){
+                                gridMicro.reload({id:@ViewBag.ID_EXAMEN});
+                            }
+                            else {
+                                gridDiag.reload({id:@ViewBag.ID_EXAMEN});
+                            }
+
+                            $("#myModal").modal("hide");
+                   })
+                   .fail(function (data, textStatus, jqXHR) {
+                       $("#myModal").modal("hide");
+                       $().toastmessage('showErrorToast', "@PropertiesBlo.msgFallo");
+                   });
+
+
+            });
+
+             //AL CERRAR EL MODAL SE REESTABLECN LOS VALORES
+             $('#myModal').on('hide.bs.modal', function () {
+                 $('#formImg').trigger("reset"); // Resetea los valores de todos campos
+                 $("#formImg").formValidation('resetForm'); // Elimina las clases de validacion
+             });
+
+             $("#FOTO").filestyle({
+                 buttonName: 'btn-info',
+                 buttonText: 'Seleccione una foto'
+             });
+
+
+             //Asignacion de Select2 a una clase CSS
+             $(".select2-single").select2({
+                 language: "es",
+                 width: '100%'
+             });
+
+             $("#PLAN_MACRO").change(function () {
+
+
+                 $.ajax({ url: '@Url.Action("SetPlantilla")', type: "POST", data: { ID_PLANTILLA: $("#PLAN_MACRO").val() } })
+                            .done(function (data, textStatus, jqXHR) {
+
+                                CKEDITOR.instances["MACROSCOPICO"].setData(data.PLANTILLA);
+
+                       })
+                        .fail(function (data, textStatus, jqXHR) {
+                            $().toastmessage('showErrorToast', "@PropertiesBlo.msgFallo");
+                       });
+
+             });
+
+             $("#PLAN_MICRO").change(function () {
+
+                  $.ajax({ url:'@Url.Action("SetPlantilla")', type: "POST", data: { ID_PLANTILLA: $("#PLAN_MICRO").val() } })
+                            .done(function (data, textStatus, jqXHR) {
+
+                                CKEDITOR.instances["MICROSCOPICO"].setData(data.PLANTILLA);
+
+                       })
+                        .fail(function (data, textStatus, jqXHR) {
+                            $().toastmessage('showErrorToast', "@PropertiesBlo.msgFallo");
+                       });
+
+
+             });
+
+             $("#PLAN_DIAG").change(function () {
+
+                   $.ajax({ url: '@Url.Action("SetPlantilla")', type: "POST", data: { ID_PLANTILLA: $("#PLAN_DIAG").val() } })
+                            .done(function (data, textStatus, jqXHR) {
+
+                                CKEDITOR.instances["DIAGNOSTICO"].setData(data.PLANTILLA);
+
+                       })
+                        .fail(function (data, textStatus, jqXHR) {
+                            $().toastmessage('showErrorToast', "@PropertiesBlo.msgFallo");
+                       });
+
+
+             });
+
+             if ('@ViewBag.mensaje' != '') {
+                  $().toastmessage('showErrorToast','@ViewBag.mensaje');
+             }
+
+         });
+    </script>
+}
+
+<!-- Content Header (Page header) -->
+<section class="content-header">
+    <h1>
+        @tipoExamen.NOMBRE
+        <small>LABORATORIO</small>
+    </h1>
+</section>
+
+
+<!-- Main content -->
+<section class="content" style="padding-top:0; padding-bottom:0; ">
+    <div class="box box-primary" style="margin-bottom:0; ">
+        <div class="box-body">
+
+            <form id="formBiopsia" action="/LabAgregarDiagnostico/Save" method="post">
+
+                <input type="hidden" id="ID" name="ID" value="@ViewBag.ID_EXAMEN" />
+                <div class="form-group">
+                    <label for="ID_CLIENTE">Médico Remitente:</label>
+                    <select name=ID_CLIENTE class="form-control select2-single" disabled>
+                        <option value="">Seleccione ...</option>
+                        @foreach (ADM_CLIENTES item in (List<ADM_CLIENTES>)ViewBag.clientes)
+                        {
+                            if (item.ID == Model.ID_CLIENTE)
+                            {
+                                <option value=@item.ID selected>@item.NOMBRE</option>
+                            }
+                            else
+                            {
+                                <option value=@item.ID>@item.NOMBRE</option>
+                            }
+                        }
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="CODIGO">Código:</label>
+                    <input class="form-control " name="CODIGO" type="text" maxlength="60" value="@Model.CODIGO" disabled/>
+                </div>
+                <div class="form-group">
+                    <label for="FECHA_REPORTE">Fecha de reporte:</label>
+                    <input class="form-control dpicker" name="FECHA_REPORTE" type="text" maxlength="10" value="@Model.FECHA_REPORTE" disabled/>
+                </div>
+                <div class="form-group">
+                    <label for="FECHA_RECIBIDA">Fecha recibida:</label>
+                    <input class="form-control dpicker" name="FECHA_RECIBIDA" type="text" maxlength="10" value="@Model.FECHA_RECIBIDA" disabled />
+                </div>
+                <div class="form-group">
+                    <label for="ID_HOSPITAL">Hospital:</label>
+                    <select name=ID_HOSPITAL class="form-control select2-single" disabled>
+                        <option value="">Seleccione ...</option>
+                        @foreach (ADM_HOSPITALES item in (List<ADM_HOSPITALES>)ViewBag.hospitales)
+                        {
+                            if (item.ID == Model.ID_HOSPITAL)
+                            {
+                                <option value=@item.ID selected>@item.NOMBRE</option>
+                            }
+                            else
+                            {
+                                <option value=@item.ID>@item.NOMBRE</option>
+                            }
+
+                        }
+                    </select>
+                </div>               
+
+                <div class="box box-primary collapsed-box" id="divMacro">
+                    <div class="box-header with-border" >
+                        <h3 class="box-title">MACROSCOPICO</h3>
+                        <div class="box-tools pull-right">
+                            <button type="button" class="btn btn-box-tool" data-widget="collapse">
+                                <i class="fa fa-plus"></i>
+
+                            </button>
+                      
+                        </div>
+                    </div>                    
+
+                    <!-- /.box-header -->
+                    <div class="box-body">
+
+                        <h5 class="box-title"><b>GRABACIÓN MACRO</b></h5>                      
+                        <div id="controls">
+                            <button  type="button" class="btn btn-info" id="recordButton">Grabar</button>
+                            <button type="button" class="btn btn-default" id="pauseButton" disabled>Pausar</button>
+                            <button type="button" class="btn btn-danger" id="stopButton" disabled>Detener</button>
+                        </div>
+                        <div id="formats" hidden></div>
+                        <p><strong>Grabaciones:</strong></p>
+                        <ol id="recordingsList">
+                            <li id="grabado">
+                            <audio controls="" src="LabAgregarDiagnostico/audioExamen?examen=@Model.ID">
+                                </audio></li>
+                        </ol>
+                        <!-- insertando estos scripts al final para poder usar todos los elementos en el DOM -->
+                        <script src="https://cdn.rawgit.com/mattdiamond/Recorderjs/08e7abd9/dist/recorder.js"></script>
+                        <script src="~/Content/app.js"></script>
+
+                            <div class="form-group">
+                                <label for="PLAN_MACRO">Plantilla a usar:</label>
+                                <select id="PLAN_MACRO" name="PLAN_MACRO" class="form-control select2-single">
+                                    <option value="">Seleccione</option>
+                                    @foreach (var item in (List<PAT_EXAMENES_PLANTILLAS>)ViewBag.PlantillasMacro)
+                                    {
+                                        <option value=@item.ID>@item.NOMBRE_PLANTILLA</option>
+                                    }
+                                </select>
+                            </div>
+                            <textarea id="MACROSCOPICO" name="MACROSCOPICO" class="ckeditor">@Model.MACROSCOPICO</textarea>
+                        </div>
+                    <!-- /.box-body -->
+                    <div class="box-footer clearfix">
+                        <div class="row">
+                      
+                            <div class="col-md-3">
+                                <button type="button" id="btnAgregarImgMacro" class="btn btn-primary pull-left"><span class='glyphicon glyphicon-plus'></span>Agregar foto</button>
+                            </div>
+                        </div>
+                        <div class="table-responsive" style="overflow-y: hidden; ">
+                            @*Definicion de tabla y origen da datos (Metodo del controller)*@
+                            <table id="gridImgMacro" data-source="@Url.Action("GetImgMacro")"></table>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="box box-primary collapsed-box" id="divMicro">
+                    <div class="box-header with-border">
+                        <h3 class="box-title">MICROSCOPICO</h3>
+                  
+                        <div class="box-tools pull-right">
+                            <button type="button" class="btn btn-box-tool" data-widget="collapse">
+                                <i class="fa fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <!-- /.box-header -->
+                    <div class="box-body">
+                            <div class="form-group">
+                                <select id="PLAN_MICRO" name="PLAN_MICRO" class="form-control select2-single">
+                                    <option value="">Seleccione</option>
+                                    @foreach (var item in (List<PAT_EXAMENES_PLANTILLAS>)ViewBag.PlantillasMicro)
+                                    {
+                                        <option value=@item.ID>@item.NOMBRE_PLANTILLA</option>
+                                    }
+                                </select>
+                            </div>
+                        <textarea id="MICROSCOPICO" name="MICROSCOPICO" class="ckeditor">@Model.MICROSCOPICO</textarea>
+                    </div>
+                    <!-- /.box-body -->
+                    <div class="box-footer clearfix">
+                        <div class="row">
+                            <div class="col-md-3">
+                                <button type="button" id="btnAgregarImgMicro" class="btn btn-primary pull-left"><span class='glyphicon glyphicon-plus'></span>Agregar foto</button>
+                            </div>
+                        </div>
+                        <div class="table-responsive" style="overflow-y: hidden; ">
+                            @*Definicion de tabla y origen da datos (Metodo del controller)*@
+                            <table id="gridImgMicro" data-source="@Url.Action("GetImgMicro")"></table>
+                        </div>
+                    </div>
+                </div>
+               
+
+                <div class="box box-primary collapsed-box" id="divDiag">
+                    <div class="box-header with-border">
+                        <h3 class="box-title">DIAGNOSTICO</h3>
+                    
+                        <div class="box-tools pull-right">
+                            <button type="button" class="btn btn-box-tool" data-widget="collapse">
+                                <i class="fa fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <!-- /.box-header -->
+                    <div class="box-body">
+                            <div class="form-group">
+                                <select id="PLAN_DIAG" name="PLAN_DIAG" class="form-control select2-single">
+                                    <option value="">Seleccione</option>
+                                    @foreach (var item in (List<PAT_EXAMENES_PLANTILLAS>)ViewBag.PlantillasDiag)
+                                    {
+                                        <option value=@item.ID>@item.NOMBRE_PLANTILLA</option>
+                                    }
+                                </select>
+                            </div>
+                        <textarea id="DIAGNOSTICO" name="DIAGNOSTICO" class="ckeditor">@Model.DIAGNOSTICO</textarea>
+                    </div>
+                    <!-- /.box-body -->
+                    <div class="box-footer clearfix">
+                        <div class="row">
+                            <div class="col-md-3">
+                                <button type="button" id="btnAgregarImgDiag" class="btn btn-primary pull-left"><span class='glyphicon glyphicon-plus'></span>Agregar foto</button>
+                            </div>
+                        </div>
+                        <div class="table-responsive" style="overflow-y: hidden; ">
+                            @*Definicion de tabla y origen da datos (Metodo del controller)*@
+                            <table id="gridImgDiag" data-source="@Url.Action("GetImgDiag")"></table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel-footer">
+
+                    <p class="pull-left">
+                        <label class="pure-material-checkbox">
+                            <input type="checkbox" id="checkFinalidado" name="checkFinalidado" value="true">
+                            <span>
+                                Marcar como Finalizado.
+                            </span>
+                        </label>
+                    </p>
+                    <label class="pure-material-checkbox">
+                        <input type="checkbox" id="ES_POSITIVO" name="ES_POSITIVO" value="true">
+                        <span>
+                            Reportar a MINSAL
+                        </span>
+                    </label>
+
+                    <div class="text-right">
+                        <a href="/LabExamenesDiagnostico" class="btn btn-default" data-dismiss="modal">@PropertiesBlo.btnCancelar</a>
+                     @*   @if (Model.ID_PATOLOGO.Value == (int)ViewBag.idUsuario)*@
+                            @*{*@
+                            <input type="submit" value="@PropertiesBlo.btnGuardar" class="btn btn-primary">
+                            @*}*@
+                    </div>
+                </div>
+
+            </form>
+
+        </div>
+    </div><!-- /.box -->
+</section><!-- /.content -->
+
+
+<div id='myModal' class='modal fade' data-backdrop="static">
+    <div class="modal-dialog">
+        <form id="formImg" action="/LabAgregarDiagnostico/AddImg"  method="post">
+            <div class="panel panel-primary">
+                <div class="panel-heading">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">x</button>
+                    Foto
+                </div>
+                <div class="panel-body">
+                    <input type="hidden" name="ID_EXAMEN" id="ID_EXAMEN" value="@ViewBag.ID_EXAMEN" />
+                    <input type="hidden" id="TIPO_MUESTRA" name="TIPO_MUESTRA" />
+                    <input type="hidden" value="" name="FOTO_BASE64" id="FOTO_BASE64" />
+
+                    <div class="form-group">
+                        <label for="FOTO">Archivo</label>
+                        <input id="FOTO" type="file" name="FOTO" />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="NOMBRE">Nombre</label>
+                        <input id="NOMBRE" name="NOMBRE" class="form-control" />
+                    </div>
+
+                </div>
+                <div class="panel-footer text-right">
+                    <button class="btn btn-default" data-dismiss="modal">@PropertiesBlo.btnCancelar</button>
+                    <input type="submit" value="@PropertiesBlo.btnGuardar" class="btn btn-primary">
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

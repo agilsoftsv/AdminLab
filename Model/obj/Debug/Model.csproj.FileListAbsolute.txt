@@ -1,0 +1,12 @@
+C:\Users\jos_a\Source\Repos\ORGANIZACION\LabPatologico\Model\bin\Debug\Model.dll.config
+C:\Users\jos_a\Source\Repos\ORGANIZACION\LabPatologico\Model\bin\Debug\Model.dll
+C:\Users\jos_a\Source\Repos\ORGANIZACION\LabPatologico\Model\bin\Debug\Model.pdb
+C:\Users\jos_a\Source\Repos\ORGANIZACION\LabPatologico\Model\bin\Debug\EntityFramework.dll
+C:\Users\jos_a\Source\Repos\ORGANIZACION\LabPatologico\Model\bin\Debug\EntityFramework.SqlServer.dll
+C:\Users\jos_a\Source\Repos\ORGANIZACION\LabPatologico\Model\bin\Debug\EntityFramework.xml
+C:\Users\jos_a\Source\Repos\ORGANIZACION\LabPatologico\Model\bin\Debug\EntityFramework.SqlServer.xml
+C:\Users\jos_a\Source\Repos\ORGANIZACION\LabPatologico\Model\obj\Debug\Model.csproj.AssemblyReference.cache
+C:\Users\jos_a\Source\Repos\ORGANIZACION\LabPatologico\Model\obj\Debug\Model.csproj.CoreCompileInputs.cache
+C:\Users\jos_a\Source\Repos\ORGANIZACION\LabPatologico\Model\obj\Debug\Model.csproj.Up2Date
+C:\Users\jos_a\Source\Repos\ORGANIZACION\LabPatologico\Model\obj\Debug\Model.dll
+C:\Users\jos_a\Source\Repos\ORGANIZACION\LabPatologico\Model\obj\Debug\Model.pdb

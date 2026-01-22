@@ -1,0 +1,221 @@
+﻿@using Model
+@using Blo
+@model   List<PAT_NOTIFICACIONES>
+@{
+    Layout = null;
+}
+
+
+<script src="~/Content/plugins/bootstrap/js/bootstrap-filestyle.min.js"></script>
+
+<script type="text/javascript">
+
+    $(document).ready(function () {
+
+
+        $('.direct-chat-messages').slimScroll({
+            color: '#3c8dbc',
+            alwaysVisible: true,
+            railVisible: true,
+            height: '400px',
+        });
+
+        $("#chatArchivos").filestyle({
+            buttonName: 'btn-info',
+            buttonText: 'Seleccione un documento'
+        });
+
+
+        $('#formAdjuntos').formValidation({
+            icon: {
+                valid: 'glyphicon glyphicon-ok',
+                invalid: 'glyphicon glyphicon-remove',
+                validating: 'glyphicon glyphicon-refresh'
+            },
+            fields: {
+                chatContactos: {
+                    validators: {
+                        notEmpty: {
+                            message: 'Debe seleccionar un contacto'
+                        }
+                    }
+                },
+                chatMensaje: {
+                    validators: {
+                        notEmpty: {
+                            message: 'Ingrese un mensaje'
+                        }
+                    }
+                },
+                chatArchivos: {
+                    validators: {
+                        file: {
+                            extension: 'pdf,doc,docx,xls,xlsx,png,jpg,jpeg,gif',
+                            type: 'application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,,image/jpeg,image/png,image/gif',
+                            maxSize: 25000000,
+                            message: 'El tamaño del documento no debe superar 25MB y éste debe ser del tipo: .PDF, .DOC, .DOCX, .XLS, .XLSX, .PNG, ,JPEG,.JPG, .GIF'
+                        }
+                    }
+                }
+            } //<<<<<<fin fields>>>>>>>>>>>>>>>>
+        }) //<<<<<formValidation>>>>>>>>>>
+            .on('success.field.fv', function (e, data) {
+                var $parent = data.element.parents('.form-group');
+                $parent.removeClass('has-success');
+                data.element.data('fv.icon').hide();
+            })
+            .on('success.form.fv', function (e) {
+                e.preventDefault();
+
+                var $form = $(e.target);
+                var bv = $form.data('formValidation');
+                var formData = new FormData(e.target);
+
+                $.ajax({
+                    url: $form.attr("action"), type: e.target.method, data: formData,
+                    mimeType: "multipart/form-data",
+                    contentType: false,
+                    cache: false,
+                    processData: false,
+                    success: function (data, textStatus, jqXHR) {
+                        $("#myModalNotas").modal("hide");
+                        load_Notas();
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        $().toastmessage('showErrorToast', "No es posible realizar la transaccion");
+                }
+            });
+
+
+            });
+
+        //SELECTS
+        $('#chatContactos').selectpicker({
+            actionsBox: true,
+            liveSearch: true,
+            size: 6,
+            selectAllText: "Todos",
+            deselectAllText: "Ninguno",
+            noneSelectedText: "Seleccione"
+        });
+
+    });
+</script>
+
+
+<!-- Construct the box with style you want. Here we are using box-danger -->
+<!-- Then add the class direct-chat and choose the direct-chat-* contexual class -->
+<!-- The contextual class should match the box, so we are using direct-chat-danger -->
+<div id='myModalNotas' class='modal fade' data-backdrop="static">
+    <div class="modal-dialog" style="width:80%">
+        <div class="panel panel-primary">
+            <div class="panel-heading">
+                <button type="button" class="close" onclick="window.location.reload();">x</button>
+                Notificaciones
+            </div>
+            <div class="panel-body">
+                <div class="box box-primary direct-chat direct-chat-primary">
+                    <div class="row">
+                        <div class="col-md-8">
+                            <div class="box-body">
+                                <!-- Conversations are loaded here -->
+                                <div class="direct-chat-messages">
+
+                                    @foreach (var item in Model)
+                                    {
+                                        if (item.ID_REMITENTE != (int)ViewBag.id_usuario)
+                                        {
+                                       <!-- Message. Default to the left -->
+                                            <div class="direct-chat-msg">
+                                                <div class="direct-chat-info clearfix">
+                                                    <span class="direct-chat-name pull-left"><button class="btn btn-box-tool" onclick="fin_Notas(@item.ID)" data-widget="remove"><i class="fa fa-times"></i></button>Para: @item.NOMBRE_REMITENTE</span>
+                                                    <span class="direct-chat-timestamp pull-right">@item.FECHA_CREACION</span>
+                                                </div>
+                                                <!-- /.direct-chat-info -->
+                                                <img src="data:image/png;base64,@item.FOTO_REMITENTE" class="direct-chat-img" alt="Usuario">
+                                                <!-- /.direct-chat-img -->
+                                                <div class="direct-chat-text">
+                                                    @item.DESCRIPCION
+                                                </div>
+
+                                                @if (!string.IsNullOrEmpty(item.ARCHIVO_NOMBRE))
+                                                {
+                                                    <div>
+                                                        <a title="Descargar" href="../LabNotificacion/DescargarArchivo?id=@item.ID" download> <span class="glyphicon glyphicon-save"> @item.ARCHIVO_NOMBRE</span></a>
+                                                    </div>
+                                                }
+
+                                                <!-- /.direct-chat-text -->
+                                            </div>
+                                                        <!-- /.direct-chat-msg -->
+                                        }
+                                        else
+                                        {
+                                                          <!-- Message to the right -->
+                                            <div class="direct-chat-msg right">
+                                                <div class="direct-chat-info clearfix">
+                                                    <span class="direct-chat-name pull-right">De: @item.NOMBRE_DESTINATARIO <button class="btn btn-box-tool" onclick="fin_Notas(@item.ID)" data-widget="remove"><i class="fa fa-times"></i></button> </span>
+                                                    <span class="direct-chat-timestamp pull-left">@item.FECHA_CREACION</span>
+                                                </div>
+                                                <!-- /.direct-chat-info -->
+                                                <img src="data:image/png;base64,@item.FOTO_DESTINATARIO" class="direct-chat-img" alt="Usuario">
+                                                <!-- /.direct-chat-img -->
+                                                <div class="direct-chat-text">
+                                                    @item.DESCRIPCION
+                                                </div>
+                                                @if (!string.IsNullOrEmpty(item.ARCHIVO_NOMBRE))
+                                                {
+                                                    <div class="pull-right">
+                                                        <a title="Descargar" href="../LabNotificacion/DescargarArchivo?id=@item.ID" download> <span class="glyphicon glyphicon-save"> @item.ARCHIVO_NOMBRE</span></a>
+                                                    </div>
+                                                }
+                                                <!-- /.direct-chat-text -->
+                                            </div>
+                                <!-- /.direct-chat-msg -->
+                                        }
+                                    }
+
+                                </div>
+                                <!--/.direct-chat-messages-->
+                            </div>
+                        </div>
+                        <div class="col-md-4 ">
+                            <div class="box-footer">
+                                <form id="formAdjuntos" action="/LabNotificacion/Save" enctype="multipart/form-data" method="post">
+                                    <div class="form-group">
+                                        <label for="chatContactos">Contactos</label>
+                                        <select id="chatContactos" name="chatContactos" class="form-control" multiple>
+                                            @foreach (SEG_ROL_USUARIO item in (List<SEG_ROL_USUARIO>)ViewBag.contactos)
+                                            {
+                                                <option value=@item.ID>@item.NOMBRE</option>
+                                            }
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="chatArchivos">Archivo</label>
+                                        <input id="chatArchivos" type="file" name="chatArchivos" /><br />
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="chatMensaje">Mensaje</label>
+                                        <textarea rows="7" id="chatMensaje" name="chatMensaje" placeholder="Enviar mensaje ..." class="form-control" />
+                                    </div>
+                                    <div class="pull-right">
+                                        <button type="submit" class="btn btn-primary btn-flat">Enviar</button>
+                                    </div>
+
+
+                                </form>
+                            </div>
+                           
+                        </div>
+                    </div>
+    
+             
+            
+                </div>
+                <!--/.direct-chat -->
+            </div>
+
+        </div>
+    </div>
+</div>

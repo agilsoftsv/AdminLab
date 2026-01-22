@@ -1,0 +1,510 @@
+@using Blo
+@using Model
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@section Scripts {
+    <script type='text/javascript'>
+        $(document).ready(function () {
+            var gridA;
+            var gridB;
+            var gridC;
+            var gridD;
+
+
+         //ANALIZAR SELECCION MULTIPLE (GRID) ASEGURADORA
+        $("#btnAplicar").on("click", function () {
+            bootbox.confirm("@PropertiesBlo.msgConfirmacion", function (result) {
+                if (result) {
+                    var ids = gridA.getSelections();
+
+                    if (ids.length > 0) {
+                        $.ajax({ url: '@Url.Action("SaveColaborador")', type: "POST", data: { idColaborador: $("#ID_COLABORADOR").val(), ids: ids} })
+                           .done(function (data, textStatus, jqXHR) {
+                               Mensajes(data.mensaje);
+                               gridA.reload();
+                           })
+                           .fail(function (data, textStatus, jqXHR) {
+                               $().toastmessage('showErrorToast', "@PropertiesBlo.msgFallo");
+                           });
+                    }
+                };
+            });
+        });
+
+              $("#btnAplicar2").on("click", function () {
+            bootbox.confirm("@PropertiesBlo.msgConfirmacion", function (result) {
+                if (result) {
+                    var ids2 = gridB.getSelections();
+
+                    if (ids2.length > 0) {
+                        $.ajax({ url: '@Url.Action("SaveReasignarColaborador")', type: "POST", data: { idColaborador2: $("#ID_COLABORADOR2").val(), ids2: ids2} })
+                           .done(function (data, textStatus, jqXHR) {
+                               Mensajes(data.mensaje);
+                               gridB.reload();
+                           })
+                           .fail(function (data, textStatus, jqXHR) {
+                               $().toastmessage('showErrorToast', "@PropertiesBlo.msgFallo");
+                           });
+                    }
+                };
+            });
+        });
+
+            $("#btnAplicar3").on("click", function () {
+            bootbox.confirm("@PropertiesBlo.msgConfirmacion", function (result) {
+                if (result) {
+                    var ids3 = gridC.getSelections();
+
+                    if (ids3.length > 0) {
+                        $.ajax({ url: '@Url.Action("SaveSolicitudColaborador")', type: "POST", data: { idColaborador3: $("#ID_COLABORADOR3").val(), ids3: ids3} })
+                           .done(function (data, textStatus, jqXHR) {
+                               Mensajes(data.mensaje);
+                               gridC.reload();
+                           })
+                           .fail(function (data, textStatus, jqXHR) {
+                               $().toastmessage('showErrorToast', "@PropertiesBlo.msgFallo");
+                           });
+                    }
+                };
+            });
+        });
+
+        $("#btnReporte").on("click", function () {
+
+            if ($("#ID_COLABORADOR").val() != null && $("#ID_COLABORADOR").val() != 0)
+            {
+                var win = window.open("../AdmAsignacionColaborador/Reporte?id=" + $("#ID_COLABORADOR").val(), '_blank');
+                     win.focus();
+            }
+        }
+        );
+
+        $("#btnReporte3").on("click", function () {
+
+            if ($("#ID_COLABORADOR3").val() != null && $("#ID_COLABORADOR3").val() != 0) {
+                var win = window.open("../AdmAsignacionColaborador/ReporteSolicitud?id=" + $("#ID_COLABORADOR3").val(), '_blank');
+                win.focus();
+            }
+        }
+        );
+
+        //AQUI SE ESTABLACEN LAS PROPIEDADES Y EVENTOS DEL GRID
+        gridA = $("#grid").grid({
+            uiLibrary: "bootstrap",
+            minWidth: 600,
+            //autoLoad: false,
+            primaryKey: 'ID_EXAMEN',
+            selectionType: 'multiple',
+            selectionMethod: 'checkbox',
+            columns: [
+                { field: "CODIGO", title: "Código", width: 80, align: 'center', sortable: true  },
+                { field: "CLIENTE", title: "Cliente", width: 150, align: 'center', sortable: true },
+                { field: "PACIENTE", title: "Paciente", width: 150, align: 'center', sortable: true },
+                { field: "HOSPITAL", title: "Lugar", width: 150, align: 'center', sortable: true },
+                { field: "CREADO_EN", title: "Fecha examen", width: 100, align: 'center', type: 'date', format: 'dd/mm/yyyy', sortable: true },
+                { field: "PRECIO_BASE", title: "Precio Examen", align: 'right', width: 150, tmpl: "<span class='currency'>{PRECIO_BASE}</span>", sortable: true },
+                { field: "PRECIO_PAGO", title: "Valor del Examen", align: 'right', width: 150, tmpl: "<span class='currency'>{PRECIO_PAGO}</span>", sortable: true },
+                { field: "PAGO_CLIENTE", title: "Valor a pagar", align: 'right', width: 150, tmpl: "<span class='currency'>{PAGO_CLIENTE}</span>", sortable: true }
+            ],
+
+            pager: { enable: true, limit: 5, sizes: [5, 10, 20, 100] }
+        });
+        gridA.on('dataBound', function (e, records, totalRecords) {
+            $(".currency").inputmask({ removeMaskOnSubmit: true, autoUnmask: true, alias: "numeric", prefix: "$ ", groupSeparator: ',', autoGroup: true, digits: 2, digitsOptional: false, placeholder: '0' });
+        });
+        gridA.on('dataBound', function (e, records, totalRecords) {
+            $(".porcent").inputmask({ clearMaskOnLostFocus: false, removeMaskOnSubmit: true, autoUnmask: true, alias: "percentage", groupSeparator: ',', autoGroup: true, digits: 2, digitsOptional: false, placeholder: '0' });
+        });
+
+
+        gridB = $("#grid2").grid({
+            uiLibrary: "bootstrap",
+            minWidth: 600,
+            primaryKey: 'ID',
+            selectionType: 'multiple',
+            selectionMethod: 'checkbox',
+            columns: [
+                { field: "CODIGO", title: "Código", width: 80, align: 'center', sortable: true },
+                { field: "CLIENTE", title: "Cliente", width: 150, align: 'center', sortable: true },
+                { field: "PACIENTE", title: "Paciente", width: 150, align: 'center', sortable: true },
+                { field: "HOSPITAL", title: "Lugar", width: 150, align: 'center', sortable: true },
+                { field: "COLABORADOR", title: "Asignado A", width: 150, align: 'center', sortable: true },
+                { field: "FECHA_ASIGNACION", title: "Asignado el", width: 100, align: 'center', type: 'date', format: 'dd/mm/yyyy', sortable: true },
+                //{ field: "PRECIO_BASE", title: "Precio Examen", align: 'right', width: 150, tmpl: "<span class='currency'>{PRECIO_BASE}</span>", sortable: true },
+                { field: "PRECIO_PAGO", title: "Valor del Examen", align: 'right', width: 150, tmpl: "<span class='currency'>{PRECIO_PAGO}</span>", sortable: true },
+                { field: "PAGO_CLIENTE", title: "Valor a pagar", align: 'right', width: 150, tmpl: "<span class='currency'>{PAGO_CLIENTE}</span>", sortable: true }
+            ],
+
+            pager: { enable: true, limit: 5, sizes: [5, 10, 20, 100] }
+        });
+        gridB.on('dataBound', function (e, records, totalRecords) {
+            $(".currency").inputmask({ removeMaskOnSubmit: true, autoUnmask: true, alias: "numeric", prefix: "$ ", groupSeparator: ',', autoGroup: true, digits: 2, digitsOptional: false, placeholder: '0' });
+        });
+        gridB.on('dataBound', function (e, records, totalRecords) {
+            $(".porcent").inputmask({ clearMaskOnLostFocus: false, removeMaskOnSubmit: true, autoUnmask: true, alias: "percentage", groupSeparator: ',', autoGroup: true, digits: 2, digitsOptional: false, placeholder: '0' });
+        });
+
+
+        gridC = $("#grid3").grid({
+            uiLibrary: "bootstrap",
+            minWidth: 600,
+            //autoLoad: false,
+            primaryKey: 'ID',
+            selectionType: 'multiple',
+            selectionMethod: 'checkbox',
+            columns: [
+                { field: "CREADO_EN", title: "Fecha Solicitud", width: 100, align: 'center', type: 'date', format: 'dd/mm/yyyy', sortable: true },
+                { field: "SOLICITUD", title: "Referencia", width: 150, align: 'center'},
+                { field: "CLIENTE", title: "Cliente", width: 250, align: 'center'},
+                { field: "PACIENTE", title: "Paciente", width: 250, align: 'center' },                
+                { field: "HOSPITAL", title: "Lugar", align: 'left' },
+                { field: "DESCRIPCION", title: "Indicaciones", width: 150, align: 'center' }
+            ],
+
+            pager: { enable: true, limit: 20, sizes: [5, 10, 20, 100] }
+        });
+        
+            
+
+        gridD = $("#grid4").grid({
+            uiLibrary: "bootstrap",
+            minWidth: 600,
+            autoLoad: false,
+            primaryKey: 'ID',
+            selectionType: 'multiple',
+            selectionMethod: 'checkbox',
+            columns: [
+                { field: "FECHA_ASIGNACION", title: "Asignado el", width: 100, align: 'center', type: 'date', format: 'dd/mm/yyyy', sortable: true },  
+                { field: "SOLICITUD", title: "Referencia", width: 80, align: 'center' },
+                { field: "CLIENTE", title: "Cliente", width: 150, align: 'center'},
+                { field: "PACIENTE", title: "Paciente", width: 150, align: 'center' },
+                { field: "HOSPITAL", title: "Lugar", width: 150, align: 'center', sortable: true },
+                { field: "DESCRIPCION", title: "Indicaciones", width: 150, align: 'center' },
+                { field: "COLABORADOR", title: "Asignado A", width: 150, align: 'center'}
+                             
+            ],
+
+            pager: { enable: true, limit: 5, sizes: [5, 10, 20, 100] }
+        });
+
+
+        //EVENTO QUE PERMITE BUSCAR POR TODOS LOS CAMPOS
+        function Search() {
+            gridA.reload({ page: 1, searchString: $("#txtBuscar").val() });
+        }
+
+        function Search2() {
+            gridB.reload({ page: 1, searchString: $("#txtBuscar2").val() });
+        }
+
+        function Search3() {
+            gridC.reload({ page: 1, searchString: $("#txtBuscar3").val() });
+        }
+
+        function Search4() {
+            gridD.reload({ page: 1, searchString: $("#txtBuscar4").val() });
+        }
+
+        $('#txtBuscar').keypress(function (e) {
+            if (e.which == 13) {
+                Search();
+            }
+        });
+
+        $('#txtBuscar2').keypress(function (e) {
+            if (e.which == 13) {
+                Search2();
+            }
+        });
+
+        $('#txtBuscar3').keypress(function (e) {
+            if (e.which == 13) {
+                Search3();
+            }
+        });
+
+        $('#txtBuscar4').keypress(function (e) {
+            if (e.which == 13) {
+                Search4();
+            }
+        });
+
+             //EVENTOS DE BOTONES
+        $("#btnBuscar").on("click", Search);
+
+        $("#btnBuscar2").on("click", Search2);
+
+        $("#btnBuscar3").on("click", Search3);
+
+        $("#btnBuscar4").on("click", Search4);
+
+             //Asignacion de Select2 a una clase CSS
+             $(".select2-single").select2({
+                 language: "es",
+                 width: '100%'
+             });
+
+         });
+    </script>
+}
+
+<!-- Content Header (Page header) -->
+<section class="content-header">
+    <h1>
+        ASIGNAR A COLABORADOR
+        <small>ADMINISTRACION</small>
+    </h1>
+</section>
+
+
+<!-- Main content -->
+<section class="content" style="padding-top:0;padding-bottom:0;">
+    <div class="box box-primary" style="margin-bottom:0;">
+        <div class="box-body">
+
+            <div class="box box-primary box-solid">
+                <div class="box-header with-border">
+                    <h3 class="box-title">EXAMENES PENDIENTES DE ASIGNAR</h3>
+                    <div class="box-tools pull-right">
+                        <button type="button" class="btn btn-box-tool" data-widget="collapse">
+                            <i class="fa fa-minus"></i>
+                        </button>
+                    </div>
+                </div>
+                <!-- /.box-header -->
+                <div class="box-body">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="input-group pull-right">
+                                <input type="text" id="txtBuscar" class="form-control" placeholder="Buscar por código o Paciente">
+                                <span class="input-group-btn">
+                                    <button type="submit" id="btnBuscarAseguradora" class="form-control btn btn-primary"><span class='glyphicon glyphicon glyphicon-search'></span></button>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="table-responsive">
+                                @*Definicion de tabla y origen da datos (Metodo del controller)*@
+                                <table id="grid" data-source="@Url.Action("GetExamenesColaboradores")"></table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- /.box-body -->
+                <div class="box-footer clearfix">
+                    <div class="row">
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label>...</label>
+                                <button type="button" id="btnAplicar" class="form-control btn btn-primary"> Asignar Examenes</button>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label for="ID_COLABORADOR">Colaborador</label>
+                                <select id="ID_COLABORADOR" name="ID_COLABORADOR" class="form-control select2-single">
+                                    @foreach (var item in (List<ADM_COLABORADORES>)ViewBag.colaboradores)
+                                    {
+                                        <option value=@item.ID>@item.DESCRIPCION</option>
+                                    }
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label>...</label>
+                                <button type="button" id="btnReporte" class="form-control btn btn-warning"> Asignaciones del Colaborador</button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="box box-primary box-solid">
+                <div class="box-header with-border">
+                    <h3 class="box-title">EXAMENES ASIGNADOS</h3>
+                    <div class="box-tools pull-right">
+                        <button type="button" class="btn btn-box-tool" data-widget="collapse">
+                            <i class="fa fa-minus"></i>
+                        </button>
+                    </div>
+                </div>
+                <!-- /.box-header -->
+                <div class="box-body">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="input-group pull-right">
+                                <input type="text" id="txtBuscar2" class="form-control" placeholder="Buscar por código o Paciente o Medico">
+                                <span class="input-group-btn">
+                                    <button type="submit" id="btnBuscarAseguradora2" class="form-control btn btn-primary"><span class='glyphicon glyphicon glyphicon-search'></span></button>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="table-responsive">
+                                @*Definicion de tabla y origen da datos (Metodo del controller)*@
+                                <table id="grid2" data-source="@Url.Action("GetMisExamenesAsignados")"></table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- /.box-body -->
+                <div class="box-footer clearfix">
+                    <div class="row">
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label>...</label>
+                                <button type="button" id="btnAplicar2" class="form-control btn btn-primary"> Volver a Asignar Examenes</button>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label for="ID_COLABORADOR2">Colaborador</label>
+                                <select id="ID_COLABORADOR2" name="ID_COLABORADOR2" class="form-control select2-single">
+                                    @foreach (var item in (List<ADM_COLABORADORES>)ViewBag.colaboradores)
+                                    {
+                                        <option value=@item.ID>@item.DESCRIPCION</option>
+                                    }
+                                </select>
+                            </div>
+                        </div>
+
+                        @*<div class="col-md-3">
+                            <div class="form-group">
+                                <label>...</label>
+                                <button type="button" id="btnReporte" class="form-control btn btn-warning"> Asignaciones del Colaborador</button>
+                            </div>
+                        </div>*@
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="box box-primary box-solid">
+                <div class="box-header with-border">
+                    <h3 class="box-title">SOLICITUDES PENDIENTES DE ASIGNAR</h3>
+                    <div class="box-tools pull-right">
+                        <button type="button" class="btn btn-box-tool" data-widget="collapse">
+                            <i class="fa fa-minus"></i>
+                        </button>
+                    </div>
+                </div>
+                <!-- /.box-header -->
+                <div class="box-body">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="input-group pull-right">
+                                <input type="text" id="txtBuscar3" class="form-control" placeholder="Buscar por refeencia o Paciente">
+                                <span class="input-group-btn">
+                                    <button type="submit" id="btnBuscar3" class="form-control btn btn-primary"><span class='glyphicon glyphicon glyphicon-search'></span></button>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="table-responsive">
+                                @*Definicion de tabla y origen da datos (Metodo del controller)*@
+                                <table id="grid3" data-source="@Url.Action("GetSolicitudes")"></table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- /.box-body -->
+                <div class="box-footer clearfix">
+                    <div class="row">
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label>...</label>
+                                <button type="button" id="btnAplicar3" class="form-control btn btn-primary"> Asignar Solicitudes</button>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label for="ID_COLABORADOR3">Colaborador</label>
+                                <select id="ID_COLABORADOR3" name="ID_COLABORADOR3" class="form-control select2-single">
+                                    @foreach (var item in (List<ADM_COLABORADORES>)ViewBag.colaboradores)
+                                    {
+                                        <option value=@item.ID>@item.DESCRIPCION</option>
+                                    }
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label>...</label>
+                                <button type="button" id="btnReporte3" class="form-control btn btn-warning"> Solicitudes Asignadas</button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="box box-primary box-solid">
+                <div class="box-header with-border">
+                    <h3 class="box-title">SOLICITUDES ASIGNADAS</h3>
+                    <div class="box-tools pull-right">
+                        <button type="button" class="btn btn-box-tool" data-widget="collapse">
+                            <i class="fa fa-minus"></i>
+                        </button>
+                    </div>
+                </div>
+                <!-- /.box-header -->
+                <div class="box-body">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="input-group pull-right">
+                                <input type="text" id="txtBuscar4" class="form-control" placeholder="Buscar por Referencia o Paciente o Medico">
+                                <span class="input-group-btn">
+                                    <button type="submit" id="btnBuscarAseguradora4" class="form-control btn btn-primary"><span class='glyphicon glyphicon glyphicon-search'></span></button>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="table-responsive">
+                                @*Definicion de tabla y origen da datos (Metodo del controller)*@
+                                <table id="grid4" data-source="@Url.Action("GetMisSolicitudesAsignados")"></table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- /.box-body -->
+                <div class="box-footer clearfix">
+                    <div class="row">
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label>...</label>
+                                <button type="button" id="btnAplicar4" class="form-control btn btn-primary"> Volver a Asignar Solicitudes</button>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label for="ID_COLABORADOR4">Colaborador</label>
+                                <select id="ID_COLABORADOR4" name="ID_COLABORADOR4" class="form-control select2-single">
+                                    @foreach (var item in (List<ADM_COLABORADORES>)ViewBag.colaboradores)
+                                    {
+                                        <option value=@item.ID>@item.DESCRIPCION</option>
+                                    }
+                                </select>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+
+
+    </div><!-- /.box -->
+</section><!-- /.content -->

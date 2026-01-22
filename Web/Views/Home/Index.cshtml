@@ -1,0 +1,273 @@
+﻿@using Blo;
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    #bx-chart {
+        width: 1000px;
+        height: 600px;
+        text-align:left;        
+        align-items:center;
+    }
+
+</style>
+<script src="~/Content/plugins/chartjs/Chart.bundle.min.js"></script>
+
+<!-- Content Header (Page header) -->
+<section class="content-header">
+    <h1>
+        INICIO
+        <small>Versión 1.0</small>
+    </h1>
+</section>
+
+
+<section class="content">
+    <div class="row">
+    <div class="col-md-12">
+        <div style="margin-top: 5px; margin-bottom: 5px;text-align: center;">
+            <h3>Bienvenido al Sistema de Gestión de Laboratorio de Patología </h3>
+            @*<h5>Seleccione una opción desde el menu lateral</h5>*@
+
+            @*<script type="text/javascript">
+            var data = {
+                labels: ["8", "7", "9", "11", "10"],
+                datasets: [{
+                    type: "line",
+                    label: "Acumulado",
+                    borderColor: "#BA1E14",
+                    backgroundColor: "#BA1E14",
+                    pointBorderWidth: 5,
+                    fill: false,
+                    data: [34.04, 57.45, 76.60, 89.36, 100.00],
+                    yAxisID: 'y-axis-2'
+                }, {
+                    type: "bar",
+                    label: "Asistencia",
+                    borderColor: "#56B513",
+                    backgroundColor: "#56B513",
+                    data: [16, 11, 9, 6, 5],
+                    yAxisID: 'y-axis-1'
+                }, {
+                    type: "bar",
+                    label: "Solución",
+                    borderColor: "#000FAA",
+                    backgroundColor: "#000FAA",
+                    data: [16, 11, 9, 6, 5],
+                    yAxisID: 'y-axis-1'
+                }]
+            };
+
+            var options = {
+                scales: {
+                    xAxes: [{
+                        stacked: true,
+                        scaleLabel: {
+                            display: true,
+                            labelString: "Estaciones"
+                        }
+                    }],
+
+                    yAxes: [{
+                        type: "linear",
+                        position: "left",
+                        id: "y-axis-1",
+                        stacked: true,
+                        ticks: {
+                            suggestedMin: 0
+                        },
+                        scaleLabel: {
+                            display: true,
+                            labelString: "Minutos"
+                        }
+                    }, {
+                        type: "linear",
+                        position: "right",
+                        id: "y-axis-2",
+                        ticks: {
+                            suggestedMin: 0,
+                            callback: function (value) {
+                                return value + "%";
+                            }
+                        },
+                        scaleLabel: {
+                            display: true,
+                            labelString: "Porcentaje"
+                        }
+                    }]
+                }
+
+            };
+
+            window.onload = function () {
+                var ctx = document.getElementById("canvas").getContext("2d");
+
+                window.myBar = new Chart(ctx, {
+                    type: 'bar',
+                    data: data,
+                    options: options
+
+                });
+            };
+        </script>*@
+            @if (Session["MyRol"].ToString() == "Cliente")
+            {
+                <div class="pdf-container">
+                    <iframe src="~/Content/Documentos/Carta Laboratorio.pdf" width="800" height="600">
+                        Tu navegador no soporta iframes. <a href="~/Content/Documentos/Carta Laboratorio.pdf">Descarga el PDF</a>.
+                    </iframe>
+                </div>
+            }
+
+            </div>
+        </div>
+        </div>
+    <div class="row">
+        @if (Session["MyRol"].ToString() != "Cliente")
+        {
+        <div class="col-md-12">
+            <!-- LINE CHART -->
+            <div class="box box-info">
+                <div class="box-header with-border">
+                    <h3 class="box-title">EXAMENES EN PROCESO</h3>
+                    <div class="box-tools pull-right">
+                        <button type="button" class="btn btn-box-tool" data-widget="collapse">
+                            <i class="fa fa-minus"></i>
+                        </button>
+                        <button type="button" class="btn btn-box-tool" data-widget="remove"><i class="fa fa-times"></i></button>
+                    </div>
+                </div>
+                <div class="box-body">
+                    <div>
+                        @*<button class="btn-box-tool" onclick="downloadLinea();">Descargar</button>*@
+                        <canvas style="align-items:center; align-items:flex-start;  width:1000px !important; height:600px !important;" id="canvas"></canvas>
+                    </div>
+                </div>
+                <!-- /.box-body -->
+            </div>
+            <!-- /.box -->
+            
+        </div>
+        }
+    </div>
+        @*<div id="bx-chart">*@
+            @*<h3>Estudios por tipo</h3>*@
+            @*<canvas style="align-items:center; align-items:flex-start;  width:1000px !important; height:600px !important;" id="canvas"></canvas>*@
+        @*</div>*@
+
+    <script type="application/javascript">
+        function getIP(json) {
+          document.write("IP: ", json.ip);        
+        }
+    </script>
+
+    <script type="application/javascript" src="https://api.ipify.org?format=jsonp&callback=getIP"></script>
+
+  
+
+        <script type="text/javascript">            
+
+            jQuery.ajax({
+                url: '@Url.Action("DashboardExamenXTipo", "Home")',
+                type: "GET",
+                dataType: "json",
+                contentType: "application/json; charset=utf-8",
+                success: function (data) {
+                    var arrayTipo=[];
+                    var arrayCantidad=[];
+
+                    for (var i = 0; i < data.length; i++) {
+                        arrayTipo.push(data[i].NOMBRE)
+                        arrayCantidad.push(data[i].CANTIDAD)
+                    }
+
+                    var ctxDonut = document.getElementById("canvas");
+                    var myChart = new Chart(ctxDonut, {
+                        type: 'pie',
+                        data: {
+                            labels: arrayTipo,
+                            datasets: [{
+                                //label: '# of Tomatoes',
+                                data: arrayCantidad,
+                                //backgroundColor: [
+                                //    'rgba(255, 99, 132, 0.5)',
+                                //    'rgba(54, 162, 235, 0.2)',
+                                //    'rgba(255, 206, 86, 0.2)',
+                                //    'rgba(75, 192, 192, 0.2)'
+                                //],
+                                backgroundColor: ["red", "yellow", "pink", "cyan", "blue", "orange", "brown", "green", "grey", "purple", "lawngreen", "lightGray","granate"],
+                                //borderColor: [
+                                //    'rgba(255,99,132,1)',
+                                //    'rgba(54, 162, 235, 1)',
+                                //    'rgba(255, 206, 86, 1)',
+                                //    'rgba(75, 192, 192, 1)'
+                                //],
+                                //borderWidth: 1
+                            }]
+                        },
+                        options: {
+                            //cutoutPercentage: 40,
+                            responsive: true,
+                            title: {
+                                display: false,
+                                text: "DONUT",
+                                fontSize: 20,
+                            },
+                            legend: {
+                            position: 'bottom',
+                            fontSize: 12,
+                            align:'center',
+                            },
+                        }
+                    });
+
+                   // var oilCanvas = document.getElementById("canvas");
+
+                   // Chart.defaults.global.defaultFontFamily = "Arial Arrow";
+                   //// Chart.defaults.global.defaultFontSize = 12;
+
+                   //   var oilData = {
+                   //     labels: arrayTipo,
+                   //     datasets: [
+                   //         {
+                   //             data: arrayCantidad,
+                   //             backgroundColor: ["red", "yellow", "pink", "cyan", "blue", "orange", "brown", "green", "grey","purple"],
+                   //         }]
+                   // };
+
+
+                   // var pieChart = new Chart(oilCanvas, {
+                   //     type: 'pie',
+                   //     data: oilData,
+                   //     options: {
+                   //         title: {
+                   //             display: false,
+                   //             text: "ESTUDIOS EN PROCESO",
+                   //             fontSize: 20,
+                   //         },
+                   //         legend: {
+                   //             position: 'bottom',
+                   //             fontSize: 12,
+                   //             align:'start',
+
+                   //         },
+                   //         datalabels: {
+                   //             display: true,
+                   //             color: "white",
+                   //         }
+                   //     }
+                   // });
+
+                },
+                error: function (error) {
+                    console.log(error)
+                }
+
+            })
+
+        </script>
+
+
+
+
+</section><!-- /.content -->

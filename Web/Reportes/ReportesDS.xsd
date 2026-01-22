@@ -1,0 +1,398 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="ReportesDS" targetNamespace="http://tempuri.org/ReportesDS.xsd" xmlns:mstns="http://tempuri.org/ReportesDS.xsd" xmlns="http://tempuri.org/ReportesDS.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="2" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections>
+          <Connection ConnectionStringObject="Data Source=.;Initial Catalog=LAB_PATOLOGICO;Persist Security Info=True;User ID=dev;Password=desarrollo;MultipleActiveResultSets=True;Connect Timeout=36000;Application Name=EntityFramework" IsAppSettingsProperty="false" Modifier="Assembly" Name="LABORATORIOEntities (Web)" ParameterPrefix="@" Provider="System.Data.SqlClient" />
+          <Connection ConnectionStringObject="Data Source=.\SQLSERVER2016;Initial Catalog=LAB_PATOLOGICO;Integrated Security=True" IsAppSettingsProperty="false" Modifier="Assembly" Name="laptop-7jv9e77a\sqlserver2016.LAB_PATOLOGICO.dbo" ParameterPrefix="@" Provider="System.Data.SqlClient" />
+          <Connection AppSettingsObjectName="Web.config" AppSettingsPropertyName="LAB_PATOLOGICOConnectionString" ConnectionStringObject="" IsAppSettingsProperty="true" Modifier="Assembly" Name="LAB_PATOLOGICOConnectionString (Web.config)" ParameterPrefix="@" PropertyReference="AppConfig.System.Configuration.ConfigurationManager.0.ConnectionStrings.LAB_PATOLOGICOConnectionString.ConnectionString" Provider="System.Data.SqlClient" />
+        </Connections>
+        <Tables>
+          <TableAdapter BaseClass="System.ComponentModel.Component" DataAccessorModifier="AutoLayout, AnsiClass, Class, Public" DataAccessorName="VIEW_TIPO_EXAMENTableAdapter" GeneratorDataComponentClassName="VIEW_TIPO_EXAMENTableAdapter" Name="VIEW_TIPO_EXAMEN" UserDataComponentName="VIEW_TIPO_EXAMENTableAdapter">
+            <MainSource>
+              <DbSource ConnectionRef="LABORATORIOEntities (Web)" DbObjectName="LAB_PATOLOGICO.dbo.VIEW_TIPO_EXAMEN" DbObjectType="View" FillMethodModifier="Public" FillMethodName="Fill" GenerateMethods="Both" GenerateShortCommands="false" GeneratorGetMethodName="GetData" GeneratorSourceName="Fill" GetMethodModifier="Public" GetMethodName="GetData" QueryType="Rowset" ScalarCallRetval="System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="false" UserGetMethodName="GetData" UserSourceName="Fill">
+                <SelectCommand>
+                  <DbCommand CommandType="Text" ModifiedByUser="true">
+                    <CommandText>
+                      SELECT VIEW_TIPO_EXAMEN.*
+                      FROM VIEW_TIPO_EXAMEN
+                    </CommandText>
+                    <Parameters />
+                  </DbCommand>
+                </SelectCommand>
+              </DbSource>
+            </MainSource>
+            <Mappings>
+              <Mapping SourceColumn="ID" DataSetColumn="ID" />
+              <Mapping SourceColumn="NOMBRE" DataSetColumn="NOMBRE" />
+              <Mapping SourceColumn="CODIGO" DataSetColumn="CODIGO" />
+              <Mapping SourceColumn="ACTIVO" DataSetColumn="ACTIVO" />
+              <Mapping SourceColumn="MACROSCOPICO" DataSetColumn="MACROSCOPICO" />
+              <Mapping SourceColumn="MICROSCOPICO" DataSetColumn="MICROSCOPICO" />
+              <Mapping SourceColumn="DIAGNOSTICO" DataSetColumn="DIAGNOSTICO" />
+              <Mapping SourceColumn="CORRELATIVO" DataSetColumn="CORRELATIVO" />
+              <Mapping SourceColumn="PLANTILLA_MACROSCOPICO" DataSetColumn="PLANTILLA_MACROSCOPICO" />
+              <Mapping SourceColumn="PLANTILLA_MICROSCOPICO" DataSetColumn="PLANTILLA_MICROSCOPICO" />
+              <Mapping SourceColumn="PLANTILLA_DIAGNOSTICO" DataSetColumn="PLANTILLA_DIAGNOSTICO" />
+            </Mappings>
+            <Sources />
+          </TableAdapter>
+          <TableAdapter BaseClass="System.ComponentModel.Component" DataAccessorModifier="AutoLayout, AnsiClass, Class, Public" DataAccessorName="VIEW_RESULTADO_EXAMENTableAdapter" GeneratorDataComponentClassName="VIEW_RESULTADO_EXAMENTableAdapter" Name="VIEW_RESULTADO_EXAMEN" UserDataComponentName="VIEW_RESULTADO_EXAMENTableAdapter">
+            <MainSource>
+              <DbSource ConnectionRef="LAB_PATOLOGICOConnectionString (Web.config)" DbObjectName="LAB_PATOLOGICO.dbo.VIEW_RESULTADO_EXAMEN" DbObjectType="View" FillMethodModifier="Public" FillMethodName="Fill" GenerateMethods="Both" GenerateShortCommands="false" GeneratorGetMethodName="GetData" GeneratorSourceName="Fill" GetMethodModifier="Public" GetMethodName="GetData" QueryType="Rowset" ScalarCallRetval="System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="false" UserGetMethodName="GetData" UserSourceName="Fill">
+                <SelectCommand>
+                  <DbCommand CommandType="Text" ModifiedByUser="true">
+                    <CommandText>SELECT ID_EXAMEN, TIPO_EXAMEN, CODIGO, CODIGO_BARRA, ID_HOSPITAL, HOSPITAL, ID_TIPO_MUESTRA, MUESTRA, ID_PACIENTE, PACIENTE, SEXO, EDAD, ID_CLIENTE, MEDICO, ID_ASEGURADORA, ASEGURADORA, DIAGNOSTICO, MACROSCOPICO, MICROSCOPICO, ESTADO, FECHA_REPORTE, FECHA_RECIBIDA, MACRO, MICRO, DIAG, PATOLOGO, EXPEDIENTE FROM VIEW_RESULTADO_EXAMEN</CommandText>
+                    <Parameters />
+                  </DbCommand>
+                </SelectCommand>
+              </DbSource>
+            </MainSource>
+            <Mappings>
+              <Mapping SourceColumn="ID_EXAMEN" DataSetColumn="ID_EXAMEN" />
+              <Mapping SourceColumn="TIPO_EXAMEN" DataSetColumn="TIPO_EXAMEN" />
+              <Mapping SourceColumn="CODIGO" DataSetColumn="CODIGO" />
+              <Mapping SourceColumn="CODIGO_BARRA" DataSetColumn="CODIGO_BARRA" />
+              <Mapping SourceColumn="ID_HOSPITAL" DataSetColumn="ID_HOSPITAL" />
+              <Mapping SourceColumn="HOSPITAL" DataSetColumn="HOSPITAL" />
+              <Mapping SourceColumn="ID_TIPO_MUESTRA" DataSetColumn="ID_TIPO_MUESTRA" />
+              <Mapping SourceColumn="MUESTRA" DataSetColumn="MUESTRA" />
+              <Mapping SourceColumn="ID_PACIENTE" DataSetColumn="ID_PACIENTE" />
+              <Mapping SourceColumn="PACIENTE" DataSetColumn="PACIENTE" />
+              <Mapping SourceColumn="SEXO" DataSetColumn="SEXO" />
+              <Mapping SourceColumn="EDAD" DataSetColumn="EDAD" />
+              <Mapping SourceColumn="ID_CLIENTE" DataSetColumn="ID_CLIENTE" />
+              <Mapping SourceColumn="MEDICO" DataSetColumn="MEDICO" />
+              <Mapping SourceColumn="ID_ASEGURADORA" DataSetColumn="ID_ASEGURADORA" />
+              <Mapping SourceColumn="ASEGURADORA" DataSetColumn="ASEGURADORA" />
+              <Mapping SourceColumn="DIAGNOSTICO" DataSetColumn="DIAGNOSTICO" />
+              <Mapping SourceColumn="MACROSCOPICO" DataSetColumn="MACROSCOPICO" />
+              <Mapping SourceColumn="MICROSCOPICO" DataSetColumn="MICROSCOPICO" />
+              <Mapping SourceColumn="ESTADO" DataSetColumn="ESTADO" />
+              <Mapping SourceColumn="FECHA_REPORTE" DataSetColumn="FECHA_REPORTE" />
+              <Mapping SourceColumn="FECHA_RECIBIDA" DataSetColumn="FECHA_RECIBIDA" />
+              <Mapping SourceColumn="MACRO" DataSetColumn="MACRO" />
+              <Mapping SourceColumn="MICRO" DataSetColumn="MICRO" />
+              <Mapping SourceColumn="DIAG" DataSetColumn="DIAG" />
+              <Mapping SourceColumn="PATOLOGO" DataSetColumn="PATOLOGO" />
+              <Mapping SourceColumn="EXPEDIENTE" DataSetColumn="EXPEDIENTE" />
+            </Mappings>
+            <Sources />
+          </TableAdapter>
+          <TableAdapter BaseClass="System.ComponentModel.Component" DataAccessorModifier="AutoLayout, AnsiClass, Class, Public" DataAccessorName="VIEW_CAMPANIASTableAdapter" GeneratorDataComponentClassName="VIEW_CAMPANIASTableAdapter" Name="VIEW_CAMPANIAS" UserDataComponentName="VIEW_CAMPANIASTableAdapter">
+            <MainSource>
+              <DbSource ConnectionRef="laptop-7jv9e77a\sqlserver2016.LAB_PATOLOGICO.dbo" DbObjectName="LAB_PATOLOGICO.dbo.VIEW_CAMPANIAS" DbObjectType="View" FillMethodModifier="Public" FillMethodName="Fill" GenerateMethods="Both" GenerateShortCommands="false" GeneratorGetMethodName="GetData" GeneratorSourceName="Fill" GetMethodModifier="Public" GetMethodName="GetData" QueryType="Rowset" ScalarCallRetval="System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="false" UserGetMethodName="GetData" UserSourceName="Fill">
+                <SelectCommand>
+                  <DbCommand CommandType="Text" ModifiedByUser="true">
+                    <CommandText>
+                      SELECT VIEW_CAMPANIAS.*
+                      FROM VIEW_CAMPANIAS
+                    </CommandText>
+                    <Parameters />
+                  </DbCommand>
+                </SelectCommand>
+              </DbSource>
+            </MainSource>
+            <Mappings>
+              <Mapping SourceColumn="ID" DataSetColumn="ID" />
+              <Mapping SourceColumn="ID_LABORATORIO" DataSetColumn="ID_LABORATORIO" />
+              <Mapping SourceColumn="LABORATORIO" DataSetColumn="LABORATORIO" />
+              <Mapping SourceColumn="ID_TIPO_EXAMEN" DataSetColumn="ID_TIPO_EXAMEN" />
+              <Mapping SourceColumn="TIPO_EXAMEN" DataSetColumn="TIPO_EXAMEN" />
+              <Mapping SourceColumn="NOMBRE" DataSetColumn="NOMBRE" />
+              <Mapping SourceColumn="DESCRIPCION" DataSetColumn="DESCRIPCION" />
+              <Mapping SourceColumn="CANTIDAD_TOTAL" DataSetColumn="CANTIDAD_TOTAL" />
+              <Mapping SourceColumn="CANTIDAD_USADOS" DataSetColumn="CANTIDAD_USADOS" />
+              <Mapping SourceColumn="CANTIDAD_DISPONIBLE" DataSetColumn="CANTIDAD_DISPONIBLE" />
+              <Mapping SourceColumn="PRECIO_CONJUNTO" DataSetColumn="PRECIO_CONJUNTO" />
+              <Mapping SourceColumn="PRECIO_UNITARIO" DataSetColumn="PRECIO_UNITARIO" />
+              <Mapping SourceColumn="ESTADO" DataSetColumn="ESTADO" />
+            </Mappings>
+            <Sources />
+          </TableAdapter>
+          <TableAdapter BaseClass="System.ComponentModel.Component" DataAccessorModifier="AutoLayout, AnsiClass, Class, Public" DataAccessorName="VEW_IMAGENES_EXAMENTableAdapter" GeneratorDataComponentClassName="VEW_IMAGENES_EXAMENTableAdapter" Name="VEW_IMAGENES_EXAMEN" UserDataComponentName="VEW_IMAGENES_EXAMENTableAdapter">
+            <MainSource>
+              <DbSource ConnectionRef="LAB_PATOLOGICOConnectionString (Web.config)" DbObjectName="LAB_PATOLOGICO.dbo.VEW_IMAGENES_EXAMEN" DbObjectType="View" FillMethodModifier="Public" FillMethodName="Fill" GenerateMethods="Both" GenerateShortCommands="false" GeneratorGetMethodName="GetData" GeneratorSourceName="Fill" GetMethodModifier="Public" GetMethodName="GetData" QueryType="Rowset" ScalarCallRetval="System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="false" UserGetMethodName="GetData" UserSourceName="Fill">
+                <SelectCommand>
+                  <DbCommand CommandType="Text" ModifiedByUser="true">
+                    <CommandText>SELECT FOTO1, FOTO2, FOTO3 FROM VEW_IMAGENES_EXAMEN</CommandText>
+                    <Parameters />
+                  </DbCommand>
+                </SelectCommand>
+              </DbSource>
+            </MainSource>
+            <Mappings>
+              <Mapping SourceColumn="FOTO1" DataSetColumn="FOTO1" />
+              <Mapping SourceColumn="FOTO2" DataSetColumn="FOTO2" />
+              <Mapping SourceColumn="FOTO3" DataSetColumn="FOTO3" />
+            </Mappings>
+            <Sources />
+          </TableAdapter>
+        </Tables>
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="ReportesDS" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:Generator_UserDSName="ReportesDS" msprop:EnableTableAdapterManager="true" msprop:Generator_DataSetName="ReportesDS">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="SEG_RPT_IMAGENES" msprop:Generator_RowEvHandlerName="SEG_RPT_IMAGENESRowChangeEventHandler" msprop:Generator_RowDeletedName="SEG_RPT_IMAGENESRowDeleted" msprop:Generator_RowDeletingName="SEG_RPT_IMAGENESRowDeleting" msprop:Generator_RowEvArgName="SEG_RPT_IMAGENESRowChangeEvent" msprop:Generator_TablePropName="SEG_RPT_IMAGENES" msprop:Generator_RowChangedName="SEG_RPT_IMAGENESRowChanged" msprop:Generator_UserTableName="SEG_RPT_IMAGENES" msprop:Generator_RowChangingName="SEG_RPT_IMAGENESRowChanging" msprop:Generator_RowClassName="SEG_RPT_IMAGENESRow" msprop:Generator_TableClassName="SEG_RPT_IMAGENESDataTable" msprop:Generator_TableVarName="tableSEG_RPT_IMAGENES">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="NOTA" msprop:Generator_ColumnPropNameInTable="NOTAColumn" msprop:Generator_ColumnPropNameInRow="NOTA" msprop:Generator_UserColumnName="NOTA" msprop:Generator_ColumnVarNameInTable="columnNOTA" type="xs:string" minOccurs="0" />
+              <xs:element name="IMG_ENCABEZADO1" msprop:Generator_ColumnPropNameInTable="IMG_ENCABEZADO1Column" msprop:Generator_ColumnPropNameInRow="IMG_ENCABEZADO1" msprop:Generator_UserColumnName="IMG_ENCABEZADO1" msprop:Generator_ColumnVarNameInTable="columnIMG_ENCABEZADO1" type="xs:string" minOccurs="0" />
+              <xs:element name="IMG_ENCABEZADO2" msprop:Generator_ColumnPropNameInTable="IMG_ENCABEZADO2Column" msprop:Generator_ColumnPropNameInRow="IMG_ENCABEZADO2" msprop:Generator_UserColumnName="IMG_ENCABEZADO2" msprop:Generator_ColumnVarNameInTable="columnIMG_ENCABEZADO2" type="xs:string" minOccurs="0" />
+              <xs:element name="IMG_PIE" msprop:Generator_ColumnPropNameInTable="IMG_PIEColumn" msprop:Generator_ColumnPropNameInRow="IMG_PIE" msprop:Generator_UserColumnName="IMG_PIE" msprop:Generator_ColumnVarNameInTable="columnIMG_PIE" type="xs:string" minOccurs="0" />
+              <xs:element name="IMG_FONDO" msprop:Generator_ColumnPropNameInTable="IMG_FONDOColumn" msprop:Generator_ColumnPropNameInRow="IMG_FONDO" msprop:Generator_UserColumnName="IMG_FONDO" msprop:Generator_ColumnVarNameInTable="columnIMG_FONDO" type="xs:string" minOccurs="0" />
+              <xs:element name="IMG_FIRMA" msprop:Generator_ColumnPropNameInTable="IMG_FIRMAColumn" msprop:Generator_ColumnPropNameInRow="IMG_FIRMA" msprop:Generator_UserColumnName="IMG_FIRMA" msprop:Generator_ColumnVarNameInTable="columnIMG_FIRMA" type="xs:string" minOccurs="0" />
+              <xs:element name="IMG_ENCABEZADO3" msprop:Generator_ColumnPropNameInTable="IMG_ENCABEZADO3Column" msprop:Generator_ColumnPropNameInRow="IMG_ENCABEZADO3" msprop:Generator_UserColumnName="IMG_ENCABEZADO3" msprop:Generator_ColumnVarNameInTable="columnIMG_ENCABEZADO3" type="xs:string" minOccurs="0" />
+              <xs:element name="IMG_FIRMA_LAB" msprop:Generator_ColumnPropNameInRow="IMG_FIRMA_LAB" msprop:Generator_ColumnPropNameInTable="IMG_FIRMA_LABColumn" msprop:Generator_ColumnVarNameInTable="columnIMG_FIRMA_LAB" msprop:Generator_UserColumnName="IMG_FIRMA_LAB" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="VIEW_TIPO_EXAMEN" msprop:Generator_RowEvHandlerName="VIEW_TIPO_EXAMENRowChangeEventHandler" msprop:Generator_RowDeletedName="VIEW_TIPO_EXAMENRowDeleted" msprop:Generator_RowDeletingName="VIEW_TIPO_EXAMENRowDeleting" msprop:Generator_RowEvArgName="VIEW_TIPO_EXAMENRowChangeEvent" msprop:Generator_TablePropName="VIEW_TIPO_EXAMEN" msprop:Generator_RowChangedName="VIEW_TIPO_EXAMENRowChanged" msprop:Generator_UserTableName="VIEW_TIPO_EXAMEN" msprop:Generator_RowChangingName="VIEW_TIPO_EXAMENRowChanging" msprop:Generator_RowClassName="VIEW_TIPO_EXAMENRow" msprop:Generator_TableClassName="VIEW_TIPO_EXAMENDataTable" msprop:Generator_TableVarName="tableVIEW_TIPO_EXAMEN">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="ID" msdata:ReadOnly="true" msdata:AutoIncrement="true" msdata:AutoIncrementSeed="-1" msdata:AutoIncrementStep="-1" msprop:Generator_ColumnPropNameInTable="IDColumn" msprop:Generator_ColumnPropNameInRow="ID" msprop:Generator_UserColumnName="ID" msprop:Generator_ColumnVarNameInTable="columnID" type="xs:int" />
+              <xs:element name="NOMBRE" msprop:Generator_ColumnPropNameInTable="NOMBREColumn" msprop:Generator_ColumnPropNameInRow="NOMBRE" msprop:Generator_UserColumnName="NOMBRE" msprop:Generator_ColumnVarNameInTable="columnNOMBRE">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="250" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="CODIGO" msprop:Generator_ColumnPropNameInTable="CODIGOColumn" msprop:Generator_ColumnPropNameInRow="CODIGO" msprop:Generator_UserColumnName="CODIGO" msprop:Generator_ColumnVarNameInTable="columnCODIGO">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="15" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="ACTIVO" msprop:Generator_ColumnPropNameInTable="ACTIVOColumn" msprop:Generator_ColumnPropNameInRow="ACTIVO" msprop:Generator_UserColumnName="ACTIVO" msprop:Generator_ColumnVarNameInTable="columnACTIVO" type="xs:boolean" />
+              <xs:element name="MACROSCOPICO" msprop:Generator_ColumnPropNameInTable="MACROSCOPICOColumn" msprop:Generator_ColumnPropNameInRow="MACROSCOPICO" msprop:Generator_UserColumnName="MACROSCOPICO" msprop:Generator_ColumnVarNameInTable="columnMACROSCOPICO" type="xs:boolean" />
+              <xs:element name="MICROSCOPICO" msprop:Generator_ColumnPropNameInTable="MICROSCOPICOColumn" msprop:Generator_ColumnPropNameInRow="MICROSCOPICO" msprop:Generator_UserColumnName="MICROSCOPICO" msprop:Generator_ColumnVarNameInTable="columnMICROSCOPICO" type="xs:boolean" />
+              <xs:element name="DIAGNOSTICO" msprop:Generator_ColumnPropNameInTable="DIAGNOSTICOColumn" msprop:Generator_ColumnPropNameInRow="DIAGNOSTICO" msprop:Generator_UserColumnName="DIAGNOSTICO" msprop:Generator_ColumnVarNameInTable="columnDIAGNOSTICO" type="xs:boolean" />
+              <xs:element name="CORRELATIVO" msprop:Generator_ColumnPropNameInTable="CORRELATIVOColumn" msprop:Generator_ColumnPropNameInRow="CORRELATIVO" msprop:Generator_UserColumnName="CORRELATIVO" msprop:Generator_ColumnVarNameInTable="columnCORRELATIVO" type="xs:long" />
+              <xs:element name="PLANTILLA_MACROSCOPICO" msprop:Generator_ColumnPropNameInTable="PLANTILLA_MACROSCOPICOColumn" msprop:Generator_ColumnPropNameInRow="PLANTILLA_MACROSCOPICO" msprop:Generator_UserColumnName="PLANTILLA_MACROSCOPICO" msprop:Generator_ColumnVarNameInTable="columnPLANTILLA_MACROSCOPICO" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="PLANTILLA_MICROSCOPICO" msprop:Generator_ColumnPropNameInTable="PLANTILLA_MICROSCOPICOColumn" msprop:Generator_ColumnPropNameInRow="PLANTILLA_MICROSCOPICO" msprop:Generator_UserColumnName="PLANTILLA_MICROSCOPICO" msprop:Generator_ColumnVarNameInTable="columnPLANTILLA_MICROSCOPICO" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="PLANTILLA_DIAGNOSTICO" msprop:Generator_ColumnPropNameInTable="PLANTILLA_DIAGNOSTICOColumn" msprop:Generator_ColumnPropNameInRow="PLANTILLA_DIAGNOSTICO" msprop:Generator_UserColumnName="PLANTILLA_DIAGNOSTICO" msprop:Generator_ColumnVarNameInTable="columnPLANTILLA_DIAGNOSTICO" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="VIEW_RESULTADO_EXAMEN" msprop:Generator_RowEvHandlerName="VIEW_RESULTADO_EXAMENRowChangeEventHandler" msprop:Generator_RowDeletedName="VIEW_RESULTADO_EXAMENRowDeleted" msprop:Generator_RowDeletingName="VIEW_RESULTADO_EXAMENRowDeleting" msprop:Generator_RowEvArgName="VIEW_RESULTADO_EXAMENRowChangeEvent" msprop:Generator_TablePropName="VIEW_RESULTADO_EXAMEN" msprop:Generator_RowChangedName="VIEW_RESULTADO_EXAMENRowChanged" msprop:Generator_UserTableName="VIEW_RESULTADO_EXAMEN" msprop:Generator_RowChangingName="VIEW_RESULTADO_EXAMENRowChanging" msprop:Generator_RowClassName="VIEW_RESULTADO_EXAMENRow" msprop:Generator_TableClassName="VIEW_RESULTADO_EXAMENDataTable" msprop:Generator_TableVarName="tableVIEW_RESULTADO_EXAMEN">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="ID_EXAMEN" msprop:Generator_ColumnPropNameInTable="ID_EXAMENColumn" msprop:Generator_ColumnPropNameInRow="ID_EXAMEN" msprop:Generator_UserColumnName="ID_EXAMEN" msprop:Generator_ColumnVarNameInTable="columnID_EXAMEN" type="xs:long" />
+              <xs:element name="TIPO_EXAMEN" msprop:Generator_ColumnPropNameInTable="TIPO_EXAMENColumn" msprop:Generator_ColumnPropNameInRow="TIPO_EXAMEN" msprop:Generator_UserColumnName="TIPO_EXAMEN" msprop:Generator_ColumnVarNameInTable="columnTIPO_EXAMEN">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="250" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="CODIGO" msprop:Generator_ColumnPropNameInTable="CODIGOColumn" msprop:Generator_ColumnPropNameInRow="CODIGO" msprop:Generator_UserColumnName="CODIGO" msprop:Generator_ColumnVarNameInTable="columnCODIGO" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="60" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="CODIGO_BARRA" msprop:Generator_ColumnPropNameInTable="CODIGO_BARRAColumn" msprop:Generator_ColumnPropNameInRow="CODIGO_BARRA" msprop:Generator_UserColumnName="CODIGO_BARRA" msprop:Generator_ColumnVarNameInTable="columnCODIGO_BARRA" type="xs:base64Binary" minOccurs="0" />
+              <xs:element name="ID_HOSPITAL" msprop:Generator_ColumnPropNameInTable="ID_HOSPITALColumn" msprop:Generator_ColumnPropNameInRow="ID_HOSPITAL" msprop:Generator_UserColumnName="ID_HOSPITAL" msprop:Generator_ColumnVarNameInTable="columnID_HOSPITAL" type="xs:int" minOccurs="0" />
+              <xs:element name="HOSPITAL" msprop:Generator_ColumnPropNameInTable="HOSPITALColumn" msprop:Generator_ColumnPropNameInRow="HOSPITAL" msprop:Generator_UserColumnName="HOSPITAL" msprop:Generator_ColumnVarNameInTable="columnHOSPITAL">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="255" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="ID_TIPO_MUESTRA" msprop:Generator_ColumnPropNameInTable="ID_TIPO_MUESTRAColumn" msprop:Generator_ColumnPropNameInRow="ID_TIPO_MUESTRA" msprop:Generator_UserColumnName="ID_TIPO_MUESTRA" msprop:Generator_ColumnVarNameInTable="columnID_TIPO_MUESTRA" type="xs:int" minOccurs="0" />
+              <xs:element name="MUESTRA" msprop:Generator_ColumnPropNameInTable="MUESTRAColumn" msprop:Generator_ColumnPropNameInRow="MUESTRA" msprop:Generator_UserColumnName="MUESTRA" msprop:Generator_ColumnVarNameInTable="columnMUESTRA">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="250" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="ID_PACIENTE" msprop:Generator_ColumnPropNameInTable="ID_PACIENTEColumn" msprop:Generator_ColumnPropNameInRow="ID_PACIENTE" msprop:Generator_UserColumnName="ID_PACIENTE" msprop:Generator_ColumnVarNameInTable="columnID_PACIENTE" type="xs:int" />
+              <xs:element name="PACIENTE" msprop:Generator_ColumnPropNameInTable="PACIENTEColumn" msprop:Generator_ColumnPropNameInRow="PACIENTE" msprop:Generator_UserColumnName="PACIENTE" msprop:Generator_ColumnVarNameInTable="columnPACIENTE">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="300" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="SEXO" msprop:Generator_ColumnPropNameInTable="SEXOColumn" msprop:Generator_ColumnPropNameInRow="SEXO" msprop:Generator_UserColumnName="SEXO" msprop:Generator_ColumnVarNameInTable="columnSEXO">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="1" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="EDAD" msprop:Generator_ColumnPropNameInTable="EDADColumn" msprop:Generator_ColumnPropNameInRow="EDAD" msprop:Generator_UserColumnName="EDAD" msprop:Generator_ColumnVarNameInTable="columnEDAD" type="xs:int" minOccurs="0" />
+              <xs:element name="ID_CLIENTE" msprop:Generator_ColumnPropNameInTable="ID_CLIENTEColumn" msprop:Generator_ColumnPropNameInRow="ID_CLIENTE" msprop:Generator_UserColumnName="ID_CLIENTE" msprop:Generator_ColumnVarNameInTable="columnID_CLIENTE" type="xs:int" />
+              <xs:element name="MEDICO" msprop:Generator_ColumnPropNameInTable="MEDICOColumn" msprop:Generator_ColumnPropNameInRow="MEDICO" msprop:Generator_UserColumnName="MEDICO" msprop:Generator_ColumnVarNameInTable="columnMEDICO">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="100" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="ID_ASEGURADORA" msprop:Generator_ColumnPropNameInTable="ID_ASEGURADORAColumn" msprop:Generator_ColumnPropNameInRow="ID_ASEGURADORA" msprop:Generator_UserColumnName="ID_ASEGURADORA" msprop:Generator_ColumnVarNameInTable="columnID_ASEGURADORA" type="xs:int" />
+              <xs:element name="ASEGURADORA" msprop:Generator_ColumnPropNameInTable="ASEGURADORAColumn" msprop:Generator_ColumnPropNameInRow="ASEGURADORA" msprop:Generator_UserColumnName="ASEGURADORA" msprop:Generator_ColumnVarNameInTable="columnASEGURADORA" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="250" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="DIAGNOSTICO" msprop:Generator_ColumnPropNameInTable="DIAGNOSTICOColumn" msprop:Generator_ColumnPropNameInRow="DIAGNOSTICO" msprop:Generator_UserColumnName="DIAGNOSTICO" msprop:Generator_ColumnVarNameInTable="columnDIAGNOSTICO" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="MACROSCOPICO" msprop:Generator_ColumnPropNameInTable="MACROSCOPICOColumn" msprop:Generator_ColumnPropNameInRow="MACROSCOPICO" msprop:Generator_UserColumnName="MACROSCOPICO" msprop:Generator_ColumnVarNameInTable="columnMACROSCOPICO" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="MICROSCOPICO" msprop:Generator_ColumnPropNameInTable="MICROSCOPICOColumn" msprop:Generator_ColumnPropNameInRow="MICROSCOPICO" msprop:Generator_UserColumnName="MICROSCOPICO" msprop:Generator_ColumnVarNameInTable="columnMICROSCOPICO" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="DIAGNOSTICO_JUSTIFICADO" msprop:Generator_ColumnPropNameInTable="DIAGNOSTICO_JUSTIFICADOColumn" msprop:Generator_ColumnPropNameInRow="DIAGNOSTICO_JUSTIFICADO" msprop:Generator_UserColumnName="DIAGNOSTICO_JUSTIFICADO" msprop:Generator_ColumnVarNameInTable="columnDIAGNOSTICO_JUSTIFICADO" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="MACROSCOPICO_JUSTIFICADO" msprop:Generator_ColumnPropNameInTable="MACROSCOPICO_JUSTIFICADOColumn" msprop:Generator_ColumnPropNameInRow="MACROSCOPICO_JUSTIFICADO" msprop:Generator_UserColumnName="MACROSCOPICO_JUSTIFICADO" msprop:Generator_ColumnVarNameInTable="columnMACROSCOPICO_JUSTIFICADO" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="MICROSCOPICO_JUSTIFICADO" msprop:Generator_ColumnPropNameInTable="MICROSCOPICO_JUSTIFICADOColumn" msprop:Generator_ColumnPropNameInRow="MICROSCOPICO_JUSTIFICADO" msprop:Generator_UserColumnName="MICROSCOPICO_JUSTIFICADO" msprop:Generator_ColumnVarNameInTable="columnMICROSCOPICO_JUSTIFICADO" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="ESTADO" msprop:Generator_ColumnPropNameInTable="ESTADOColumn" msprop:Generator_ColumnPropNameInRow="ESTADO" msprop:Generator_UserColumnName="ESTADO" msprop:Generator_ColumnVarNameInTable="columnESTADO">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="20" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="FECHA_REPORTE" msprop:Generator_ColumnPropNameInTable="FECHA_REPORTEColumn" msprop:Generator_ColumnPropNameInRow="FECHA_REPORTE" msprop:Generator_UserColumnName="FECHA_REPORTE" msprop:Generator_ColumnVarNameInTable="columnFECHA_REPORTE" type="xs:dateTime" minOccurs="0" />
+              <xs:element name="FECHA_RECIBIDA" msprop:Generator_ColumnPropNameInTable="FECHA_RECIBIDAColumn" msprop:Generator_ColumnPropNameInRow="FECHA_RECIBIDA" msprop:Generator_UserColumnName="FECHA_RECIBIDA" msprop:Generator_ColumnVarNameInTable="columnFECHA_RECIBIDA" type="xs:dateTime" minOccurs="0" />
+              <xs:element name="MACRO" msprop:Generator_ColumnPropNameInTable="MACROColumn" msprop:Generator_ColumnPropNameInRow="MACRO" msprop:Generator_UserColumnName="MACRO" msprop:Generator_ColumnVarNameInTable="columnMACRO" type="xs:boolean" />
+              <xs:element name="MICRO" msprop:Generator_ColumnPropNameInTable="MICROColumn" msprop:Generator_ColumnPropNameInRow="MICRO" msprop:Generator_UserColumnName="MICRO" msprop:Generator_ColumnVarNameInTable="columnMICRO" type="xs:boolean" />
+              <xs:element name="DIAG" msprop:Generator_ColumnPropNameInTable="DIAGColumn" msprop:Generator_ColumnPropNameInRow="DIAG" msprop:Generator_UserColumnName="DIAG" msprop:Generator_ColumnVarNameInTable="columnDIAG" type="xs:boolean" />
+              <xs:element name="FIRMA" msprop:Generator_ColumnPropNameInTable="FIRMAColumn" msprop:Generator_ColumnPropNameInRow="FIRMA" msprop:Generator_UserColumnName="FIRMA" msprop:Generator_ColumnVarNameInTable="columnFIRMA" type="xs:string" minOccurs="0" />
+              <xs:element name="PATOLOGO" msprop:Generator_ColumnPropNameInTable="PATOLOGOColumn" msprop:Generator_ColumnPropNameInRow="PATOLOGO" msprop:Generator_UserColumnName="PATOLOGO" msprop:Generator_ColumnVarNameInTable="columnPATOLOGO" type="xs:string" />
+              <xs:element name="EXPEDIENTE" msprop:Generator_ColumnPropNameInTable="EXPEDIENTEColumn" msprop:Generator_ColumnPropNameInRow="EXPEDIENTE" msprop:Generator_UserColumnName="EXPEDIENTE" msprop:Generator_ColumnVarNameInTable="columnEXPEDIENTE" type="xs:string" minOccurs="0" />
+              <xs:element name="RUTA_FOTO_BASE" msprop:Generator_ColumnPropNameInTable="RUTA_FOTO_BASEColumn" msprop:Generator_ColumnPropNameInRow="RUTA_FOTO_BASE" msprop:Generator_UserColumnName="RUTA_FOTO_BASE" msprop:Generator_ColumnVarNameInTable="columnRUTA_FOTO_BASE" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="VEW_IMAGENES_EXAMEN" msprop:Generator_RowEvHandlerName="VEW_IMAGENES_EXAMENRowChangeEventHandler" msprop:Generator_RowDeletedName="VEW_IMAGENES_EXAMENRowDeleted" msprop:Generator_RowDeletingName="VEW_IMAGENES_EXAMENRowDeleting" msprop:Generator_RowEvArgName="VEW_IMAGENES_EXAMENRowChangeEvent" msprop:Generator_TablePropName="VEW_IMAGENES_EXAMEN" msprop:Generator_RowChangedName="VEW_IMAGENES_EXAMENRowChanged" msprop:Generator_UserTableName="VEW_IMAGENES_EXAMEN" msprop:Generator_RowChangingName="VEW_IMAGENES_EXAMENRowChanging" msprop:Generator_RowClassName="VEW_IMAGENES_EXAMENRow" msprop:Generator_TableClassName="VEW_IMAGENES_EXAMENDataTable" msprop:Generator_TableVarName="tableVEW_IMAGENES_EXAMEN">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="FOTO1" msprop:Generator_ColumnPropNameInTable="FOTO1Column" msprop:Generator_ColumnPropNameInRow="FOTO1" msprop:Generator_UserColumnName="FOTO1" msprop:Generator_ColumnVarNameInTable="columnFOTO1" type="xs:string" minOccurs="0" />
+              <xs:element name="FOTO2" msprop:Generator_ColumnPropNameInTable="FOTO2Column" msprop:Generator_ColumnPropNameInRow="FOTO2" msprop:Generator_UserColumnName="FOTO2" msprop:Generator_ColumnVarNameInTable="columnFOTO2" type="xs:string" minOccurs="0" />
+              <xs:element name="FOTO3" msprop:Generator_ColumnPropNameInTable="FOTO3Column" msprop:Generator_ColumnPropNameInRow="FOTO3" msprop:Generator_UserColumnName="FOTO3" msprop:Generator_ColumnVarNameInTable="columnFOTO3" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="VIEW_CAMPANIAS" msprop:Generator_RowEvHandlerName="VIEW_CAMPANIASRowChangeEventHandler" msprop:Generator_RowDeletedName="VIEW_CAMPANIASRowDeleted" msprop:Generator_RowDeletingName="VIEW_CAMPANIASRowDeleting" msprop:Generator_RowEvArgName="VIEW_CAMPANIASRowChangeEvent" msprop:Generator_TablePropName="VIEW_CAMPANIAS" msprop:Generator_RowChangedName="VIEW_CAMPANIASRowChanged" msprop:Generator_UserTableName="VIEW_CAMPANIAS" msprop:Generator_RowChangingName="VIEW_CAMPANIASRowChanging" msprop:Generator_RowClassName="VIEW_CAMPANIASRow" msprop:Generator_TableClassName="VIEW_CAMPANIASDataTable" msprop:Generator_TableVarName="tableVIEW_CAMPANIAS">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="ID" msdata:ReadOnly="true" msdata:AutoIncrement="true" msdata:AutoIncrementSeed="-1" msdata:AutoIncrementStep="-1" msprop:Generator_ColumnPropNameInTable="IDColumn" msprop:Generator_ColumnPropNameInRow="ID" msprop:Generator_UserColumnName="ID" msprop:Generator_ColumnVarNameInTable="columnID" type="xs:int" />
+              <xs:element name="ID_LABORATORIO" msprop:Generator_ColumnPropNameInTable="ID_LABORATORIOColumn" msprop:Generator_ColumnPropNameInRow="ID_LABORATORIO" msprop:Generator_UserColumnName="ID_LABORATORIO" msprop:Generator_ColumnVarNameInTable="columnID_LABORATORIO" type="xs:int" minOccurs="0" />
+              <xs:element name="LABORATORIO" msprop:Generator_ColumnPropNameInTable="LABORATORIOColumn" msprop:Generator_ColumnPropNameInRow="LABORATORIO" msprop:Generator_UserColumnName="LABORATORIO" msprop:Generator_ColumnVarNameInTable="columnLABORATORIO">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="250" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="ID_TIPO_EXAMEN" msprop:Generator_ColumnPropNameInTable="ID_TIPO_EXAMENColumn" msprop:Generator_ColumnPropNameInRow="ID_TIPO_EXAMEN" msprop:Generator_UserColumnName="ID_TIPO_EXAMEN" msprop:Generator_ColumnVarNameInTable="columnID_TIPO_EXAMEN" type="xs:int" minOccurs="0" />
+              <xs:element name="TIPO_EXAMEN" msprop:Generator_ColumnPropNameInTable="TIPO_EXAMENColumn" msprop:Generator_ColumnPropNameInRow="TIPO_EXAMEN" msprop:Generator_UserColumnName="TIPO_EXAMEN" msprop:Generator_ColumnVarNameInTable="columnTIPO_EXAMEN">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="250" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="NOMBRE" msprop:Generator_ColumnPropNameInTable="NOMBREColumn" msprop:Generator_ColumnPropNameInRow="NOMBRE" msprop:Generator_UserColumnName="NOMBRE" msprop:Generator_ColumnVarNameInTable="columnNOMBRE">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="250" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="DESCRIPCION" msprop:Generator_ColumnPropNameInTable="DESCRIPCIONColumn" msprop:Generator_ColumnPropNameInRow="DESCRIPCION" msprop:Generator_UserColumnName="DESCRIPCION" msprop:Generator_ColumnVarNameInTable="columnDESCRIPCION" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="CANTIDAD_TOTAL" msprop:Generator_ColumnPropNameInTable="CANTIDAD_TOTALColumn" msprop:Generator_ColumnPropNameInRow="CANTIDAD_TOTAL" msprop:Generator_UserColumnName="CANTIDAD_TOTAL" msprop:Generator_ColumnVarNameInTable="columnCANTIDAD_TOTAL" type="xs:int" minOccurs="0" />
+              <xs:element name="CANTIDAD_USADOS" msprop:Generator_ColumnPropNameInTable="CANTIDAD_USADOSColumn" msprop:Generator_ColumnPropNameInRow="CANTIDAD_USADOS" msprop:Generator_UserColumnName="CANTIDAD_USADOS" msprop:Generator_ColumnVarNameInTable="columnCANTIDAD_USADOS" type="xs:int" minOccurs="0" />
+              <xs:element name="CANTIDAD_DISPONIBLE" msprop:Generator_ColumnPropNameInTable="CANTIDAD_DISPONIBLEColumn" msprop:Generator_ColumnPropNameInRow="CANTIDAD_DISPONIBLE" msprop:Generator_UserColumnName="CANTIDAD_DISPONIBLE" msprop:Generator_ColumnVarNameInTable="columnCANTIDAD_DISPONIBLE" type="xs:int" minOccurs="0" />
+              <xs:element name="PRECIO_CONJUNTO" msprop:Generator_ColumnPropNameInTable="PRECIO_CONJUNTOColumn" msprop:Generator_ColumnPropNameInRow="PRECIO_CONJUNTO" msprop:Generator_UserColumnName="PRECIO_CONJUNTO" msprop:Generator_ColumnVarNameInTable="columnPRECIO_CONJUNTO" type="xs:decimal" minOccurs="0" />
+              <xs:element name="PRECIO_UNITARIO" msprop:Generator_ColumnPropNameInTable="PRECIO_UNITARIOColumn" msprop:Generator_ColumnPropNameInRow="PRECIO_UNITARIO" msprop:Generator_UserColumnName="PRECIO_UNITARIO" msprop:Generator_ColumnVarNameInTable="columnPRECIO_UNITARIO" type="xs:decimal" minOccurs="0" />
+              <xs:element name="ESTADO" msprop:Generator_ColumnPropNameInTable="ESTADOColumn" msprop:Generator_ColumnPropNameInRow="ESTADO" msprop:Generator_UserColumnName="ESTADO" msprop:Generator_ColumnVarNameInTable="columnESTADO" type="xs:string" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="20" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+    <xs:unique name="Constraint1" msdata:PrimaryKey="true">
+      <xs:selector xpath=".//mstns:VIEW_TIPO_EXAMEN" />
+      <xs:field xpath="mstns:ID" />
+    </xs:unique>
+    <xs:unique name="VIEW_RESULTADO_EXAMEN_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+      <xs:selector xpath=".//mstns:VIEW_RESULTADO_EXAMEN" />
+      <xs:field xpath="mstns:ID_EXAMEN" />
+    </xs:unique>
+  </xs:element>
+</xs:schema>

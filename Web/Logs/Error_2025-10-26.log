@@ -1,0 +1,9 @@
+
+=========================== 2025-10-26 19:47:39,866 =========================== 
+=============================================================================== 
+System.ArgumentNullException: El valor no puede ser nulo.
+Nombre del parámetro: fileContents
+   en System.Web.Mvc.FileContentResult..ctor(Byte[] fileContents, String contentType)
+   en System.Web.Mvc.Controller.File(Byte[] fileContents, String contentType, String fileDownloadName)
+   en Web.Controllers.Laboratorio.LabAgregarDiagnosticoController.audioExamen(Int64 examen) en C:\Users\jos_a\Source\Repos\ORGANIZACION\LabPatologico\Web\Controllers\Laboratorio\LabAgregarDiagnosticoController.cs:línea 309
+

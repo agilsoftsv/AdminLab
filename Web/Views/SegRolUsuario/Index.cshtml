@@ -1,0 +1,576 @@
+﻿@using Blo;
+@using Model;
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@section Scripts {
+    <script type="text/javascript">
+
+        $(document).ready(function () {
+            var grid;
+
+
+            //PERMITE LLENAR LOS CAMPOS CONSUS CORESPONDIENTES VALORES
+            function Edit(e) {
+                $("#ID").val(e.data.record.ID);
+                $("#ID_ROL").val(e.data.record.ID_ROL);
+                $("#ID_ROL").change();
+                $("#USUARIO").val(e.data.record.USUARIO);
+                $("#USUARIO").change();
+                $("#USUARIO").prop('disabled', true);
+                $("#NOMBRE").val(e.data.record.NOMBRE);
+                $("#CORREO").val(e.data.record.CORREO);
+                $("#ESTADO").val(e.data.record.ESTADO);
+
+                if (e.data.record.IS_DOCTOR == true) {
+                    $('#IS_DOCTOR').attr('checked', true);
+                    $("#listDoctor").show();
+                }
+                else {
+                    $('#IS_DOCTOR').attr('checked', false);
+                    $("#listDoctor").hide();
+                }
+
+                if (e.data.record.IS_PATOLOGO == true) {
+                    $('#IS_PATOLOGO').attr('checked', true);
+                    $("#listHospitales").show();
+                    $("#listClientes").show();
+                }
+                else {
+                    $('#IS_PATOLOGO').attr('checked', false);
+                    $("#listHospitales").hide();
+                    $("#listClientes").hide();
+                }
+
+                if (e.data.record.IS_COLABORADOR == true) {
+                    $('#IS_COLABORADOR').attr('checked', true);
+                    $("#listColaborador").show();
+                }
+                else {
+                    $('#IS_COLABORADOR').attr('checked', false);
+                    $("#listColaborador").hide();
+                }
+
+                $("#ID_COLABORADOR").val(e.data.record.ID_DOCTOR);
+                $("#ID_COLABORADOR").change();
+
+
+                $("#ID_DOCTOR").val(e.data.record.ID_DOCTOR);
+                $("#ID_DOCTOR").change();
+
+                $("#ID_HOSPITAL").selectpicker('val', e.data.record.ID_HOSPITALES);
+                $("#ID_CLIENTE").selectpicker('val', e.data.record.ID_CLIENTES);
+
+                $("#clave").hide();
+                $("#myModal").modal("show");
+            }
+
+
+            //REALIZA LA LLAMADA A UN MODAL PARA UN NUEVO REGUISTRO
+            function Add() {
+                $("#ID").val(""); //campos ocultos
+                $("#ID_ROL").val("");
+                $("#ID_ROL").change();
+                $("#USUARIO").val("");
+                $("#USUARIO").change();
+                $("#USUARIO").prop('disabled', false);
+                $("#NOMBRE_").val("");
+                $("#CORREO").val("");
+                $("#ESTADO").val("");
+
+                $('#IS_PATOLOGO').attr('checked', false);
+                $('#IS_DOCTOR').attr('checked', false);
+                $("#listDoctor").hide();
+                $('#IS_COLABORADOR').attr('checked', false);
+                $("#listColaborador").hide();
+                $("#listHospitales").hide();
+                $("#listClientes").hide();
+                $("#ID_DOCTOR").val("");
+                $("#ID_DOCTOR").change();
+                $("#ID_COLABORADOR").val("");
+                $("#ID_COLABORADOR").change();
+
+                $("#clave").show();
+                $("#myModal").modal("show");
+            }
+
+            $('#IS_DOCTOR').click(function () {
+                if (this.checked) {
+                    $("#listDoctor").show();
+                    $('#formRolUsuario').formValidation('revalidateField', 'ID_DOCTOR');
+                } else {
+                    $("#listDoctor").hide();
+                    $("#ID_DOCTOR").val("");
+                    $("#ID_DOCTOR").change();
+                    $("#formRolUsuario").formValidation('resetForm');
+                }
+            });
+
+            $('#IS_COLABORADOR').click(function () {
+                if (this.checked) {
+                    $("#listColaborador").show();
+                    $('#formRolUsuario').formValidation('revalidateField', 'ID_COLABORADOR');
+                } else {
+                    $("#listColaborador").hide();
+                    $("#ID_COLABORADOR").val("");
+                    $("#ID_COLABORADOR").change();
+                    $("#formRolUsuario").formValidation('resetForm');
+                }
+            });
+
+            $('#IS_PATOLOGO').click(function () {
+                if (this.checked) {
+                    $("#listHospitales").show();
+                    $("#listClientes").show();
+                } else {
+                    $("#listHospitales").hide();
+                    $("#listClientes").hide();
+                    $("#ID_HOSPITAL").selectpicker('val', '');
+                    $("#ID_CLIENTE").selectpicker('val', '');
+                }
+            });
+
+
+            //EVENTO PARA ELIMINAR UN REGISTRO
+            function Remove(e) {
+                bootbox.confirm("@PropertiesBlo.msgConfirmacion", function (result) {
+                    if (result) {
+                        $.ajax({ url: "../SegRolUsuario/Remove", type: "POST", data: { id: e.data.record.ID } })
+                      .done(function (data, textStatus, jqXHR) {
+                          grid.reload();
+                          Mensajes(data.mensaje);
+                      })
+                      .fail(function (data, textStatus, jqXHR) {
+                          $().toastmessage('showErrorToast', "@PropertiesBlo.msgFallo");
+                      });
+                    }
+                });
+            }
+
+            function CambiarContrasena(e) {
+                $("#ID_cambiar").val(e.data.record.ID);
+                $("#CLAVE_ENUEVA").val("");
+                $("#CLAVE_CONFIRMAR").val("");
+                $("#myModalCambiarContrasena").modal("show");
+            }
+
+            //AQUI SE ESTABLACEN LAS PROPIEDADES Y EVENTOS DEL GRID
+            grid = $("#gridRolUsuario").grid({
+                uiLibrary: "bootstrap",
+                minWidth: 600,
+                
+                columns: [
+                    { field: "USUARIO", title: "Usuario", sortable: true, filterable: false  },
+                    { field: "NombreApellido", title: "Nombre" },
+                    { field: "NOMBREROL", title: "Rol", filterable: false  },
+                    { field: "ESTADO", title: "Estado", filterable: false  },
+                    { title: "", field: "Cambiar contraseña", filterable: false  , width: 42, type: "icon", icon: "glyphicon glyphicon-refresh", tooltip: "Contraseña", events: { "click": CambiarContrasena } },
+                    { title: "", field: "Edit", filterable: false  , width: 42, type: "icon", icon: "glyphicon-pencil btn btn-default btn-xs", tooltip: "Editar", events: { "click": Edit } },
+                    { title: "", field: "Delete", filterable: false  , width: 42, type: "icon", icon: "glyphicon-trash btn btn-danger btn-xs", tooltip: "Eliminar", events: { "click": Remove } }
+                ],
+
+                pager: { enable: true, limit: 10, sizes: [5, 10, 20,100] }
+            });
+
+            //$('#btnBuscar').on('click', function () {
+            //    grid.reload({ NombreApellido: $('#txtBuscar').val() });
+                
+                
+            //});
+     
+            //$('#txtBuscar').keypress(function (e) {
+            //    if (e.which == 13) {
+            //        Search();
+            //    }
+            //});
+
+            //function Search() {
+            //    //grid.reload({ page: 1, searchString: $("#txtBuscar").val() });
+            //    //grid.reload({ NombreApellido: $('#txtBuscar').val() });
+            //    grid.reload({ Nombre: $('#txtBuscar').val() });
+
+            //}
+
+
+            //EVENTOS DE BOTONES
+            $("#btnAgregar").on("click", Add);
+
+            //$("#btnBuscar").on("click", Search);
+
+            //VALIDACIONES DEL FORMULARIO
+            $('#formRolUsuario').formValidation({
+                icon: {
+                    valid: 'glyphicon glyphicon-ok',
+                    invalid: 'glyphicon glyphicon-remove',
+                    validating: 'glyphicon glyphicon-refresh'
+                },
+                fields: {
+                    ID_ROL: {
+                        validators: {
+                            notEmpty: {
+                                message: '@PropertiesBlo.msgRequerido'
+                            }
+                        }
+                    },
+                    CLAVE: {
+                        validators: {
+                            notEmpty: {
+                                message: '@PropertiesBlo.msgRequerido'
+                            }
+                        }
+                    },
+                    USUARIO: {
+                        validators: {
+                            notEmpty: {
+                                message: '@PropertiesBlo.msgRequerido'
+                            },
+                            remote: {
+                                url: '../SegRolUsuario/ValidaUsuario',
+                                type: 'POST',
+                                delay: 2000
+                            }
+                        }
+                    },
+                    NOMBRE: {
+                        validators: {
+                            notEmpty: {
+                                message: '@PropertiesBlo.msgRequerido'
+                            }
+                        }
+                    },
+                    CORREO: {
+                        validators: {
+                            notEmpty: {
+                                message: '@PropertiesBlo.msgRequerido'
+                            },
+                            emailAddress: {
+                                  message: 'La dirección de Correo no es válida'
+                            }
+                        }
+                      },
+                    ESTADO: {
+                        validators: {
+                            notEmpty: {
+                                message: '@PropertiesBlo.msgRequerido'
+                            }
+                        }
+                    },
+                     ID_DOCTOR: {
+                        validators: {
+                            notEmpty: {
+                                message: '@PropertiesBlo.msgRequerido'
+                            }
+                        }
+                       },
+                     ID_COLABORADOR: {
+                        validators: {
+                            notEmpty: {
+                                message: '@PropertiesBlo.msgRequerido'
+                            }
+                        }
+                       }
+                }
+            })
+                //<<<<<FormValidation - Inicio de eventos de validacion>>>>>>>>>>
+                .on('success.field.fv', function (e, data) {
+                    var $parent = data.element.parents('.form-group');
+                    $parent.removeClass('has-success');
+                    data.element.data('fv.icon').hide();
+                })
+                .on('success.form.fv', function (e) {
+                    e.preventDefault();
+                    var $form = $(e.target);
+                    var bv = $form.data('formValidation');
+
+
+                    //Envio de datos
+                    $.ajax({ url: $form.attr('action'), type: "POST", data: $form.serialize() })
+                     .done(function (data, textStatus, jqXHR) {
+                         $("#myModal").modal("hide");
+                         Mensajes(data.mensaje);
+                         grid.reload();
+                     })
+                     .fail(function (data, textStatus, jqXHR) {
+                         $("#myModal").modal("hide");
+                         $().toastmessage('showErrorToast', "@PropertiesBlo.msgFallo");
+                     });
+
+                });
+
+
+            //AL CERRAR EL MODAL SE REESTABLECN LOS VALORES
+            $('#myModal').on('hide.bs.modal', function () {
+                $('#formRolUsuario').trigger("reset"); // Resetea los valores de todos campos
+                $("#formRolUsuario").formValidation('resetForm'); // Elimina las clases de validacion
+            })
+
+
+            $('#formCambiarContrasena').formValidation({
+                icon: {
+                    valid: 'glyphicon glyphicon-ok',
+                    invalid: 'glyphicon glyphicon-remove',
+                    validating: 'glyphicon glyphicon-refresh'
+                },
+                fields: {
+                    CLAVE_ENUEVA: {
+                        validators: {
+                            notEmpty: {
+                                message: 'La contraseña es requerida'
+                            }
+                        }
+                    },
+                    CLAVE_CONFIRMAR: {
+                        validators: {
+                            notEmpty: {
+                                message: 'Confirmar contraseña es requerido'
+                            },
+                            identical: {
+                                field: 'CLAVE_ENUEVA',
+                                message: 'La contraseña y confirmar contraseña deben ser iguales '
+                            }
+                        }
+                    }
+                } //<<<<<<fin fields>>>>>>>>>>>>>>>>
+            }) //<<<<<formValidation>>>>>>>>>>
+
+                .on('success.field.fv', function (e, data) {
+                    var $parent = data.element.parents('.form-group');
+                    $parent.removeClass('has-success');
+                    data.element.data('fv.icon').hide();
+                })
+                .on('success.form.fv', function (e) {
+                    e.preventDefault();
+                    var $form = $(e.target);
+                    var bv = $form.data('formValidation');
+
+                    $.ajax({ url: $form.attr('action'), type: "POST", data: { ID_cambiar: $("#ID_cambiar").val(), CLAVE_ENUEVA: $("#CLAVE_ENUEVA").val() } })
+                        .done(function () {
+                            $("#myModalCambiarContrasena").modal("hide");
+                            $().toastmessage('showSuccessToast', "Transaccion realizada con exito");
+                        })
+                        .fail(function () {
+                            $("#myModalCambiarContrasena").modal("hide");
+                            $().toastmessage('showErrorToast', "No es posible realizar la transaccion");
+                        });
+                });
+
+            $('#myModalCambiarContrasena').on('hide.bs.modal', function () {
+                $('#formCambiarContrasena').trigger("reset"); // Reset form datos
+                $("#formCambiarContrasena").formValidation('resetForm'); // Reset form css class validate
+            })
+
+
+            //SELECTS
+            $('#ID_HOSPITAL').selectpicker({
+                actionsBox: true,
+                liveSearch: true,
+                size: 10,
+                selectAllText: "Todos",
+                deselectAllText: "Ninguno",
+                noneSelectedText: "Seleccione hospitales"
+            });
+
+            //SELECTS
+            $('#ID_CLIENTE').selectpicker({
+                actionsBox: true,
+                liveSearch: true,
+                size: 10,
+                selectAllText: "Todos",
+                deselectAllText: "Ninguno",
+                noneSelectedText: "Seleccione clientes"
+            });
+
+        });
+    </script>
+}
+
+<!-- Content Header (Page header) -->
+<section class="content-header">
+    <h1>
+        ROLES Y USUARIOS
+        <small>SEGURIDAD</small>
+    </h1>
+</section>
+
+<!-- Main content -->
+<section class="content" style="padding-top:0;padding-bottom:0;">
+    <div class="box box-primary" style="margin-bottom:0;">
+        <div class="box-body">
+
+            <div class="row">
+                <div class="col-md-3">
+                    <button type="button" id="btnAgregar" class="btn btn-primary pull-left"><span class='glyphicon glyphicon-plus'></span>@PropertiesBlo.btnNuevo</button>
+                </div>
+                @*<div class="col-md-9 ">
+                    <div class="input-group pull-right">
+                        <input type="text" id="txtBuscar" class="form-control" placeholder="Buscar ...">
+                        <span class="input-group-btn">
+                            <button type="submit" id="btnBuscar" class="btn btn-primary"><span class='glyphicon glyphicon glyphicon-search'></span></button>
+                        </span>
+                    </div>
+                </div>*@
+            </div>
+            <div class="table-responsive" style="overflow-y: hidden;">
+                @*Definicion de tabla y origen da datos (Metodo del controller)*@
+                <table id="gridRolUsuario" data-source="@Url.Action("GetRolUsuarios")"></table>
+            </div>
+
+        </div>
+    </div><!-- /.box -->
+</section><!-- /.content -->
+<!--MODAL-->
+<div id='myModal' class='modal fade' data-backdrop="static">
+    <div class="modal-dialog">
+        <form id="formRolUsuario" action="/SegRolUsuario/Save" method="post">
+
+
+            <div class="panel panel-primary">
+                <div class="panel-heading">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+                    Roles y Usuarios
+                </div>
+                <div class="panel-body">
+                    <input id="ID" type="hidden" name="ID" value="">
+
+                    <div class="form-group">
+                        <label for="USUARIO">Usuario</label>
+                        <input type="text" class="form-control" id="USUARIO" name="USUARIO" value="">                            
+                    </div>
+
+                    <div class="form-group">
+                        <label for="NOMBRE">Nombres</label>
+                        <input type="text" class="form-control" id="NOMBRE" name="NOMBRE" value="">
+                    </div>
+                    <div class="form-group" id="clave">
+                        <label for="CLAVE">Clave</label>
+                        <input type="password" class="form-control" id="CLAVE" name="CLAVE" value="">
+                    </div>
+ 
+                    <div class="form-group">
+                        <label for="CORREO">Correo</label>
+                        <input type="text" class="form-control" id="CORREO" name="CORREO" value="">
+                    </div>
+                    <div class="form-group">
+                        <label for="ID_ROL">Rol</label><br>
+                        <select id="ID_ROL" name="ID_ROL" class="form-control select2-single">
+                            <option value="">Seleccione ...</option>
+                            @foreach (SEG_ROL item in (List<SEG_ROL>)ViewBag.roles)
+                            {
+                                <option value=@item.ID>@item.NOMBRE</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="ESTADO">Estado</label><br>
+                        <select id="ESTADO" name="ESTADO" class="form-control">
+                            <option value="">Seleccione ...</option>
+                            <option value="Activo">Activo</option>
+                            <option value="Inactivo">Inactivo</option>
+
+                        </select>
+                    </div>
+                    <div class="form-inline">
+                        <label for="IS_DOCTOR">Es Doctor:</label>
+                        <input type="checkbox" id="IS_DOCTOR" name="IS_DOCTOR" value="true">
+                        <label for="IS_PATOLOGO"> Es Patólogo:</label>
+                        <input type="checkbox" id="IS_PATOLOGO" name="IS_PATOLOGO" value="true">
+                        <label for="IS_COLABORADOR">Es Colaborador:</label>
+                        <input type="checkbox" id="IS_COLABORADOR" name="IS_COLABORADOR" value="true">
+                    </div>
+                    <div id="listDoctor" class="form-group">
+                        <select id=ID_DOCTOR name=ID_DOCTOR class="form-control select2-single">
+                            <option value="">Seleccione un Doctor</option>
+                            @foreach (ADM_CLIENTES item in (List<ADM_CLIENTES>)ViewBag.doctores)
+                            {
+                                <option value=@item.ID>@item.NOMBRE</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div id="listColaborador" class="form-group">
+                        <select id=ID_COLABORADOR name=ID_COLABORADOR class="form-control select2-single">
+                            <option value="">Seleccione un Colaborador</option>
+                            @foreach (ADM_COLABORADORES item in (List<ADM_COLABORADORES>)ViewBag.colaboradores)
+                            {
+                                <option value=@item.ID>@item.DESCRIPCION</option>
+                            }
+                        </select>
+                    </div>
+                       
+           
+                    <div id="listHospitales" class="form-group">
+                        <div class="box box-solid" style="background-color:#bdbdff;">
+                            <div class="box-body">
+                                <blockquote>
+                                    <small>Desde esta configuración se dara acceso de lectura pero el patólogo que esta asignado es quien podra agregar el diagnóstico al examen.</small>
+                                </blockquote>
+                            </div><!-- /.box-body -->
+                        </div><!-- /.box -->
+
+                        <label for="ID_HOSPITAL">Hospitales</label>
+                        <select id="ID_HOSPITAL" name="ID_HOSPITAL" class="form-control" multiple>
+                            @foreach (ADM_HOSPITALES item in (List<ADM_HOSPITALES>)ViewBag.hospitales)
+                            {
+                                <option value=@item.ID>@item.NOMBRE</option>
+                            }
+                        </select>
+                    </div>
+                    <div id="listClientes" class="form-group">
+                        <label for="ID_CLIENTE">Clientes</label>
+                        <select id="ID_CLIENTE" name="ID_CLIENTE" class="form-control" multiple>
+                            @foreach (ADM_CLIENTES item in (List<ADM_CLIENTES>)ViewBag.clientes)
+                            {
+                                <option value=@item.ID>@item.NOMBRE</option>
+                            }
+                        </select>
+                    </div>
+                </div>
+                <div class="panel-footer text-right">
+                    <button class="btn btn-default" data-dismiss="modal">@PropertiesBlo.btnCancelar</button>
+                    <input type="submit" id="btnGuardar" value="@PropertiesBlo.btnGuardar" class="btn btn-primary">
+                </div>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+
+<!--MODAL CAMBIAR CONTRASENA-->
+<div id='myModalCambiarContrasena' class='modal fade' data-backdrop="static">
+    <div class="modal-dialog">
+        <form id="formCambiarContrasena" action="SegRolUsuario/GuardarContrasena" method="post" >
+
+            <div class="panel panel-primary">
+                <div class="panel-heading">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+                   Cambiar Contraseña
+                </div>
+                <div class="panel-body">
+                    <input id="ID_cambiar" type="hidden" name="ID_cambiar" value="">
+           
+                    <div class="form-group">
+                        <label for="CLAVE_ENUEVA">Contraseña</label>
+                        <input type="password" class="form-control" id="CLAVE_ENUEVA" name="CLAVE_ENUEVA" value="">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="CLAVE_CONFIRMAR">Confirmar Contraseña</label>
+                        <input type="password" class="form-control" id="CLAVE_CONFIRMAR" name="CLAVE_CONFIRMAR" value="">
+                    </div>         
+
+                </div>
+                <div class="panel-footer text-right">
+                    <button class="btn btn-default" data-dismiss="modal">@PropertiesBlo.btnCancelar</button>
+                    <input type="submit" id="btnGuardarContrasena" value="@PropertiesBlo.btnGuardar" class="btn btn-primary">
+                </div>
+            </div>
+
+
+        </form>
+    </div>
+</div>
+
+

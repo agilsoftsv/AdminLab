@@ -1,0 +1,51 @@
+﻿@using Blo
+@using Model
+@{
+    Layout = null;
+}
+
+<!-- BALANCE -->
+<div class="box box-primary ">
+    <div class="box-header with-border">
+        <h3 class="box-title">ESTADO DE CUENTA</h3>
+        <div class="box-tools pull-right">
+            <button type="button" class="btn btn-box-tool" data-widget="collapse">
+                <i class="fa fa-plus"></i>
+            </button>
+        </div>
+    </div>
+    <!-- /.box-header -->
+    <div class="box-body">
+        <div class="table-responsive" style="overflow-y: hidden;">
+            <table id="TablaEstadoCuenta" class="table table-bordered table-striped" style="width:100%">
+                <caption> ESTADO DE CUENTA</caption>
+                <thead>
+                    <tr>
+                        <th>CODIGO</th>
+                        <th>FECHA</th>
+                        <th>EXAMEN</th>
+                        <th>MUESTRA</th>                        
+                        <th>VALOR</th>
+
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in (List<FN_ESTADO_CUENTA_Result>)@ViewBag.estadoCuenta)
+            {
+                    <tr>
+                        <td>@item.CODIGO</td>
+                        <td>@item.FECHA</td>
+                        <td>@item.EXAMEN</td>
+                        <td>@item.MUESTRA</td>
+                        <td>@item.VALOR</td>
+
+                    </tr>
+                    }
+
+
+                </tbody>
+
+            </table>
+        </div>
+    </div>
+</div>

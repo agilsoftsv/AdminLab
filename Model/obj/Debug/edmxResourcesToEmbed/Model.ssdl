@@ -1,0 +1,1771 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="Model.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+  <EntityType Name="ADM_ASEGURADORAS">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="NOMBRE" Type="varchar" MaxLength="250" />
+    <Property Name="ARCHIVO" Type="varbinary(max)" />
+    <Property Name="NOMBRE_ARCHIVO" Type="varchar(max)" />
+    <Property Name="TIPO_ARCHIVO" Type="varchar" MaxLength="100" />
+  </EntityType>
+  <EntityType Name="ADM_CAMPANIAS">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ID_LABORATORIO" Type="int" Nullable="false" />
+    <Property Name="ID_TIPO_EXAMEN" Type="int" Nullable="false" />
+    <Property Name="NOMBRE" Type="varchar" MaxLength="100" Nullable="false" />
+    <Property Name="DESCRIPCION" Type="varchar" MaxLength="250" Nullable="false" />
+    <Property Name="CANTIDAD_TOTAL" Type="bigint" Nullable="false" />
+    <Property Name="CANTIDAD_USADOS" Type="bigint" Nullable="false" />
+    <Property Name="CANTIDAD_DISPONIBLE" Type="bigint" Nullable="false" />
+    <Property Name="PRECIO_CONJUNTO" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="PRECIO_UNITARIO" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="ESTADO" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="ADM_CARGO_COLABORADOR">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="NOMBRE" Type="varchar" MaxLength="250" Nullable="false" />
+  </EntityType>
+  <EntityType Name="ADM_CAT_DEPARTAMENTOS">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ID_PAIS" Type="int" />
+    <Property Name="DESCRIPCION" Type="varchar" MaxLength="150" Nullable="false" />
+  </EntityType>
+  <EntityType Name="ADM_CAT_MUNICIPIOS">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ID_DEPARTAMENTO" Type="int" />
+    <Property Name="DESCRIPCION" Type="varchar" MaxLength="150" Nullable="false" />
+  </EntityType>
+  <EntityType Name="ADM_CAT_PAISES">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="DESCRIPCION" Type="varchar" MaxLength="150" Nullable="false" />
+  </EntityType>
+  <EntityType Name="ADM_CATEGORIA_EGRESO">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="CATEGORIA" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="DESCRIPCION" Type="varchar(max)" Nullable="false" />
+  </EntityType>
+  <EntityType Name="ADM_CLIENTES">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="NOMBRE" Type="varchar" MaxLength="100" Nullable="false" />
+    <Property Name="TELEFONO" Type="varchar" MaxLength="8" />
+    <Property Name="DIRECCION" Type="varchar(max)" />
+    <Property Name="CORREO" Type="varchar" MaxLength="300" />
+    <Property Name="FECHA_NACIMIENTO" Type="date" />
+    <Property Name="CREADO_EN" Type="datetime2" Precision="7" Nullable="false" />
+    <Property Name="CREADO_POR" Type="int" Nullable="false" />
+    <Property Name="ACTUALIZADO_EN" Type="datetime2" Precision="7" />
+    <Property Name="ACTUALIZADO_POR" Type="int" />
+  </EntityType>
+  <EntityType Name="ADM_COLABORADORES">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ID_SUCURSAL" Type="int" Nullable="false" />
+    <Property Name="ID_CARGO" Type="int" Nullable="false" />
+    <Property Name="DESCRIPCION" Type="varchar(max)" Nullable="false" />
+  </EntityType>
+  <EntityType Name="ADM_EGRESOS">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ID_CATEGORIA_EGRESO" Type="int" />
+    <Property Name="DESCRIPCION" Type="varchar(max)" />
+    <Property Name="COSTO" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+    <Property Name="FECHA_EGRESO" Type="datetime2" Precision="7" Nullable="false" />
+    <Property Name="CREADO_EN" Type="datetime2" Precision="7" Nullable="false" />
+    <Property Name="CREADO_POR" Type="int" Nullable="false" />
+    <Property Name="ACTUALIZADO_EN" Type="datetime2" Precision="7" />
+    <Property Name="ACTUALIZADO_POR" Type="int" />
+  </EntityType>
+  <EntityType Name="ADM_HOSPITALES">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="CODIGO" Type="char" MaxLength="15" Nullable="false" />
+    <Property Name="NOMBRE" Type="varchar" MaxLength="255" Nullable="false" />
+    <Property Name="ID_PAIS" Type="int" />
+    <Property Name="ID_DEPARTAMENTO" Type="int" />
+    <Property Name="ID_MUNICIPIO" Type="int" />
+    <Property Name="DIRECCION" Type="varchar" MaxLength="255" />
+    <Property Name="CREADO_EN" Type="datetime2" Precision="7" Nullable="false" />
+    <Property Name="CREADO_POR" Type="int" Nullable="false" />
+    <Property Name="ACTUALIZADO_EN" Type="datetime2" Precision="7" />
+    <Property Name="ACTUALIZADO_POR" Type="int" />
+  </EntityType>
+  <EntityType Name="ADM_LABORATORIOS">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="NOMBRE" Type="varchar" MaxLength="250" Nullable="false" />
+  </EntityType>
+  <EntityType Name="ADM_METODO_PAGO">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="NOMBRE" Type="varchar" MaxLength="255" Nullable="false" />
+  </EntityType>
+  <EntityType Name="ADM_OTROS_INGRESOS">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ID_METODO_PAGO" Type="int" Nullable="false" />
+    <Property Name="CONCEPTO" Type="varchar(max)" Nullable="false" />
+    <Property Name="MONTO" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+    <Property Name="FECHA_INGRESO" Type="date" Nullable="false" />
+    <Property Name="CREADO_EN" Type="datetime2" Precision="7" Nullable="false" />
+    <Property Name="CREADO_POR" Type="int" Nullable="false" />
+    <Property Name="ACTUALIZADO_EN" Type="datetime2" Precision="7" />
+    <Property Name="ACTUALIZADO_POR" Type="int" />
+  </EntityType>
+  <EntityType Name="ADM_SUCURSALES">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="CODIGO" Type="char" MaxLength="15" Nullable="false" />
+    <Property Name="NOMBRE" Type="varchar" MaxLength="255" Nullable="false" />
+    <Property Name="ID_PAIS" Type="int" />
+    <Property Name="ID_DEPARTAMENTO" Type="int" />
+    <Property Name="ID_MUNICIPIO" Type="int" />
+    <Property Name="TELEFONO" Type="varchar" MaxLength="8" />
+    <Property Name="CORREO" Type="varchar" MaxLength="100" />
+    <Property Name="DIRECCION" Type="varchar(max)" Nullable="false" />
+  </EntityType>
+  <EntityType Name="PAT_EXAMEN_CAMBIO_PRECIO">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ID_EXAMEN" Type="bigint" Nullable="false" />
+    <Property Name="ID_USUARIO_SOLICITA" Type="int" Nullable="false" />
+    <Property Name="ID_USUARIO_AUTORIZA" Type="int" />
+    <Property Name="PRECIO_SOLICITA" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+    <Property Name="RAZON" Type="varchar" MaxLength="8000" Nullable="false" />
+    <Property Name="FECHA_SOLICITA" Type="datetime" Nullable="false" />
+    <Property Name="ESTADO_SOLICITUD" Type="int" Nullable="false" />
+    <Property Name="PRECIO_AUTORIZA" Type="decimal" Precision="10" Scale="2" />
+    <Property Name="FECHA_AUTIROZA" Type="datetime" />
+    <Property Name="OBSERVACION" Type="varchar" MaxLength="8000" />
+  </EntityType>
+  <EntityType Name="PAT_EXAMEN_ESTADOS">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ID_EXAMEN" Type="bigint" Nullable="false" />
+    <Property Name="ID_USUARIO" Type="int" Nullable="false" />
+    <Property Name="ESTADO" Type="varchar" MaxLength="50" />
+    <Property Name="FECHA" Type="datetime" Nullable="false" />
+  </EntityType>
+  <EntityType Name="PAT_EXAMENES">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="CODIGO" Type="varchar" MaxLength="60" />
+    <Property Name="CODIGO_BARRA" Type="image" />
+    <Property Name="ID_HOSPITAL" Type="int" />
+    <Property Name="ID_TIPO_MUESTRA" Type="int" />
+    <Property Name="ID_PACIENTE" Type="int" Nullable="false" />
+    <Property Name="ID_CLIENTE" Type="int" Nullable="false" />
+    <Property Name="DIAGNOSTICO_CLINICO" Type="varchar(max)" />
+    <Property Name="HISTORIA_CLINICA" Type="varchar(max)" />
+    <Property Name="TRATAMIENTO" Type="varchar(max)" />
+    <Property Name="BIOPSIAS_PREVIAS" Type="varchar(max)" />
+    <Property Name="DESCRIPCION" Type="varchar(max)" />
+    <Property Name="DIAGNOSTICO" Type="varchar(max)" />
+    <Property Name="MACROSCOPICO" Type="varchar(max)" />
+    <Property Name="MICROSCOPICO" Type="varchar(max)" />
+    <Property Name="ESTADO_PAGO" Type="int" Nullable="false" />
+    <Property Name="ID_ASEGURADORA" Type="int" Nullable="false" />
+    <Property Name="PRECIO_BASE" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+    <Property Name="PRECIO_PAGO" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+    <Property Name="ESTADO" Type="varchar" MaxLength="20" Nullable="false" />
+    <Property Name="MOTIVO_RECHAZO" Type="varchar" MaxLength="100" />
+    <Property Name="ID_PATOLOGO" Type="int" />
+    <Property Name="ID_COLABORADOR" Type="int" />
+    <Property Name="CREADO_EN" Type="datetime2" Precision="7" Nullable="false" />
+    <Property Name="CREADO_POR" Type="int" Nullable="false" />
+    <Property Name="ACTUALIZADO_EN" Type="datetime2" Precision="7" />
+    <Property Name="ACTUALIZADO_POR" Type="int" />
+    <Property Name="PAGO_CLIENTE" Type="decimal" Precision="10" Scale="2" />
+    <Property Name="PAGO_ASEGURADORA" Type="decimal" Precision="10" Scale="2" />
+    <Property Name="FECHA_PAGO_CLIENTE" Type="date" />
+    <Property Name="FECHA_PAGO_ASEGURADORA" Type="date" />
+    <Property Name="PORCENTAJE_ASEGURADORA" Type="decimal" Precision="10" Scale="2" />
+    <Property Name="FECHA_REPORTE" Type="date" />
+    <Property Name="FECHA_RECIBIDA" Type="date" />
+    <Property Name="ID_METODOPAGO" Type="int" />
+    <Property Name="ESTADO_PAGO_ASEGURADORA" Type="int" Nullable="false" />
+    <Property Name="ID_METODO_PAGO_ASEGURADORA" Type="int" />
+    <Property Name="APLICO_PAGO_CLIENTE" Type="int" />
+    <Property Name="APLICO_PAGO_ASEGURADORA" Type="int" />
+    <Property Name="ID_SUCURSAL" Type="int" />
+    <Property Name="ID_CAMPANIA" Type="bigint" />
+    <Property Name="ESTADO_COLABORADOR" Type="varchar" MaxLength="50" />
+    <Property Name="ID_ASIGNO" Type="int" />
+    <Property Name="FECHA_ASIGNACION" Type="date" />
+    <Property Name="REFERENCIA" Type="nvarchar" MaxLength="50" />
+    <Property Name="ES_POSITIVO" Type="bit" />
+    <Property Name="AUDIO_MACRO" Type="varbinary(max)" />
+    <Property Name="EXPEDIENTE" Type="varchar(max)" />
+  </EntityType>
+  <EntityType Name="PAT_EXAMENES_IMAGENES">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ID_EXAMEN" Type="bigint" Nullable="false" />
+    <Property Name="TIPO_MUESTA" Type="int" Nullable="false" />
+    <Property Name="FOTO" Type="image" Nullable="false" />
+    <Property Name="FOTO_TIPO" Type="varchar" MaxLength="5" Nullable="false" />
+    <Property Name="FOTO_NOMBRE" Type="varchar" MaxLength="100" />
+    <Property Name="RUTA_FOTO_FS" Type="nvarchar" MaxLength="500" />
+  </EntityType>
+  <EntityType Name="PAT_EXAMENES_PLANTILLAS">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ID_EXAMEN" Type="bigint" Nullable="false" />
+    <Property Name="NOMBRE_PLANTILLA" Type="varchar" MaxLength="500" Nullable="false" />
+    <Property Name="TIPO_PLANTILLA" Type="varchar" MaxLength="15" Nullable="false" />
+    <Property Name="PLANTILLA" Type="varchar(max)" Nullable="false" />
+  </EntityType>
+  <EntityType Name="PAT_NOTIFICACIONES">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="DESCRIPCION" Type="varchar(max)" Nullable="false" />
+    <Property Name="ID_USUARIO" Type="int" Nullable="false" />
+    <Property Name="FECHA_CREACION" Type="datetime2" Precision="7" Nullable="false" />
+    <Property Name="ARCHIVO" Type="varbinary(max)" />
+    <Property Name="ID_REMITENTE" Type="int" />
+    <Property Name="ESTADO" Type="char" MaxLength="1" Nullable="false" />
+    <Property Name="ARCHIVO_NOMBRE" Type="varchar" MaxLength="100" />
+    <Property Name="ARCHIVO_TIPO" Type="varchar" MaxLength="5" />
+  </EntityType>
+  <EntityType Name="PAT_PACIENTES">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="NOMBRE" Type="varchar" MaxLength="300" Nullable="false" />
+    <Property Name="SEXO" Type="varchar" MaxLength="1" Nullable="false" />
+    <Property Name="EDAD" Type="int" />
+  </EntityType>
+  <EntityType Name="PAT_SOLICITUD">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="SOLICITUD" Type="varchar" MaxLength="60" />
+    <Property Name="CODIGO_BARRA" Type="image" />
+    <Property Name="ID_HOSPITAL" Type="int" />
+    <Property Name="ID_TIPO_MUESTRA" Type="int" />
+    <Property Name="ID_PACIENTE" Type="int" Nullable="false" />
+    <Property Name="ID_CLIENTE" Type="int" Nullable="false" />
+    <Property Name="DESCRIPCION" Type="nvarchar(max)" Nullable="false" />
+    <Property Name="ESTADO" Type="varchar" MaxLength="20" Nullable="false" />
+    <Property Name="ID_COLABORADOR" Type="int" />
+    <Property Name="CREADO_EN" Type="datetime2" Precision="7" Nullable="false" />
+    <Property Name="CREADO_POR" Type="int" Nullable="false" />
+    <Property Name="ACTUALIZADO_EN" Type="datetime2" Precision="7" />
+    <Property Name="ACTUALIZADO_POR" Type="int" />
+    <Property Name="FECHA_MUESTRA" Type="date" />
+    <Property Name="ESTADO_COLABORADOR" Type="varchar" MaxLength="50" />
+    <Property Name="ID_ASIGNO" Type="int" />
+    <Property Name="FECHA_ASIGNACION" Type="date" />
+  </EntityType>
+  <EntityType Name="PAT_TIPO_EXAMEN">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="NOMBRE" Type="char" MaxLength="250" Nullable="false" />
+    <Property Name="CODIGO" Type="char" MaxLength="15" Nullable="false" />
+    <Property Name="ACTIVO" Type="bit" Nullable="false" />
+    <Property Name="MACROSCOPICO" Type="bit" Nullable="false" />
+    <Property Name="MICROSCOPICO" Type="bit" Nullable="false" />
+    <Property Name="DIAGNOSTICO" Type="bit" Nullable="false" />
+    <Property Name="CORRELATIVO" Type="bigint" Nullable="false" />
+  </EntityType>
+  <EntityType Name="PAT_TIPO_EXAMEN_PRECIOS">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ID_TIPO_EXAMEN" Type="int" Nullable="false" />
+    <Property Name="NOMBRE" Type="varchar" MaxLength="20" Nullable="false" />
+    <Property Name="PRECIO" Type="decimal" Precision="18" Scale="2" />
+    <Property Name="PREDETERMINADO" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="PAT_TIPO_MUESTRA">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="NOMBRE" Type="char" MaxLength="250" Nullable="false" />
+    <Property Name="ID_TIPO_EXAMEN" Type="int" />
+    <Property Name="PRECIO" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+  </EntityType>
+  <EntityType Name="SEG_ACCESO_USUARIO">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ID_MODULO" Type="int" Nullable="false" />
+    <Property Name="ID_OPCION" Type="int" Nullable="false" />
+    <Property Name="ID_ROL" Type="int" Nullable="false" />
+    <Property Name="ACCESO" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="SEG_LOG_AUDITORIA">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="TABLA" Type="varchar" MaxLength="100" Nullable="false" />
+    <Property Name="CAMPO" Type="varchar" MaxLength="100" />
+    <Property Name="ID_ORIGEN" Type="varchar" MaxLength="100" Nullable="false" />
+    <Property Name="ACCION" Type="varchar" MaxLength="25" />
+    <Property Name="FECHA_HORA" Type="datetime" Nullable="false" />
+    <Property Name="VALOR_ANTERIOR" Type="varchar(max)" />
+    <Property Name="VALOR_ACTUAL" Type="varchar(max)" />
+    <Property Name="USUARIO" Type="varchar" MaxLength="100" Nullable="false" />
+    <Property Name="IP" Type="varchar" MaxLength="100" />
+    <Property Name="HOST" Type="varchar" MaxLength="500" />
+    <Property Name="FECHA_HORA_REAL" Type="datetime" />
+  </EntityType>
+  <EntityType Name="SEG_MODULO">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="DESCRIPCION" Type="varchar" MaxLength="40" Nullable="false" />
+  </EntityType>
+  <EntityType Name="SEG_OPCION">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" Nullable="false" />
+    <Property Name="ID_MODULO" Type="int" Nullable="false" />
+    <Property Name="ID_PADRE" Type="int" Nullable="false" />
+    <Property Name="DESCRIPCION" Type="varchar" MaxLength="100" Nullable="false" />
+    <Property Name="URL" Type="nvarchar" MaxLength="100" Nullable="false" />
+  </EntityType>
+  <EntityType Name="SEG_PARAMETRO">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="CODIGO" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="VALOR" Type="nvarchar" MaxLength="500" Nullable="false" />
+    <Property Name="DESCRIPCION" Type="varchar" MaxLength="500" Nullable="false" />
+    <Property Name="ID_MODULO" Type="int" Nullable="false" />
+  </EntityType>
+  <EntityType Name="SEG_PERMISO">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="CODIGO" Type="varchar" MaxLength="25" Nullable="false" />
+    <Property Name="DESCRIPCION" Type="varchar" MaxLength="200" Nullable="false" />
+  </EntityType>
+  <EntityType Name="SEG_ROL">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="NOMBRE" Type="varchar" MaxLength="25" Nullable="false" />
+    <Property Name="DESCRIPCION" Type="varchar" MaxLength="200" Nullable="false" />
+  </EntityType>
+  <EntityType Name="SEG_ROL_PERMISO">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ID_ROL" Type="int" Nullable="false" />
+    <Property Name="ID_PERMISO" Type="int" Nullable="false" />
+  </EntityType>
+  <EntityType Name="SEG_ROL_USUARIO">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ID_ROL" Type="int" Nullable="false" />
+    <Property Name="ID_DOCTOR" Type="int" />
+    <Property Name="IS_DOCTOR" Type="bit" Nullable="false" />
+    <Property Name="IS_PATOLOGO" Type="bit" />
+    <Property Name="USUARIO" Type="nvarchar" MaxLength="20" Nullable="false" />
+    <Property Name="CLAVE" Type="nvarchar(max)" Nullable="false" />
+    <Property Name="NOMBRE" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="CORREO" Type="nvarchar" MaxLength="100" />
+    <Property Name="FOTO" Type="varbinary(max)" />
+    <Property Name="FOTO_TIPO" Type="varchar" MaxLength="10" />
+    <Property Name="ESTADO" Type="varchar" MaxLength="10" />
+    <Property Name="IS_COLABORADOR" Type="bit" Nullable="false" />
+    <Property Name="ID_COLABORADOR" Type="int" />
+    <Property Name="FIRMA" Type="varbinary(max)" />
+    <Property Name="FIRMA_TIPO" Type="varchar" MaxLength="10" />
+  </EntityType>
+  <EntityType Name="SEG_USUARIOS_CLIENTES">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ID_USUARIO" Type="int" Nullable="false" />
+    <Property Name="ID_CLIENTES" Type="int" Nullable="false" />
+  </EntityType>
+  <EntityType Name="SEG_USUARIOS_HOSPITALES">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ID_USUARIO" Type="int" Nullable="false" />
+    <Property Name="ID_HOSPITALES" Type="int" Nullable="false" />
+  </EntityType>
+  <!--Errores durante la generación:
+advertencia 6002: La tabla o vista 'LAB_PATOLOGICO.dbo.VIEW_CAMPANIAS' no tiene definida ninguna clave principal. Se ha inferido la clave y la definición se creado como una vista o tabla de solo lectura.-->
+  <EntityType Name="VIEW_CAMPANIAS">
+    <Key>
+      <PropertyRef Name="ID" />
+      <PropertyRef Name="ID_LABORATORIO" />
+      <PropertyRef Name="LABORATORIO" />
+      <PropertyRef Name="ID_TIPO_EXAMEN" />
+      <PropertyRef Name="TIPO_EXAMEN" />
+      <PropertyRef Name="NOMBRE" />
+      <PropertyRef Name="DESCRIPCION" />
+      <PropertyRef Name="CANTIDAD_TOTAL" />
+      <PropertyRef Name="PRECIO_CONJUNTO" />
+      <PropertyRef Name="PRECIO_UNITARIO" />
+      <PropertyRef Name="ESTADO" />
+    </Key>
+    <Property Name="ID" Type="bigint" Nullable="false" />
+    <Property Name="ID_LABORATORIO" Type="int" Nullable="false" />
+    <Property Name="LABORATORIO" Type="varchar" MaxLength="250" Nullable="false" />
+    <Property Name="ID_TIPO_EXAMEN" Type="int" Nullable="false" />
+    <Property Name="TIPO_EXAMEN" Type="char" MaxLength="250" Nullable="false" />
+    <Property Name="NOMBRE" Type="varchar" MaxLength="100" Nullable="false" />
+    <Property Name="DESCRIPCION" Type="varchar" MaxLength="250" Nullable="false" />
+    <Property Name="CANTIDAD_TOTAL" Type="bigint" Nullable="false" />
+    <Property Name="CANTIDAD_USADOS" Type="int" />
+    <Property Name="CANTIDAD_DISPONIBLE" Type="bigint" />
+    <Property Name="PRECIO_CONJUNTO" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="PRECIO_UNITARIO" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="ESTADO" Type="varchar" MaxLength="7" Nullable="false" />
+  </EntityType>
+  <!--Errores durante la generación:
+advertencia 6002: La tabla o vista 'LAB_PATOLOGICO.dbo.VIEW_COMPARATIVO_MES_ANIO' no tiene definida ninguna clave principal. Se ha inferido la clave y la definición se creado como una vista o tabla de solo lectura.-->
+  <EntityType Name="VIEW_COMPARATIVO_MES_ANIO">
+    <Key>
+      <PropertyRef Name="N_mes" />
+      <PropertyRef Name="Valor" />
+    </Key>
+    <Property Name="anio" Type="bigint" />
+    <Property Name="N_mes" Type="int" Nullable="false" />
+    <Property Name="mes" Type="varchar" MaxLength="37" />
+    <Property Name="Contador" Type="int" />
+    <Property Name="Valor" Type="decimal" Precision="38" Scale="2" Nullable="false" />
+  </EntityType>
+  <!--Errores durante la generación:
+advertencia 6002: La tabla o vista 'LAB_PATOLOGICO.dbo.VIEW_DASH_ACTUAL_ANTERIOR' no tiene definida ninguna clave principal. Se ha inferido la clave y la definición se creado como una vista o tabla de solo lectura.-->
+  <EntityType Name="VIEW_DASH_ACTUAL_ANTERIOR">
+    <Key>
+      <PropertyRef Name="ANIO_N" />
+      <PropertyRef Name="VALOR" />
+    </Key>
+    <Property Name="ANIO_N" Type="varchar" MaxLength="36" Nullable="false" />
+    <Property Name="MES" Type="varchar" MaxLength="37" />
+    <Property Name="CONTADOR" Type="int" />
+    <Property Name="VALOR" Type="decimal" Precision="38" Scale="2" Nullable="false" />
+  </EntityType>
+  <!--Errores durante la generación:
+advertencia 6002: La tabla o vista 'LAB_PATOLOGICO.dbo.VIEW_DASH_EXAMEN_X_TIPO' no tiene definida ninguna clave principal. Se ha inferido la clave y la definición se creado como una vista o tabla de solo lectura.-->
+  <EntityType Name="VIEW_DASH_EXAMEN_X_TIPO">
+    <Key>
+      <PropertyRef Name="NOMBRE" />
+    </Key>
+    <Property Name="NOMBRE" Type="char" MaxLength="250" Nullable="false" />
+    <Property Name="CANTIDAD" Type="int" />
+  </EntityType>
+  <!--Errores durante la generación:
+advertencia 6002: La tabla o vista 'LAB_PATOLOGICO.dbo.VIEW_EXAMENES' no tiene definida ninguna clave principal. Se ha inferido la clave y la definición se creado como una vista o tabla de solo lectura.-->
+  <EntityType Name="VIEW_EXAMENES">
+    <Key>
+      <PropertyRef Name="ID_EXAMEN" />
+      <PropertyRef Name="ESTADO_EXAMEN" />
+      <PropertyRef Name="ID_TIPO_EXAMEN" />
+      <PropertyRef Name="EXAMEN" />
+      <PropertyRef Name="MUESTRA" />
+      <PropertyRef Name="ID_PACIENTE" />
+      <PropertyRef Name="PACIENTE" />
+      <PropertyRef Name="ID_CLIENTE" />
+      <PropertyRef Name="CLIENTE" />
+      <PropertyRef Name="ID_ASEGURADORA" />
+      <PropertyRef Name="PRECIO_BASE" />
+      <PropertyRef Name="PRECIO_PAGO" />
+      <PropertyRef Name="ESTADO_PAGO_CLIENTE" />
+      <PropertyRef Name="ESTADO_PAGO_ASEGURADORA" />
+      <PropertyRef Name="CREADO_EN" />
+      <PropertyRef Name="ID_CREADO_POR" />
+      <PropertyRef Name="ID_COLABORADOR" />
+    </Key>
+    <Property Name="ID_EXAMEN" Type="bigint" Nullable="false" />
+    <Property Name="CODIGO" Type="varchar" MaxLength="60" />
+    <Property Name="ESTADO_EXAMEN" Type="varchar" MaxLength="20" Nullable="false" />
+    <Property Name="ID_TIPO_EXAMEN" Type="int" Nullable="false" />
+    <Property Name="EXAMEN" Type="char" MaxLength="250" Nullable="false" />
+    <Property Name="ID_TIPO_MUESTRA" Type="int" />
+    <Property Name="MUESTRA" Type="char" MaxLength="250" Nullable="false" />
+    <Property Name="ID_PACIENTE" Type="int" Nullable="false" />
+    <Property Name="PACIENTE" Type="varchar" MaxLength="300" Nullable="false" />
+    <Property Name="ID_CLIENTE" Type="int" Nullable="false" />
+    <Property Name="CLIENTE" Type="varchar" MaxLength="100" Nullable="false" />
+    <Property Name="ID_HOSPITAL" Type="int" />
+    <Property Name="HOSPITAL" Type="varchar" MaxLength="255" />
+    <Property Name="ID_PATOLOGO" Type="int" />
+    <Property Name="PATOLOGO" Type="nvarchar" MaxLength="50" />
+    <Property Name="ID_ASEGURADORA" Type="int" Nullable="false" />
+    <Property Name="ASEGURADORA" Type="varchar" MaxLength="250" />
+    <Property Name="PORCENTAJE_ASEGURADORA" Type="decimal" Precision="18" Scale="2" />
+    <Property Name="PRECIO_BASE" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+    <Property Name="PRECIO_PAGO" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+    <Property Name="PAGO_CLIENTE" Type="decimal" Precision="10" Scale="2" />
+    <Property Name="ESTADO_PAGO_CLIENTE" Type="varchar" MaxLength="9" Nullable="false" />
+    <Property Name="ID_METODO_PAGO_CLIENTE" Type="int" />
+    <Property Name="METODO_PAGO_CLIENTE" Type="varchar" MaxLength="255" />
+    <Property Name="FECHA_PAGO_CLIENTE" Type="date" />
+    <Property Name="PAGO_ASEGURADORA" Type="decimal" Precision="10" Scale="2" />
+    <Property Name="ESTADO_PAGO_ASEGURADORA" Type="varchar" MaxLength="9" Nullable="false" />
+    <Property Name="ID_METODO_PAGO_ASEGURADORA" Type="int" />
+    <Property Name="METODO_PAGO_ASEGURADORA" Type="varchar" MaxLength="255" />
+    <Property Name="FECHA_PAGO_ASEGURADORA" Type="date" />
+    <Property Name="ESTADO_PAGO_TOTAL" Type="varchar" MaxLength="12" />
+    <Property Name="CREADO_EN" Type="datetime2" Precision="7" Nullable="false" />
+    <Property Name="ID_CREADO_POR" Type="int" Nullable="false" />
+    <Property Name="CREADO_POR" Type="nvarchar" MaxLength="50" />
+    <Property Name="ACTUALIZADO_EN" Type="datetime2" Precision="7" />
+    <Property Name="ID_ACTUALIZADO_POR" Type="int" />
+    <Property Name="ACTUALIZADO_POR" Type="nvarchar" MaxLength="50" />
+    <Property Name="ID_COLABORADOR" Type="int" Nullable="false" />
+    <Property Name="COLABORADOR" Type="varchar(max)" />
+    <Property Name="ESTADO_COLABORADOR" Type="varchar" MaxLength="50" />
+  </EntityType>
+  <!--Errores durante la generación:
+advertencia 6002: La tabla o vista 'LAB_PATOLOGICO.dbo.VIEW_IMAGEN_DIAGNOSTICO_EXAMEN' no tiene definida ninguna clave principal. Se ha inferido la clave y la definición se creado como una vista o tabla de solo lectura.-->
+  <EntityType Name="VIEW_IMAGEN_DIAGNOSTICO_EXAMEN">
+    <Key>
+      <PropertyRef Name="ID" />
+      <PropertyRef Name="ID_EXAMEN" />
+      <PropertyRef Name="FOTO" />
+      <PropertyRef Name="TIPO_MUESTA" />
+    </Key>
+    <Property Name="ID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ID_EXAMEN" Type="bigint" Nullable="false" />
+    <Property Name="FOTO" Type="image" Nullable="false" />
+    <Property Name="FOTO_NOMBRE" Type="varchar" MaxLength="100" />
+    <Property Name="RUTA_FOTO_FS" Type="nvarchar" MaxLength="500" />
+    <Property Name="TIPO_MUESTA" Type="int" Nullable="false" />
+  </EntityType>
+  <!--Errores durante la generación:
+advertencia 6002: La tabla o vista 'LAB_PATOLOGICO.dbo.VIEW_IMAGEN_MACROSCOPICO_EXAMEN' no tiene definida ninguna clave principal. Se ha inferido la clave y la definición se creado como una vista o tabla de solo lectura.-->
+  <EntityType Name="VIEW_IMAGEN_MACROSCOPICO_EXAMEN">
+    <Key>
+      <PropertyRef Name="ID" />
+      <PropertyRef Name="ID_EXAMEN" />
+      <PropertyRef Name="FOTO" />
+      <PropertyRef Name="TIPO_MUESTA" />
+    </Key>
+    <Property Name="ID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ID_EXAMEN" Type="bigint" Nullable="false" />
+    <Property Name="FOTO" Type="image" Nullable="false" />
+    <Property Name="FOTO_NOMBRE" Type="varchar" MaxLength="100" />
+    <Property Name="RUTA_FOTO_FS" Type="nvarchar" MaxLength="500" />
+    <Property Name="TIPO_MUESTA" Type="int" Nullable="false" />
+  </EntityType>
+  <!--Errores durante la generación:
+advertencia 6002: La tabla o vista 'LAB_PATOLOGICO.dbo.VIEW_IMAGEN_MICROSCOPICO_EXAMEN' no tiene definida ninguna clave principal. Se ha inferido la clave y la definición se creado como una vista o tabla de solo lectura.-->
+  <EntityType Name="VIEW_IMAGEN_MICROSCOPICO_EXAMEN">
+    <Key>
+      <PropertyRef Name="ID" />
+      <PropertyRef Name="ID_EXAMEN" />
+      <PropertyRef Name="FOTO" />
+      <PropertyRef Name="TIPO_MUESTA" />
+    </Key>
+    <Property Name="ID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ID_EXAMEN" Type="bigint" Nullable="false" />
+    <Property Name="FOTO" Type="image" Nullable="false" />
+    <Property Name="FOTO_NOMBRE" Type="varchar" MaxLength="100" />
+    <Property Name="RUTA_FOTO_FS" Type="nvarchar" MaxLength="500" />
+    <Property Name="TIPO_MUESTA" Type="int" Nullable="false" />
+  </EntityType>
+  <!--Errores durante la generación:
+advertencia 6002: La tabla o vista 'LAB_PATOLOGICO.dbo.VIEW_MONITOR' no tiene definida ninguna clave principal. Se ha inferido la clave y la definición se creado como una vista o tabla de solo lectura.-->
+  <EntityType Name="VIEW_MONITOR">
+    <Key>
+      <PropertyRef Name="TIPO" />
+      <PropertyRef Name="ACTUAL" />
+      <PropertyRef Name="SIGUIENTE" />
+    </Key>
+    <Property Name="TIPO" Type="char" MaxLength="250" Nullable="false" />
+    <Property Name="ACTUAL" Type="varchar" MaxLength="39" Nullable="false" />
+    <Property Name="SIGUIENTE" Type="varchar" MaxLength="39" Nullable="false" />
+  </EntityType>
+  <!--Errores durante la generación:
+advertencia 6002: La tabla o vista 'LAB_PATOLOGICO.dbo.VIEW_PARETO_PAGOS_PENDIENTES' no tiene definida ninguna clave principal. Se ha inferido la clave y la definición se creado como una vista o tabla de solo lectura.-->
+  <EntityType Name="VIEW_PARETO_PAGOS_PENDIENTES">
+    <Key>
+      <PropertyRef Name="nombre" />
+    </Key>
+    <Property Name="nombre" Type="varchar" MaxLength="100" Nullable="false" />
+    <Property Name="pendientes" Type="decimal" Precision="38" Scale="2" />
+    <Property Name="examenes" Type="int" />
+    <Property Name="acumulados" Type="decimal" Precision="38" Scale="2" />
+    <Property Name="eqv" Type="decimal" Precision="38" Scale="6" />
+  </EntityType>
+  <!--Errores durante la generación:
+advertencia 6002: La tabla o vista 'LAB_PATOLOGICO.dbo.VIEW_RESULTADO_EXAMEN' no tiene definida ninguna clave principal. Se ha inferido la clave y la definición se creado como una vista o tabla de solo lectura.-->
+  <EntityType Name="VIEW_RESULTADO_EXAMEN">
+    <Key>
+      <PropertyRef Name="ID_EXAMEN" />
+      <PropertyRef Name="TIPO_EXAMEN" />
+      <PropertyRef Name="HOSPITAL" />
+      <PropertyRef Name="MUESTRA" />
+      <PropertyRef Name="ID_PACIENTE" />
+      <PropertyRef Name="PACIENTE" />
+      <PropertyRef Name="SEXO" />
+      <PropertyRef Name="ID_CLIENTE" />
+      <PropertyRef Name="MEDICO" />
+      <PropertyRef Name="ID_ASEGURADORA" />
+      <PropertyRef Name="ESTADO" />
+      <PropertyRef Name="MACRO" />
+      <PropertyRef Name="MICRO" />
+      <PropertyRef Name="DIAG" />
+      <PropertyRef Name="PATOLOGO" />
+    </Key>
+    <Property Name="ID_EXAMEN" Type="bigint" Nullable="false" />
+    <Property Name="TIPO_EXAMEN" Type="char" MaxLength="250" Nullable="false" />
+    <Property Name="CODIGO" Type="varchar" MaxLength="60" />
+    <Property Name="CODIGO_BARRA" Type="image" />
+    <Property Name="ID_HOSPITAL" Type="int" />
+    <Property Name="HOSPITAL" Type="varchar" MaxLength="255" Nullable="false" />
+    <Property Name="ID_TIPO_MUESTRA" Type="int" />
+    <Property Name="MUESTRA" Type="char" MaxLength="250" Nullable="false" />
+    <Property Name="ID_PACIENTE" Type="int" Nullable="false" />
+    <Property Name="PACIENTE" Type="varchar" MaxLength="300" Nullable="false" />
+    <Property Name="SEXO" Type="varchar" MaxLength="1" Nullable="false" />
+    <Property Name="EDAD" Type="int" />
+    <Property Name="ID_CLIENTE" Type="int" Nullable="false" />
+    <Property Name="MEDICO" Type="varchar" MaxLength="100" Nullable="false" />
+    <Property Name="ID_ASEGURADORA" Type="int" Nullable="false" />
+    <Property Name="ASEGURADORA" Type="varchar" MaxLength="250" />
+    <Property Name="DIAGNOSTICO" Type="varchar(max)" />
+    <Property Name="MACROSCOPICO" Type="varchar(max)" />
+    <Property Name="MICROSCOPICO" Type="varchar(max)" />
+    <Property Name="ESTADO" Type="varchar" MaxLength="20" Nullable="false" />
+    <Property Name="FECHA_REPORTE" Type="date" />
+    <Property Name="FECHA_RECIBIDA" Type="date" />
+    <Property Name="MACRO" Type="bit" Nullable="false" />
+    <Property Name="MICRO" Type="bit" Nullable="false" />
+    <Property Name="DIAG" Type="bit" Nullable="false" />
+    <Property Name="FIRMA" Type="varbinary(max)" />
+    <Property Name="PATOLOGO" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="EXPEDIENTE" Type="varchar(max)" />
+  </EntityType>
+  <!--Errores durante la generación:
+advertencia 6002: La tabla o vista 'LAB_PATOLOGICO.dbo.VIEW_TIPO_EXAMEN' no tiene definida ninguna clave principal. Se ha inferido la clave y la definición se creado como una vista o tabla de solo lectura.-->
+  <EntityType Name="VIEW_TIPO_EXAMEN">
+    <Key>
+      <PropertyRef Name="ID" />
+      <PropertyRef Name="NOMBRE" />
+      <PropertyRef Name="CODIGO" />
+      <PropertyRef Name="ACTIVO" />
+      <PropertyRef Name="MACROSCOPICO" />
+      <PropertyRef Name="MICROSCOPICO" />
+      <PropertyRef Name="DIAGNOSTICO" />
+      <PropertyRef Name="CORRELATIVO" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="NOMBRE" Type="char" MaxLength="250" Nullable="false" />
+    <Property Name="CODIGO" Type="char" MaxLength="15" Nullable="false" />
+    <Property Name="ACTIVO" Type="bit" Nullable="false" />
+    <Property Name="MACROSCOPICO" Type="bit" Nullable="false" />
+    <Property Name="MICROSCOPICO" Type="bit" Nullable="false" />
+    <Property Name="DIAGNOSTICO" Type="bit" Nullable="false" />
+    <Property Name="CORRELATIVO" Type="bigint" Nullable="false" />
+    <Property Name="PLANTILLA_MACROSCOPICO" Type="varchar(max)" />
+    <Property Name="PLANTILLA_MICROSCOPICO" Type="varchar(max)" />
+    <Property Name="PLANTILLA_DIAGNOSTICO" Type="varchar(max)" />
+  </EntityType>
+  <!--Errores durante la generación:
+advertencia 6002: La tabla o vista 'LAB_PATOLOGICO.dev.VIEW_EXAMENES' no tiene definida ninguna clave principal. Se ha inferido la clave y la definición se creado como una vista o tabla de solo lectura.-->
+  <EntityType Name="VIEW_EXAMENES1">
+    <Key>
+      <PropertyRef Name="ESTADO_EXAMEN" />
+      <PropertyRef Name="ID_TIPO_EXAMEN" />
+      <PropertyRef Name="EXAMEN" />
+      <PropertyRef Name="MUESTRA" />
+      <PropertyRef Name="ID_PACIENTE" />
+      <PropertyRef Name="PACIENTE" />
+      <PropertyRef Name="ID_CLIENTE" />
+      <PropertyRef Name="CLIENTE" />
+      <PropertyRef Name="HOSPITAL" />
+      <PropertyRef Name="PATOLOGO" />
+      <PropertyRef Name="ID_ASEGURADORA" />
+      <PropertyRef Name="PRECIO_BASE" />
+      <PropertyRef Name="PRECIO_PAGO" />
+      <PropertyRef Name="ESTADO_PAGO_CLIENTE" />
+      <PropertyRef Name="ESTADO_PAGO_ASEGURADORA" />
+      <PropertyRef Name="ESTADO_PAGO_TOTAL" />
+      <PropertyRef Name="CREADO_EN" />
+      <PropertyRef Name="ID_CREADO_POR" />
+      <PropertyRef Name="CREADO_POR" />
+      <PropertyRef Name="ACTUALIZADO_POR" />
+    </Key>
+    <Property Name="CODIGO" Type="varchar" MaxLength="60" />
+    <Property Name="ESTADO_EXAMEN" Type="varchar" MaxLength="20" Nullable="false" />
+    <Property Name="ID_TIPO_EXAMEN" Type="int" Nullable="false" />
+    <Property Name="EXAMEN" Type="char" MaxLength="250" Nullable="false" />
+    <Property Name="ID_TIPO_MUESTRA" Type="int" />
+    <Property Name="MUESTRA" Type="char" MaxLength="250" Nullable="false" />
+    <Property Name="ID_PACIENTE" Type="int" Nullable="false" />
+    <Property Name="PACIENTE" Type="varchar" MaxLength="300" Nullable="false" />
+    <Property Name="ID_CLIENTE" Type="int" Nullable="false" />
+    <Property Name="CLIENTE" Type="varchar" MaxLength="100" Nullable="false" />
+    <Property Name="ID_HOSPITAL" Type="int" />
+    <Property Name="HOSPITAL" Type="varchar" MaxLength="255" Nullable="false" />
+    <Property Name="ID_PATOLOGO" Type="int" />
+    <Property Name="PATOLOGO" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="ID_ASEGURADORA" Type="int" Nullable="false" />
+    <Property Name="ASEGURADORA" Type="varchar" MaxLength="250" />
+    <Property Name="PORCENTAJE_ASEGURADORA" Type="decimal" Precision="10" Scale="2" />
+    <Property Name="PRECIO_BASE" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+    <Property Name="PRECIO_PAGO" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+    <Property Name="PAGO_CLIENTE" Type="decimal" Precision="10" Scale="2" />
+    <Property Name="ESTADO_PAGO_CLIENTE" Type="varchar" MaxLength="9" Nullable="false" />
+    <Property Name="ID_METODO_PAGO_CLIENTE" Type="int" />
+    <Property Name="METODO_PAGO_CLIENTE" Type="varchar" MaxLength="255" />
+    <Property Name="FECHA_PAGO_CLIENTE" Type="date" />
+    <Property Name="PAGO_ASEGURADORA" Type="decimal" Precision="10" Scale="2" />
+    <Property Name="ESTADO_PAGO_ASEGURADORA" Type="varchar" MaxLength="9" Nullable="false" />
+    <Property Name="ID_METODO_PAGO_ASEGURADORA" Type="int" />
+    <Property Name="METODO_PAGO_ASEGURADORA" Type="varchar" MaxLength="255" />
+    <Property Name="FECHA_PAGO_ASEGURADORA" Type="date" />
+    <Property Name="ESTADO_PAGO_TOTAL" Type="varchar" MaxLength="12" Nullable="false" />
+    <Property Name="CREADO_EN" Type="datetime2" Precision="7" Nullable="false" />
+    <Property Name="ID_CREADO_POR" Type="int" Nullable="false" />
+    <Property Name="CREADO_POR" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="ACTUALIZADO_EN" Type="datetime2" Precision="7" />
+    <Property Name="ID_ACTUALIZADO_POR" Type="int" />
+    <Property Name="ACTUALIZADO_POR" Type="nvarchar" MaxLength="50" Nullable="false" />
+  </EntityType>
+  <Association Name="FK__ADM_CAMPA__ID_LA__367C1819">
+    <End Role="ADM_LABORATORIOS" Type="Self.ADM_LABORATORIOS" Multiplicity="1" />
+    <End Role="ADM_CAMPANIAS" Type="Self.ADM_CAMPANIAS" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="ADM_LABORATORIOS">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="ADM_CAMPANIAS">
+        <PropertyRef Name="ID_LABORATORIO" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__ADM_CAMPA__ID_TI__37703C52">
+    <End Role="PAT_TIPO_EXAMEN" Type="Self.PAT_TIPO_EXAMEN" Multiplicity="1" />
+    <End Role="ADM_CAMPANIAS" Type="Self.ADM_CAMPANIAS" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="PAT_TIPO_EXAMEN">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="ADM_CAMPANIAS">
+        <PropertyRef Name="ID_TIPO_EXAMEN" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__ADM_CAT_D__ID_PA__797309D9">
+    <End Role="ADM_CAT_PAISES" Type="Self.ADM_CAT_PAISES" Multiplicity="0..1" />
+    <End Role="ADM_CAT_DEPARTAMENTOS" Type="Self.ADM_CAT_DEPARTAMENTOS" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="ADM_CAT_PAISES">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="ADM_CAT_DEPARTAMENTOS">
+        <PropertyRef Name="ID_PAIS" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__ADM_CAT_M__ID_DE__7A672E12">
+    <End Role="ADM_CAT_DEPARTAMENTOS" Type="Self.ADM_CAT_DEPARTAMENTOS" Multiplicity="0..1" />
+    <End Role="ADM_CAT_MUNICIPIOS" Type="Self.ADM_CAT_MUNICIPIOS" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="ADM_CAT_DEPARTAMENTOS">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="ADM_CAT_MUNICIPIOS">
+        <PropertyRef Name="ID_DEPARTAMENTO" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__ADM_COLAB__ID_CA__7B5B524B">
+    <End Role="ADM_CARGO_COLABORADOR" Type="Self.ADM_CARGO_COLABORADOR" Multiplicity="1" />
+    <End Role="ADM_COLABORADORES" Type="Self.ADM_COLABORADORES" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="ADM_CARGO_COLABORADOR">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="ADM_COLABORADORES">
+        <PropertyRef Name="ID_CARGO" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__ADM_COLAB__ID_SU__7C4F7684">
+    <End Role="ADM_SUCURSALES" Type="Self.ADM_SUCURSALES" Multiplicity="1" />
+    <End Role="ADM_COLABORADORES" Type="Self.ADM_COLABORADORES" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="ADM_SUCURSALES">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="ADM_COLABORADORES">
+        <PropertyRef Name="ID_SUCURSAL" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__ADM_EGRES__ID_CA__7D439ABD">
+    <End Role="ADM_CATEGORIA_EGRESO" Type="Self.ADM_CATEGORIA_EGRESO" Multiplicity="0..1" />
+    <End Role="ADM_EGRESOS" Type="Self.ADM_EGRESOS" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="ADM_CATEGORIA_EGRESO">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="ADM_EGRESOS">
+        <PropertyRef Name="ID_CATEGORIA_EGRESO" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__ADM_OTROS__ID_ME__7E37BEF6">
+    <End Role="ADM_METODO_PAGO" Type="Self.ADM_METODO_PAGO" Multiplicity="1" />
+    <End Role="ADM_OTROS_INGRESOS" Type="Self.ADM_OTROS_INGRESOS" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="ADM_METODO_PAGO">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="ADM_OTROS_INGRESOS">
+        <PropertyRef Name="ID_METODO_PAGO" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__PAT_EXAME__ID_CL__4AB81AF0">
+    <End Role="ADM_CLIENTES" Type="Self.ADM_CLIENTES" Multiplicity="1" />
+    <End Role="PAT_EXAMENES" Type="Self.PAT_EXAMENES" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="ADM_CLIENTES">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="PAT_EXAMENES">
+        <PropertyRef Name="ID_CLIENTE" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__PAT_EXAME__ID_HO__4BAC3F29">
+    <End Role="ADM_HOSPITALES" Type="Self.ADM_HOSPITALES" Multiplicity="0..1" />
+    <End Role="PAT_EXAMENES" Type="Self.PAT_EXAMENES" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="ADM_HOSPITALES">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="PAT_EXAMENES">
+        <PropertyRef Name="ID_HOSPITAL" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__PAT_EXAME__ID_PA__4CA06362">
+    <End Role="PAT_PACIENTES" Type="Self.PAT_PACIENTES" Multiplicity="1" />
+    <End Role="PAT_EXAMENES" Type="Self.PAT_EXAMENES" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="PAT_PACIENTES">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="PAT_EXAMENES">
+        <PropertyRef Name="ID_PACIENTE" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__PAT_EXAME__ID_TI__4D94879B">
+    <End Role="PAT_TIPO_MUESTRA" Type="Self.PAT_TIPO_MUESTRA" Multiplicity="0..1" />
+    <End Role="PAT_EXAMENES" Type="Self.PAT_EXAMENES" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="PAT_TIPO_MUESTRA">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="PAT_EXAMENES">
+        <PropertyRef Name="ID_TIPO_MUESTRA" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__PAT_SOLIC__ID_CL__4AB81AF0">
+    <End Role="ADM_CLIENTES" Type="Self.ADM_CLIENTES" Multiplicity="1" />
+    <End Role="PAT_SOLICITUD" Type="Self.PAT_SOLICITUD" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="ADM_CLIENTES">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="PAT_SOLICITUD">
+        <PropertyRef Name="ID_CLIENTE" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__PAT_SOLIC__ID_HO__4BAC3F29">
+    <End Role="ADM_HOSPITALES" Type="Self.ADM_HOSPITALES" Multiplicity="0..1" />
+    <End Role="PAT_SOLICITUD" Type="Self.PAT_SOLICITUD" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="ADM_HOSPITALES">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="PAT_SOLICITUD">
+        <PropertyRef Name="ID_HOSPITAL" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__PAT_SOLIC__ID_PA__4CA06362">
+    <End Role="PAT_PACIENTES" Type="Self.PAT_PACIENTES" Multiplicity="1" />
+    <End Role="PAT_SOLICITUD" Type="Self.PAT_SOLICITUD" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="PAT_PACIENTES">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="PAT_SOLICITUD">
+        <PropertyRef Name="ID_PACIENTE" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__PAT_SOLIC__ID_TI__4D94879B">
+    <End Role="PAT_TIPO_MUESTRA" Type="Self.PAT_TIPO_MUESTRA" Multiplicity="0..1" />
+    <End Role="PAT_SOLICITUD" Type="Self.PAT_SOLICITUD" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="PAT_TIPO_MUESTRA">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="PAT_SOLICITUD">
+        <PropertyRef Name="ID_TIPO_MUESTRA" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__PAT_TIPO___ID_TI__05D8E0BE">
+    <End Role="PAT_TIPO_EXAMEN" Type="Self.PAT_TIPO_EXAMEN" Multiplicity="1" />
+    <End Role="PAT_TIPO_EXAMEN_PRECIOS" Type="Self.PAT_TIPO_EXAMEN_PRECIOS" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="PAT_TIPO_EXAMEN">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="PAT_TIPO_EXAMEN_PRECIOS">
+        <PropertyRef Name="ID_TIPO_EXAMEN" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__PAT_TIPO___ID_TI__06CD04F7">
+    <End Role="PAT_TIPO_EXAMEN" Type="Self.PAT_TIPO_EXAMEN" Multiplicity="0..1" />
+    <End Role="PAT_TIPO_MUESTRA" Type="Self.PAT_TIPO_MUESTRA" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="PAT_TIPO_EXAMEN">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="PAT_TIPO_MUESTRA">
+        <PropertyRef Name="ID_TIPO_EXAMEN" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__SEG_USUAR__ID_CL__1BC821DD">
+    <End Role="ADM_CLIENTES" Type="Self.ADM_CLIENTES" Multiplicity="1" />
+    <End Role="SEG_USUARIOS_CLIENTES" Type="Self.SEG_USUARIOS_CLIENTES" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="ADM_CLIENTES">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="SEG_USUARIOS_CLIENTES">
+        <PropertyRef Name="ID_CLIENTES" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__SEG_USUAR__ID_HO__17F790F9">
+    <End Role="ADM_HOSPITALES" Type="Self.ADM_HOSPITALES" Multiplicity="1" />
+    <End Role="SEG_USUARIOS_HOSPITALES" Type="Self.SEG_USUARIOS_HOSPITALES" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="ADM_HOSPITALES">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="SEG_USUARIOS_HOSPITALES">
+        <PropertyRef Name="ID_HOSPITALES" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__SEG_USUAR__ID_US__17036CC0">
+    <End Role="SEG_ROL_USUARIO" Type="Self.SEG_ROL_USUARIO" Multiplicity="1" />
+    <End Role="SEG_USUARIOS_HOSPITALES" Type="Self.SEG_USUARIOS_HOSPITALES" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="SEG_ROL_USUARIO">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="SEG_USUARIOS_HOSPITALES">
+        <PropertyRef Name="ID_USUARIO" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__SEG_USUAR__ID_US__1AD3FDA4">
+    <End Role="SEG_ROL_USUARIO" Type="Self.SEG_ROL_USUARIO" Multiplicity="1" />
+    <End Role="SEG_USUARIOS_CLIENTES" Type="Self.SEG_USUARIOS_CLIENTES" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="SEG_ROL_USUARIO">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="SEG_USUARIOS_CLIENTES">
+        <PropertyRef Name="ID_USUARIO" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_EXAMENES_ADM_CAMPANIA">
+    <End Role="ADM_CAMPANIAS" Type="Self.ADM_CAMPANIAS" Multiplicity="0..1" />
+    <End Role="PAT_EXAMENES" Type="Self.PAT_EXAMENES" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="ADM_CAMPANIAS">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="PAT_EXAMENES">
+        <PropertyRef Name="ID_CAMPANIA" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_EXAMENES_ADM_SUCURSALES">
+    <End Role="ADM_SUCURSALES" Type="Self.ADM_SUCURSALES" Multiplicity="0..1" />
+    <End Role="PAT_EXAMENES" Type="Self.PAT_EXAMENES" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="ADM_SUCURSALES">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="PAT_EXAMENES">
+        <PropertyRef Name="ID_SUCURSAL" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_EXAMENES_METODO_PAGO">
+    <End Role="ADM_METODO_PAGO" Type="Self.ADM_METODO_PAGO" Multiplicity="0..1" />
+    <End Role="PAT_EXAMENES" Type="Self.PAT_EXAMENES" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="ADM_METODO_PAGO">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="PAT_EXAMENES">
+        <PropertyRef Name="ID_METODOPAGO" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_EXAMENES_METODO_PAGO_ASEGURADORA">
+    <End Role="ADM_METODO_PAGO" Type="Self.ADM_METODO_PAGO" Multiplicity="0..1" />
+    <End Role="PAT_EXAMENES" Type="Self.PAT_EXAMENES" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="ADM_METODO_PAGO">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="PAT_EXAMENES">
+        <PropertyRef Name="ID_METODO_PAGO_ASEGURADORA" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_PAT_EXAMEN_CAMBIO_PRECIO_PAT_EXAMENES">
+    <End Role="PAT_EXAMENES" Type="Self.PAT_EXAMENES" Multiplicity="1" />
+    <End Role="PAT_EXAMEN_CAMBIO_PRECIO" Type="Self.PAT_EXAMEN_CAMBIO_PRECIO" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="PAT_EXAMENES">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="PAT_EXAMEN_CAMBIO_PRECIO">
+        <PropertyRef Name="ID_EXAMEN" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_PAT_EXAMEN_ESTADOS_PAT_EXAMENES">
+    <End Role="PAT_EXAMENES" Type="Self.PAT_EXAMENES" Multiplicity="1" />
+    <End Role="PAT_EXAMEN_ESTADOS" Type="Self.PAT_EXAMEN_ESTADOS" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="PAT_EXAMENES">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="PAT_EXAMEN_ESTADOS">
+        <PropertyRef Name="ID_EXAMEN" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_SEG_ACCE_FK_SEG_AC_SEG_MODU">
+    <End Role="SEG_MODULO" Type="Self.SEG_MODULO" Multiplicity="1" />
+    <End Role="SEG_ACCESO_USUARIO" Type="Self.SEG_ACCESO_USUARIO" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="SEG_MODULO">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="SEG_ACCESO_USUARIO">
+        <PropertyRef Name="ID_MODULO" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_SEG_ACCE_FK_SEG_AC_SEG_ROL">
+    <End Role="SEG_ROL" Type="Self.SEG_ROL" Multiplicity="1" />
+    <End Role="SEG_ACCESO_USUARIO" Type="Self.SEG_ACCESO_USUARIO" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="SEG_ROL">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="SEG_ACCESO_USUARIO">
+        <PropertyRef Name="ID_ROL" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_SEG_ACCESO_USUARIO_SEG_OPCION">
+    <End Role="SEG_OPCION" Type="Self.SEG_OPCION" Multiplicity="1" />
+    <End Role="SEG_ACCESO_USUARIO" Type="Self.SEG_ACCESO_USUARIO" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="SEG_OPCION">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="SEG_ACCESO_USUARIO">
+        <PropertyRef Name="ID_OPCION" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_SEG_OPCI_FK_SEG_OP_SEG_MODU">
+    <End Role="SEG_MODULO" Type="Self.SEG_MODULO" Multiplicity="1" />
+    <End Role="SEG_OPCION" Type="Self.SEG_OPCION" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="SEG_MODULO">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="SEG_OPCION">
+        <PropertyRef Name="ID_MODULO" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_SEG_ROL__FK_SEG_RO_SEG_ROL">
+    <End Role="SEG_ROL" Type="Self.SEG_ROL" Multiplicity="1" />
+    <End Role="SEG_ROL_USUARIO" Type="Self.SEG_ROL_USUARIO" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="SEG_ROL">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="SEG_ROL_USUARIO">
+        <PropertyRef Name="ID_ROL" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_SEG_ROL_PERMISO_SEG_PERMISO">
+    <End Role="SEG_PERMISO" Type="Self.SEG_PERMISO" Multiplicity="1" />
+    <End Role="SEG_ROL_PERMISO" Type="Self.SEG_ROL_PERMISO" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="SEG_PERMISO">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="SEG_ROL_PERMISO">
+        <PropertyRef Name="ID_PERMISO" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_SEG_ROL_PERMISO_SEG_ROL">
+    <End Role="SEG_ROL" Type="Self.SEG_ROL" Multiplicity="1" />
+    <End Role="SEG_ROL_PERMISO" Type="Self.SEG_ROL_PERMISO" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="SEG_ROL">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="SEG_ROL_PERMISO">
+        <PropertyRef Name="ID_ROL" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Function Name="FN_BALANCE_INGRESOS" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="true" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="FECHA_INI" Type="date" Mode="In" />
+    <Parameter Name="FECHA_FIN" Type="date" Mode="In" />
+    <ReturnType>
+      <CollectionType>
+        <RowType>
+          <Property Name="INGRESOS" Type="decimal" Precision="10" Scale="2" />
+          <Property Name="INGRESOS_RANGO" Type="decimal" Precision="10" Scale="2" />
+          <Property Name="INGRESOS_FUERA_RANGO" Type="decimal" Precision="10" Scale="2" />
+          <Property Name="PAGOS_CLIENTE" Type="decimal" Precision="10" Scale="2" />
+          <Property Name="PAGOS_ASEGURADORA" Type="decimal" Precision="10" Scale="2" />
+          <Property Name="OTROS_INGRESOS" Type="decimal" Precision="10" Scale="2" />
+          <Property Name="TOTAL_INGRESOS" Type="decimal" Precision="10" Scale="2" />
+          <Property Name="EGRESOS" Type="decimal" Precision="10" Scale="2" />
+          <Property Name="BALANCE" Type="decimal" Precision="10" Scale="2" />
+          <Property Name="PENDIENTE_RANGO" Type="decimal" Precision="10" Scale="2" />
+        </RowType>
+      </CollectionType>
+    </ReturnType>
+  </Function>
+  <Function Name="FN_EGRESOS_RANGO" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="true" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="FECHA_INI" Type="date" Mode="In" />
+    <Parameter Name="FECHA_FIN" Type="date" Mode="In" />
+    <ReturnType>
+      <CollectionType>
+        <RowType>
+          <Property Name="CATEGORIA" Type="varchar(max)" Nullable="false" />
+          <Property Name="DESCRIPCION" Type="varchar(max)" />
+          <Property Name="COSTO" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="FECHA" Type="date" />
+          <Property Name="USUARIO" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </RowType>
+      </CollectionType>
+    </ReturnType>
+  </Function>
+  <Function Name="FN_ESTADO_CUENTA" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="true" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="FECHA_FIN" Type="date" Mode="In" />
+    <Parameter Name="CLIENTE" Type="int" Mode="In" />
+    <ReturnType>
+      <CollectionType>
+        <RowType>
+          <Property Name="ID_EXAMEN" Type="bigint" Nullable="false" />
+          <Property Name="CODIGO" Type="varchar" MaxLength="60" />
+          <Property Name="FECHA" Type="date" />
+          <Property Name="PACIENTE" Type="varchar" MaxLength="300" Nullable="false" />
+          <Property Name="EXAMEN" Type="char" MaxLength="250" Nullable="false" />
+          <Property Name="MUESTRA" Type="char" MaxLength="250" Nullable="false" />
+          <Property Name="VALOR" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="CLIENTE" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="ESTADO_EXAMEN" Type="varchar" MaxLength="20" Nullable="false" />
+        </RowType>
+      </CollectionType>
+    </ReturnType>
+  </Function>
+  <Function Name="FN_INGRESOS_EN_RANGO" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="true" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="FECHA_INI" Type="date" Mode="In" />
+    <Parameter Name="FECHA_FIN" Type="date" Mode="In" />
+    <ReturnType>
+      <CollectionType>
+        <RowType>
+          <Property Name="CODIGO" Type="varchar" MaxLength="60" />
+          <Property Name="PACIENTE" Type="varchar" MaxLength="300" Nullable="false" />
+          <Property Name="CLIENTE" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="HOSPITAL" Type="varchar" MaxLength="255" />
+          <Property Name="PATOLOGO" Type="nvarchar" MaxLength="50" />
+          <Property Name="ASEGURADORA" Type="varchar" MaxLength="250" />
+          <Property Name="EXAMEN" Type="char" MaxLength="250" Nullable="false" />
+          <Property Name="MUESTRA" Type="char" MaxLength="250" Nullable="false" />
+          <Property Name="INGRESO" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="PAGO_CLIENTE" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="PAGO_SEGURO" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="CREADO" Type="date" />
+          <Property Name="FECHA_PAGO_CLIENTE" Type="date" />
+          <Property Name="METODO_PAGO_CLIENTE" Type="varchar" MaxLength="255" />
+          <Property Name="FECHA_PAGO_ASEGURADORA" Type="date" />
+          <Property Name="METODO_PAGO_ASEGURADORA" Type="varchar" MaxLength="255" />
+          <Property Name="ESTADO_PAGO_CLIENTE" Type="varchar" MaxLength="9" Nullable="false" />
+          <Property Name="ESTADO_PAGO_ASEGURADORA" Type="varchar" MaxLength="9" Nullable="false" />
+          <Property Name="ESTADO_PAGO_TOTAL" Type="varchar" MaxLength="12" Nullable="false" />
+          <Property Name="CREADO_POR" Type="nvarchar" MaxLength="50" />
+          <Property Name="ACTUALIZADO" Type="date" />
+          <Property Name="ACTUALIZADO_POR" Type="nvarchar" MaxLength="50" />
+        </RowType>
+      </CollectionType>
+    </ReturnType>
+  </Function>
+  <Function Name="FN_INGRESOS_FUERA_RANGO" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="true" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="FECHA_INI" Type="date" Mode="In" />
+    <Parameter Name="FECHA_FIN" Type="date" Mode="In" />
+    <ReturnType>
+      <CollectionType>
+        <RowType>
+          <Property Name="CODIGO" Type="varchar" MaxLength="60" />
+          <Property Name="PACIENTE" Type="varchar" MaxLength="300" Nullable="false" />
+          <Property Name="CLIENTE" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="HOSPITAL" Type="varchar" MaxLength="255" />
+          <Property Name="PATOLOGO" Type="nvarchar" MaxLength="50" />
+          <Property Name="ASEGURADORA" Type="varchar" MaxLength="250" />
+          <Property Name="EXAMEN" Type="char" MaxLength="250" Nullable="false" />
+          <Property Name="MUESTRA" Type="char" MaxLength="250" Nullable="false" />
+          <Property Name="INGRESO" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="PAGO_CLIENTE" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="PAGO_SEGURO" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="CREADO" Type="date" />
+          <Property Name="FECHA_PAGO_CLIENTE" Type="date" />
+          <Property Name="METODO_PAGO_CLIENTE" Type="varchar" MaxLength="255" />
+          <Property Name="FECHA_PAGO_ASEGURADORA" Type="date" />
+          <Property Name="METODO_PAGO_ASEGURADORA" Type="varchar" MaxLength="255" />
+          <Property Name="ESTADO_PAGO_CLIENTE" Type="varchar" MaxLength="9" Nullable="false" />
+          <Property Name="ESTADO_PAGO_ASEGURADORA" Type="varchar" MaxLength="9" Nullable="false" />
+          <Property Name="ESTADO_PAGO_TOTAL" Type="varchar" MaxLength="12" Nullable="false" />
+          <Property Name="CREADO_POR" Type="nvarchar" MaxLength="50" />
+          <Property Name="ACTUALIZADO" Type="date" />
+          <Property Name="ACTUALIZADO_POR" Type="nvarchar" MaxLength="50" />
+        </RowType>
+      </CollectionType>
+    </ReturnType>
+  </Function>
+  <Function Name="FN_OTROS_INGRESOS_RANGO" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="true" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="FECHA_INI" Type="date" Mode="In" />
+    <Parameter Name="FECHA_FIN" Type="date" Mode="In" />
+    <ReturnType>
+      <CollectionType>
+        <RowType>
+          <Property Name="NOMBRE" Type="varchar" MaxLength="255" Nullable="false" />
+          <Property Name="CONCEPTO" Type="varchar(max)" Nullable="false" />
+          <Property Name="MONTO" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="FECHA" Type="date" />
+          <Property Name="USUARIO" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </RowType>
+      </CollectionType>
+    </ReturnType>
+  </Function>
+  <Function Name="FN_PENDIENTES_EN_RANGO" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="true" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="FECHA_INI" Type="date" Mode="In" />
+    <Parameter Name="FECHA_FIN" Type="date" Mode="In" />
+    <ReturnType>
+      <CollectionType>
+        <RowType>
+          <Property Name="CODIGO" Type="varchar" MaxLength="60" />
+          <Property Name="PACIENTE" Type="varchar" MaxLength="300" Nullable="false" />
+          <Property Name="CLIENTE" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="HOSPITAL" Type="varchar" MaxLength="255" />
+          <Property Name="PATOLOGO" Type="nvarchar" MaxLength="50" />
+          <Property Name="ASEGURADORA" Type="varchar" MaxLength="250" />
+          <Property Name="EXAMEN" Type="char" MaxLength="250" Nullable="false" />
+          <Property Name="MUESTRA" Type="char" MaxLength="250" Nullable="false" />
+          <Property Name="INGRESO" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="PAGO_CLIENTE" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="PAGO_SEGURO" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="CREADO" Type="date" />
+          <Property Name="FECHA_PAGO_CLIENTE" Type="date" />
+          <Property Name="FECHA_PAGO_ASEGURADORA" Type="date" />
+          <Property Name="ESTADO_PAGO_CLIENTE" Type="varchar" MaxLength="9" Nullable="false" />
+          <Property Name="ESTADO_PAGO_ASEGURADORA" Type="varchar" MaxLength="9" Nullable="false" />
+          <Property Name="ESTADO_PAGO_TOTAL" Type="varchar" MaxLength="12" />
+          <Property Name="CREADO_POR" Type="nvarchar" MaxLength="50" />
+          <Property Name="ACTUALIZADO" Type="date" />
+          <Property Name="ACTUALIZADO_POR" Type="nvarchar" MaxLength="50" />
+        </RowType>
+      </CollectionType>
+    </ReturnType>
+  </Function>
+  <EntityContainer Name="ModelStoreContainer">
+    <EntitySet Name="ADM_ASEGURADORAS" EntityType="Self.ADM_ASEGURADORAS" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="ADM_CAMPANIAS" EntityType="Self.ADM_CAMPANIAS" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="ADM_CARGO_COLABORADOR" EntityType="Self.ADM_CARGO_COLABORADOR" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="ADM_CAT_DEPARTAMENTOS" EntityType="Self.ADM_CAT_DEPARTAMENTOS" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="ADM_CAT_MUNICIPIOS" EntityType="Self.ADM_CAT_MUNICIPIOS" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="ADM_CAT_PAISES" EntityType="Self.ADM_CAT_PAISES" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="ADM_CATEGORIA_EGRESO" EntityType="Self.ADM_CATEGORIA_EGRESO" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="ADM_CLIENTES" EntityType="Self.ADM_CLIENTES" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="ADM_COLABORADORES" EntityType="Self.ADM_COLABORADORES" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="ADM_EGRESOS" EntityType="Self.ADM_EGRESOS" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="ADM_HOSPITALES" EntityType="Self.ADM_HOSPITALES" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="ADM_LABORATORIOS" EntityType="Self.ADM_LABORATORIOS" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="ADM_METODO_PAGO" EntityType="Self.ADM_METODO_PAGO" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="ADM_OTROS_INGRESOS" EntityType="Self.ADM_OTROS_INGRESOS" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="ADM_SUCURSALES" EntityType="Self.ADM_SUCURSALES" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="PAT_EXAMEN_CAMBIO_PRECIO" EntityType="Self.PAT_EXAMEN_CAMBIO_PRECIO" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="PAT_EXAMEN_ESTADOS" EntityType="Self.PAT_EXAMEN_ESTADOS" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="PAT_EXAMENES" EntityType="Self.PAT_EXAMENES" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="PAT_EXAMENES_IMAGENES" EntityType="Self.PAT_EXAMENES_IMAGENES" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="PAT_EXAMENES_PLANTILLAS" EntityType="Self.PAT_EXAMENES_PLANTILLAS" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="PAT_NOTIFICACIONES" EntityType="Self.PAT_NOTIFICACIONES" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="PAT_PACIENTES" EntityType="Self.PAT_PACIENTES" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="PAT_SOLICITUD" EntityType="Self.PAT_SOLICITUD" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="PAT_TIPO_EXAMEN" EntityType="Self.PAT_TIPO_EXAMEN" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="PAT_TIPO_EXAMEN_PRECIOS" EntityType="Self.PAT_TIPO_EXAMEN_PRECIOS" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="PAT_TIPO_MUESTRA" EntityType="Self.PAT_TIPO_MUESTRA" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="SEG_ACCESO_USUARIO" EntityType="Self.SEG_ACCESO_USUARIO" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="SEG_LOG_AUDITORIA" EntityType="Self.SEG_LOG_AUDITORIA" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="SEG_MODULO" EntityType="Self.SEG_MODULO" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="SEG_OPCION" EntityType="Self.SEG_OPCION" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="SEG_PARAMETRO" EntityType="Self.SEG_PARAMETRO" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="SEG_PERMISO" EntityType="Self.SEG_PERMISO" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="SEG_ROL" EntityType="Self.SEG_ROL" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="SEG_ROL_PERMISO" EntityType="Self.SEG_ROL_PERMISO" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="SEG_ROL_USUARIO" EntityType="Self.SEG_ROL_USUARIO" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="SEG_USUARIOS_CLIENTES" EntityType="Self.SEG_USUARIOS_CLIENTES" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="SEG_USUARIOS_HOSPITALES" EntityType="Self.SEG_USUARIOS_HOSPITALES" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="VIEW_CAMPANIAS" EntityType="Self.VIEW_CAMPANIAS" store:Type="Views" store:Schema="dbo">
+      <DefiningQuery>SELECT 
+    [VIEW_CAMPANIAS].[ID] AS [ID], 
+    [VIEW_CAMPANIAS].[ID_LABORATORIO] AS [ID_LABORATORIO], 
+    [VIEW_CAMPANIAS].[LABORATORIO] AS [LABORATORIO], 
+    [VIEW_CAMPANIAS].[ID_TIPO_EXAMEN] AS [ID_TIPO_EXAMEN], 
+    [VIEW_CAMPANIAS].[TIPO_EXAMEN] AS [TIPO_EXAMEN], 
+    [VIEW_CAMPANIAS].[NOMBRE] AS [NOMBRE], 
+    [VIEW_CAMPANIAS].[DESCRIPCION] AS [DESCRIPCION], 
+    [VIEW_CAMPANIAS].[CANTIDAD_TOTAL] AS [CANTIDAD_TOTAL], 
+    [VIEW_CAMPANIAS].[CANTIDAD_USADOS] AS [CANTIDAD_USADOS], 
+    [VIEW_CAMPANIAS].[CANTIDAD_DISPONIBLE] AS [CANTIDAD_DISPONIBLE], 
+    [VIEW_CAMPANIAS].[PRECIO_CONJUNTO] AS [PRECIO_CONJUNTO], 
+    [VIEW_CAMPANIAS].[PRECIO_UNITARIO] AS [PRECIO_UNITARIO], 
+    [VIEW_CAMPANIAS].[ESTADO] AS [ESTADO]
+    FROM [dbo].[VIEW_CAMPANIAS] AS [VIEW_CAMPANIAS]</DefiningQuery>
+    </EntitySet>
+    <EntitySet Name="VIEW_COMPARATIVO_MES_ANIO" EntityType="Self.VIEW_COMPARATIVO_MES_ANIO" store:Type="Views" store:Schema="dbo">
+      <DefiningQuery>SELECT 
+    [VIEW_COMPARATIVO_MES_ANIO].[anio] AS [anio], 
+    [VIEW_COMPARATIVO_MES_ANIO].[N_mes] AS [N_mes], 
+    [VIEW_COMPARATIVO_MES_ANIO].[mes] AS [mes], 
+    [VIEW_COMPARATIVO_MES_ANIO].[Contador] AS [Contador], 
+    [VIEW_COMPARATIVO_MES_ANIO].[Valor] AS [Valor]
+    FROM [dbo].[VIEW_COMPARATIVO_MES_ANIO] AS [VIEW_COMPARATIVO_MES_ANIO]</DefiningQuery>
+    </EntitySet>
+    <EntitySet Name="VIEW_DASH_ACTUAL_ANTERIOR" EntityType="Self.VIEW_DASH_ACTUAL_ANTERIOR" store:Type="Views" store:Schema="dbo">
+      <DefiningQuery>SELECT 
+    [VIEW_DASH_ACTUAL_ANTERIOR].[ANIO_N] AS [ANIO_N], 
+    [VIEW_DASH_ACTUAL_ANTERIOR].[MES] AS [MES], 
+    [VIEW_DASH_ACTUAL_ANTERIOR].[CONTADOR] AS [CONTADOR], 
+    [VIEW_DASH_ACTUAL_ANTERIOR].[VALOR] AS [VALOR]
+    FROM [dbo].[VIEW_DASH_ACTUAL_ANTERIOR] AS [VIEW_DASH_ACTUAL_ANTERIOR]</DefiningQuery>
+    </EntitySet>
+    <EntitySet Name="VIEW_DASH_EXAMEN_X_TIPO" EntityType="Self.VIEW_DASH_EXAMEN_X_TIPO" store:Type="Views" store:Schema="dbo">
+      <DefiningQuery>SELECT 
+    [VIEW_DASH_EXAMEN_X_TIPO].[NOMBRE] AS [NOMBRE], 
+    [VIEW_DASH_EXAMEN_X_TIPO].[CANTIDAD] AS [CANTIDAD]
+    FROM [dbo].[VIEW_DASH_EXAMEN_X_TIPO] AS [VIEW_DASH_EXAMEN_X_TIPO]</DefiningQuery>
+    </EntitySet>
+    <EntitySet Name="VIEW_EXAMENES" EntityType="Self.VIEW_EXAMENES" store:Type="Views" store:Schema="dbo">
+      <DefiningQuery>SELECT 
+    [VIEW_EXAMENES].[ID_EXAMEN] AS [ID_EXAMEN], 
+    [VIEW_EXAMENES].[CODIGO] AS [CODIGO], 
+    [VIEW_EXAMENES].[ESTADO_EXAMEN] AS [ESTADO_EXAMEN], 
+    [VIEW_EXAMENES].[ID_TIPO_EXAMEN] AS [ID_TIPO_EXAMEN], 
+    [VIEW_EXAMENES].[EXAMEN] AS [EXAMEN], 
+    [VIEW_EXAMENES].[ID_TIPO_MUESTRA] AS [ID_TIPO_MUESTRA], 
+    [VIEW_EXAMENES].[MUESTRA] AS [MUESTRA], 
+    [VIEW_EXAMENES].[ID_PACIENTE] AS [ID_PACIENTE], 
+    [VIEW_EXAMENES].[PACIENTE] AS [PACIENTE], 
+    [VIEW_EXAMENES].[ID_CLIENTE] AS [ID_CLIENTE], 
+    [VIEW_EXAMENES].[CLIENTE] AS [CLIENTE], 
+    [VIEW_EXAMENES].[ID_HOSPITAL] AS [ID_HOSPITAL], 
+    [VIEW_EXAMENES].[HOSPITAL] AS [HOSPITAL], 
+    [VIEW_EXAMENES].[ID_PATOLOGO] AS [ID_PATOLOGO], 
+    [VIEW_EXAMENES].[PATOLOGO] AS [PATOLOGO], 
+    [VIEW_EXAMENES].[ID_ASEGURADORA] AS [ID_ASEGURADORA], 
+    [VIEW_EXAMENES].[ASEGURADORA] AS [ASEGURADORA], 
+    [VIEW_EXAMENES].[PORCENTAJE_ASEGURADORA] AS [PORCENTAJE_ASEGURADORA], 
+    [VIEW_EXAMENES].[PRECIO_BASE] AS [PRECIO_BASE], 
+    [VIEW_EXAMENES].[PRECIO_PAGO] AS [PRECIO_PAGO], 
+    [VIEW_EXAMENES].[PAGO_CLIENTE] AS [PAGO_CLIENTE], 
+    [VIEW_EXAMENES].[ESTADO_PAGO_CLIENTE] AS [ESTADO_PAGO_CLIENTE], 
+    [VIEW_EXAMENES].[ID_METODO_PAGO_CLIENTE] AS [ID_METODO_PAGO_CLIENTE], 
+    [VIEW_EXAMENES].[METODO_PAGO_CLIENTE] AS [METODO_PAGO_CLIENTE], 
+    [VIEW_EXAMENES].[FECHA_PAGO_CLIENTE] AS [FECHA_PAGO_CLIENTE], 
+    [VIEW_EXAMENES].[PAGO_ASEGURADORA] AS [PAGO_ASEGURADORA], 
+    [VIEW_EXAMENES].[ESTADO_PAGO_ASEGURADORA] AS [ESTADO_PAGO_ASEGURADORA], 
+    [VIEW_EXAMENES].[ID_METODO_PAGO_ASEGURADORA] AS [ID_METODO_PAGO_ASEGURADORA], 
+    [VIEW_EXAMENES].[METODO_PAGO_ASEGURADORA] AS [METODO_PAGO_ASEGURADORA], 
+    [VIEW_EXAMENES].[FECHA_PAGO_ASEGURADORA] AS [FECHA_PAGO_ASEGURADORA], 
+    [VIEW_EXAMENES].[ESTADO_PAGO_TOTAL] AS [ESTADO_PAGO_TOTAL], 
+    [VIEW_EXAMENES].[CREADO_EN] AS [CREADO_EN], 
+    [VIEW_EXAMENES].[ID_CREADO_POR] AS [ID_CREADO_POR], 
+    [VIEW_EXAMENES].[CREADO_POR] AS [CREADO_POR], 
+    [VIEW_EXAMENES].[ACTUALIZADO_EN] AS [ACTUALIZADO_EN], 
+    [VIEW_EXAMENES].[ID_ACTUALIZADO_POR] AS [ID_ACTUALIZADO_POR], 
+    [VIEW_EXAMENES].[ACTUALIZADO_POR] AS [ACTUALIZADO_POR], 
+    [VIEW_EXAMENES].[ID_COLABORADOR] AS [ID_COLABORADOR], 
+    [VIEW_EXAMENES].[COLABORADOR] AS [COLABORADOR], 
+    [VIEW_EXAMENES].[ESTADO_COLABORADOR] AS [ESTADO_COLABORADOR]
+    FROM [dbo].[VIEW_EXAMENES] AS [VIEW_EXAMENES]</DefiningQuery>
+    </EntitySet>
+    <EntitySet Name="VIEW_IMAGEN_DIAGNOSTICO_EXAMEN" EntityType="Self.VIEW_IMAGEN_DIAGNOSTICO_EXAMEN" store:Type="Views" store:Schema="dbo">
+      <DefiningQuery>SELECT 
+    [VIEW_IMAGEN_DIAGNOSTICO_EXAMEN].[ID] AS [ID], 
+    [VIEW_IMAGEN_DIAGNOSTICO_EXAMEN].[ID_EXAMEN] AS [ID_EXAMEN], 
+    [VIEW_IMAGEN_DIAGNOSTICO_EXAMEN].[FOTO] AS [FOTO], 
+    [VIEW_IMAGEN_DIAGNOSTICO_EXAMEN].[FOTO_NOMBRE] AS [FOTO_NOMBRE], 
+    [VIEW_IMAGEN_DIAGNOSTICO_EXAMEN].[RUTA_FOTO_FS] AS [RUTA_FOTO_FS], 
+    [VIEW_IMAGEN_DIAGNOSTICO_EXAMEN].[TIPO_MUESTA] AS [TIPO_MUESTA]
+    FROM [dbo].[VIEW_IMAGEN_DIAGNOSTICO_EXAMEN] AS [VIEW_IMAGEN_DIAGNOSTICO_EXAMEN]</DefiningQuery>
+    </EntitySet>
+    <EntitySet Name="VIEW_IMAGEN_MACROSCOPICO_EXAMEN" EntityType="Self.VIEW_IMAGEN_MACROSCOPICO_EXAMEN" store:Type="Views" store:Schema="dbo">
+      <DefiningQuery>SELECT 
+    [VIEW_IMAGEN_MACROSCOPICO_EXAMEN].[ID] AS [ID], 
+    [VIEW_IMAGEN_MACROSCOPICO_EXAMEN].[ID_EXAMEN] AS [ID_EXAMEN], 
+    [VIEW_IMAGEN_MACROSCOPICO_EXAMEN].[FOTO] AS [FOTO], 
+    [VIEW_IMAGEN_MACROSCOPICO_EXAMEN].[FOTO_NOMBRE] AS [FOTO_NOMBRE], 
+    [VIEW_IMAGEN_MACROSCOPICO_EXAMEN].[RUTA_FOTO_FS] AS [RUTA_FOTO_FS], 
+    [VIEW_IMAGEN_MACROSCOPICO_EXAMEN].[TIPO_MUESTA] AS [TIPO_MUESTA]
+    FROM [dbo].[VIEW_IMAGEN_MACROSCOPICO_EXAMEN] AS [VIEW_IMAGEN_MACROSCOPICO_EXAMEN]</DefiningQuery>
+    </EntitySet>
+    <EntitySet Name="VIEW_IMAGEN_MICROSCOPICO_EXAMEN" EntityType="Self.VIEW_IMAGEN_MICROSCOPICO_EXAMEN" store:Type="Views" store:Schema="dbo">
+      <DefiningQuery>SELECT 
+    [VIEW_IMAGEN_MICROSCOPICO_EXAMEN].[ID] AS [ID], 
+    [VIEW_IMAGEN_MICROSCOPICO_EXAMEN].[ID_EXAMEN] AS [ID_EXAMEN], 
+    [VIEW_IMAGEN_MICROSCOPICO_EXAMEN].[FOTO] AS [FOTO], 
+    [VIEW_IMAGEN_MICROSCOPICO_EXAMEN].[FOTO_NOMBRE] AS [FOTO_NOMBRE], 
+    [VIEW_IMAGEN_MICROSCOPICO_EXAMEN].[RUTA_FOTO_FS] AS [RUTA_FOTO_FS], 
+    [VIEW_IMAGEN_MICROSCOPICO_EXAMEN].[TIPO_MUESTA] AS [TIPO_MUESTA]
+    FROM [dbo].[VIEW_IMAGEN_MICROSCOPICO_EXAMEN] AS [VIEW_IMAGEN_MICROSCOPICO_EXAMEN]</DefiningQuery>
+    </EntitySet>
+    <EntitySet Name="VIEW_MONITOR" EntityType="Self.VIEW_MONITOR" store:Type="Views" store:Schema="dbo">
+      <DefiningQuery>SELECT 
+    [VIEW_MONITOR].[TIPO] AS [TIPO], 
+    [VIEW_MONITOR].[ACTUAL] AS [ACTUAL], 
+    [VIEW_MONITOR].[SIGUIENTE] AS [SIGUIENTE]
+    FROM [dbo].[VIEW_MONITOR] AS [VIEW_MONITOR]</DefiningQuery>
+    </EntitySet>
+    <EntitySet Name="VIEW_PARETO_PAGOS_PENDIENTES" EntityType="Self.VIEW_PARETO_PAGOS_PENDIENTES" store:Type="Views" store:Schema="dbo">
+      <DefiningQuery>SELECT 
+    [VIEW_PARETO_PAGOS_PENDIENTES].[nombre] AS [nombre], 
+    [VIEW_PARETO_PAGOS_PENDIENTES].[pendientes] AS [pendientes], 
+    [VIEW_PARETO_PAGOS_PENDIENTES].[examenes] AS [examenes], 
+    [VIEW_PARETO_PAGOS_PENDIENTES].[acumulados] AS [acumulados], 
+    [VIEW_PARETO_PAGOS_PENDIENTES].[eqv] AS [eqv]
+    FROM [dbo].[VIEW_PARETO_PAGOS_PENDIENTES] AS [VIEW_PARETO_PAGOS_PENDIENTES]</DefiningQuery>
+    </EntitySet>
+    <EntitySet Name="VIEW_RESULTADO_EXAMEN" EntityType="Self.VIEW_RESULTADO_EXAMEN" store:Type="Views" store:Schema="dbo">
+      <DefiningQuery>SELECT 
+    [VIEW_RESULTADO_EXAMEN].[ID_EXAMEN] AS [ID_EXAMEN], 
+    [VIEW_RESULTADO_EXAMEN].[TIPO_EXAMEN] AS [TIPO_EXAMEN], 
+    [VIEW_RESULTADO_EXAMEN].[CODIGO] AS [CODIGO], 
+    [VIEW_RESULTADO_EXAMEN].[CODIGO_BARRA] AS [CODIGO_BARRA], 
+    [VIEW_RESULTADO_EXAMEN].[ID_HOSPITAL] AS [ID_HOSPITAL], 
+    [VIEW_RESULTADO_EXAMEN].[HOSPITAL] AS [HOSPITAL], 
+    [VIEW_RESULTADO_EXAMEN].[ID_TIPO_MUESTRA] AS [ID_TIPO_MUESTRA], 
+    [VIEW_RESULTADO_EXAMEN].[MUESTRA] AS [MUESTRA], 
+    [VIEW_RESULTADO_EXAMEN].[ID_PACIENTE] AS [ID_PACIENTE], 
+    [VIEW_RESULTADO_EXAMEN].[PACIENTE] AS [PACIENTE], 
+    [VIEW_RESULTADO_EXAMEN].[SEXO] AS [SEXO], 
+    [VIEW_RESULTADO_EXAMEN].[EDAD] AS [EDAD], 
+    [VIEW_RESULTADO_EXAMEN].[ID_CLIENTE] AS [ID_CLIENTE], 
+    [VIEW_RESULTADO_EXAMEN].[MEDICO] AS [MEDICO], 
+    [VIEW_RESULTADO_EXAMEN].[ID_ASEGURADORA] AS [ID_ASEGURADORA], 
+    [VIEW_RESULTADO_EXAMEN].[ASEGURADORA] AS [ASEGURADORA], 
+    [VIEW_RESULTADO_EXAMEN].[DIAGNOSTICO] AS [DIAGNOSTICO], 
+    [VIEW_RESULTADO_EXAMEN].[MACROSCOPICO] AS [MACROSCOPICO], 
+    [VIEW_RESULTADO_EXAMEN].[MICROSCOPICO] AS [MICROSCOPICO], 
+    [VIEW_RESULTADO_EXAMEN].[ESTADO] AS [ESTADO], 
+    [VIEW_RESULTADO_EXAMEN].[FECHA_REPORTE] AS [FECHA_REPORTE], 
+    [VIEW_RESULTADO_EXAMEN].[FECHA_RECIBIDA] AS [FECHA_RECIBIDA], 
+    [VIEW_RESULTADO_EXAMEN].[MACRO] AS [MACRO], 
+    [VIEW_RESULTADO_EXAMEN].[MICRO] AS [MICRO], 
+    [VIEW_RESULTADO_EXAMEN].[DIAG] AS [DIAG], 
+    [VIEW_RESULTADO_EXAMEN].[FIRMA] AS [FIRMA], 
+    [VIEW_RESULTADO_EXAMEN].[PATOLOGO] AS [PATOLOGO], 
+    [VIEW_RESULTADO_EXAMEN].[EXPEDIENTE] AS [EXPEDIENTE]
+    FROM [dbo].[VIEW_RESULTADO_EXAMEN] AS [VIEW_RESULTADO_EXAMEN]</DefiningQuery>
+    </EntitySet>
+    <EntitySet Name="VIEW_TIPO_EXAMEN" EntityType="Self.VIEW_TIPO_EXAMEN" store:Type="Views" store:Schema="dbo">
+      <DefiningQuery>SELECT 
+    [VIEW_TIPO_EXAMEN].[ID] AS [ID], 
+    [VIEW_TIPO_EXAMEN].[NOMBRE] AS [NOMBRE], 
+    [VIEW_TIPO_EXAMEN].[CODIGO] AS [CODIGO], 
+    [VIEW_TIPO_EXAMEN].[ACTIVO] AS [ACTIVO], 
+    [VIEW_TIPO_EXAMEN].[MACROSCOPICO] AS [MACROSCOPICO], 
+    [VIEW_TIPO_EXAMEN].[MICROSCOPICO] AS [MICROSCOPICO], 
+    [VIEW_TIPO_EXAMEN].[DIAGNOSTICO] AS [DIAGNOSTICO], 
+    [VIEW_TIPO_EXAMEN].[CORRELATIVO] AS [CORRELATIVO], 
+    [VIEW_TIPO_EXAMEN].[PLANTILLA_MACROSCOPICO] AS [PLANTILLA_MACROSCOPICO], 
+    [VIEW_TIPO_EXAMEN].[PLANTILLA_MICROSCOPICO] AS [PLANTILLA_MICROSCOPICO], 
+    [VIEW_TIPO_EXAMEN].[PLANTILLA_DIAGNOSTICO] AS [PLANTILLA_DIAGNOSTICO]
+    FROM [dbo].[VIEW_TIPO_EXAMEN] AS [VIEW_TIPO_EXAMEN]</DefiningQuery>
+    </EntitySet>
+    <EntitySet Name="VIEW_EXAMENES1" EntityType="Self.VIEW_EXAMENES1" store:Type="Views" store:Schema="dev" store:Name="VIEW_EXAMENES">
+      <DefiningQuery>SELECT 
+    [VIEW_EXAMENES1].[CODIGO] AS [CODIGO], 
+    [VIEW_EXAMENES1].[ESTADO_EXAMEN] AS [ESTADO_EXAMEN], 
+    [VIEW_EXAMENES1].[ID_TIPO_EXAMEN] AS [ID_TIPO_EXAMEN], 
+    [VIEW_EXAMENES1].[EXAMEN] AS [EXAMEN], 
+    [VIEW_EXAMENES1].[ID_TIPO_MUESTRA] AS [ID_TIPO_MUESTRA], 
+    [VIEW_EXAMENES1].[MUESTRA] AS [MUESTRA], 
+    [VIEW_EXAMENES1].[ID_PACIENTE] AS [ID_PACIENTE], 
+    [VIEW_EXAMENES1].[PACIENTE] AS [PACIENTE], 
+    [VIEW_EXAMENES1].[ID_CLIENTE] AS [ID_CLIENTE], 
+    [VIEW_EXAMENES1].[CLIENTE] AS [CLIENTE], 
+    [VIEW_EXAMENES1].[ID_HOSPITAL] AS [ID_HOSPITAL], 
+    [VIEW_EXAMENES1].[HOSPITAL] AS [HOSPITAL], 
+    [VIEW_EXAMENES1].[ID_PATOLOGO] AS [ID_PATOLOGO], 
+    [VIEW_EXAMENES1].[PATOLOGO] AS [PATOLOGO], 
+    [VIEW_EXAMENES1].[ID_ASEGURADORA] AS [ID_ASEGURADORA], 
+    [VIEW_EXAMENES1].[ASEGURADORA] AS [ASEGURADORA], 
+    [VIEW_EXAMENES1].[PORCENTAJE_ASEGURADORA] AS [PORCENTAJE_ASEGURADORA], 
+    [VIEW_EXAMENES1].[PRECIO_BASE] AS [PRECIO_BASE], 
+    [VIEW_EXAMENES1].[PRECIO_PAGO] AS [PRECIO_PAGO], 
+    [VIEW_EXAMENES1].[PAGO_CLIENTE] AS [PAGO_CLIENTE], 
+    [VIEW_EXAMENES1].[ESTADO_PAGO_CLIENTE] AS [ESTADO_PAGO_CLIENTE], 
+    [VIEW_EXAMENES1].[ID_METODO_PAGO_CLIENTE] AS [ID_METODO_PAGO_CLIENTE], 
+    [VIEW_EXAMENES1].[METODO_PAGO_CLIENTE] AS [METODO_PAGO_CLIENTE], 
+    [VIEW_EXAMENES1].[FECHA_PAGO_CLIENTE] AS [FECHA_PAGO_CLIENTE], 
+    [VIEW_EXAMENES1].[PAGO_ASEGURADORA] AS [PAGO_ASEGURADORA], 
+    [VIEW_EXAMENES1].[ESTADO_PAGO_ASEGURADORA] AS [ESTADO_PAGO_ASEGURADORA], 
+    [VIEW_EXAMENES1].[ID_METODO_PAGO_ASEGURADORA] AS [ID_METODO_PAGO_ASEGURADORA], 
+    [VIEW_EXAMENES1].[METODO_PAGO_ASEGURADORA] AS [METODO_PAGO_ASEGURADORA], 
+    [VIEW_EXAMENES1].[FECHA_PAGO_ASEGURADORA] AS [FECHA_PAGO_ASEGURADORA], 
+    [VIEW_EXAMENES1].[ESTADO_PAGO_TOTAL] AS [ESTADO_PAGO_TOTAL], 
+    [VIEW_EXAMENES1].[CREADO_EN] AS [CREADO_EN], 
+    [VIEW_EXAMENES1].[ID_CREADO_POR] AS [ID_CREADO_POR], 
+    [VIEW_EXAMENES1].[CREADO_POR] AS [CREADO_POR], 
+    [VIEW_EXAMENES1].[ACTUALIZADO_EN] AS [ACTUALIZADO_EN], 
+    [VIEW_EXAMENES1].[ID_ACTUALIZADO_POR] AS [ID_ACTUALIZADO_POR], 
+    [VIEW_EXAMENES1].[ACTUALIZADO_POR] AS [ACTUALIZADO_POR]
+    FROM [dev].[VIEW_EXAMENES] AS [VIEW_EXAMENES1]</DefiningQuery>
+    </EntitySet>
+    <AssociationSet Name="FK__ADM_CAMPA__ID_LA__367C1819" Association="Self.FK__ADM_CAMPA__ID_LA__367C1819">
+      <End Role="ADM_LABORATORIOS" EntitySet="ADM_LABORATORIOS" />
+      <End Role="ADM_CAMPANIAS" EntitySet="ADM_CAMPANIAS" />
+    </AssociationSet>
+    <AssociationSet Name="FK__ADM_CAMPA__ID_TI__37703C52" Association="Self.FK__ADM_CAMPA__ID_TI__37703C52">
+      <End Role="PAT_TIPO_EXAMEN" EntitySet="PAT_TIPO_EXAMEN" />
+      <End Role="ADM_CAMPANIAS" EntitySet="ADM_CAMPANIAS" />
+    </AssociationSet>
+    <AssociationSet Name="FK__ADM_CAT_D__ID_PA__797309D9" Association="Self.FK__ADM_CAT_D__ID_PA__797309D9">
+      <End Role="ADM_CAT_PAISES" EntitySet="ADM_CAT_PAISES" />
+      <End Role="ADM_CAT_DEPARTAMENTOS" EntitySet="ADM_CAT_DEPARTAMENTOS" />
+    </AssociationSet>
+    <AssociationSet Name="FK__ADM_CAT_M__ID_DE__7A672E12" Association="Self.FK__ADM_CAT_M__ID_DE__7A672E12">
+      <End Role="ADM_CAT_DEPARTAMENTOS" EntitySet="ADM_CAT_DEPARTAMENTOS" />
+      <End Role="ADM_CAT_MUNICIPIOS" EntitySet="ADM_CAT_MUNICIPIOS" />
+    </AssociationSet>
+    <AssociationSet Name="FK__ADM_COLAB__ID_CA__7B5B524B" Association="Self.FK__ADM_COLAB__ID_CA__7B5B524B">
+      <End Role="ADM_CARGO_COLABORADOR" EntitySet="ADM_CARGO_COLABORADOR" />
+      <End Role="ADM_COLABORADORES" EntitySet="ADM_COLABORADORES" />
+    </AssociationSet>
+    <AssociationSet Name="FK__ADM_COLAB__ID_SU__7C4F7684" Association="Self.FK__ADM_COLAB__ID_SU__7C4F7684">
+      <End Role="ADM_SUCURSALES" EntitySet="ADM_SUCURSALES" />
+      <End Role="ADM_COLABORADORES" EntitySet="ADM_COLABORADORES" />
+    </AssociationSet>
+    <AssociationSet Name="FK__ADM_EGRES__ID_CA__7D439ABD" Association="Self.FK__ADM_EGRES__ID_CA__7D439ABD">
+      <End Role="ADM_CATEGORIA_EGRESO" EntitySet="ADM_CATEGORIA_EGRESO" />
+      <End Role="ADM_EGRESOS" EntitySet="ADM_EGRESOS" />
+    </AssociationSet>
+    <AssociationSet Name="FK__ADM_OTROS__ID_ME__7E37BEF6" Association="Self.FK__ADM_OTROS__ID_ME__7E37BEF6">
+      <End Role="ADM_METODO_PAGO" EntitySet="ADM_METODO_PAGO" />
+      <End Role="ADM_OTROS_INGRESOS" EntitySet="ADM_OTROS_INGRESOS" />
+    </AssociationSet>
+    <AssociationSet Name="FK__PAT_EXAME__ID_CL__4AB81AF0" Association="Self.FK__PAT_EXAME__ID_CL__4AB81AF0">
+      <End Role="ADM_CLIENTES" EntitySet="ADM_CLIENTES" />
+      <End Role="PAT_EXAMENES" EntitySet="PAT_EXAMENES" />
+    </AssociationSet>
+    <AssociationSet Name="FK__PAT_EXAME__ID_HO__4BAC3F29" Association="Self.FK__PAT_EXAME__ID_HO__4BAC3F29">
+      <End Role="ADM_HOSPITALES" EntitySet="ADM_HOSPITALES" />
+      <End Role="PAT_EXAMENES" EntitySet="PAT_EXAMENES" />
+    </AssociationSet>
+    <AssociationSet Name="FK__PAT_EXAME__ID_PA__4CA06362" Association="Self.FK__PAT_EXAME__ID_PA__4CA06362">
+      <End Role="PAT_PACIENTES" EntitySet="PAT_PACIENTES" />
+      <End Role="PAT_EXAMENES" EntitySet="PAT_EXAMENES" />
+    </AssociationSet>
+    <AssociationSet Name="FK__PAT_EXAME__ID_TI__4D94879B" Association="Self.FK__PAT_EXAME__ID_TI__4D94879B">
+      <End Role="PAT_TIPO_MUESTRA" EntitySet="PAT_TIPO_MUESTRA" />
+      <End Role="PAT_EXAMENES" EntitySet="PAT_EXAMENES" />
+    </AssociationSet>
+    <AssociationSet Name="FK__PAT_SOLIC__ID_CL__4AB81AF0" Association="Self.FK__PAT_SOLIC__ID_CL__4AB81AF0">
+      <End Role="ADM_CLIENTES" EntitySet="ADM_CLIENTES" />
+      <End Role="PAT_SOLICITUD" EntitySet="PAT_SOLICITUD" />
+    </AssociationSet>
+    <AssociationSet Name="FK__PAT_SOLIC__ID_HO__4BAC3F29" Association="Self.FK__PAT_SOLIC__ID_HO__4BAC3F29">
+      <End Role="ADM_HOSPITALES" EntitySet="ADM_HOSPITALES" />
+      <End Role="PAT_SOLICITUD" EntitySet="PAT_SOLICITUD" />
+    </AssociationSet>
+    <AssociationSet Name="FK__PAT_SOLIC__ID_PA__4CA06362" Association="Self.FK__PAT_SOLIC__ID_PA__4CA06362">
+      <End Role="PAT_PACIENTES" EntitySet="PAT_PACIENTES" />
+      <End Role="PAT_SOLICITUD" EntitySet="PAT_SOLICITUD" />
+    </AssociationSet>
+    <AssociationSet Name="FK__PAT_SOLIC__ID_TI__4D94879B" Association="Self.FK__PAT_SOLIC__ID_TI__4D94879B">
+      <End Role="PAT_TIPO_MUESTRA" EntitySet="PAT_TIPO_MUESTRA" />
+      <End Role="PAT_SOLICITUD" EntitySet="PAT_SOLICITUD" />
+    </AssociationSet>
+    <AssociationSet Name="FK__PAT_TIPO___ID_TI__05D8E0BE" Association="Self.FK__PAT_TIPO___ID_TI__05D8E0BE">
+      <End Role="PAT_TIPO_EXAMEN" EntitySet="PAT_TIPO_EXAMEN" />
+      <End Role="PAT_TIPO_EXAMEN_PRECIOS" EntitySet="PAT_TIPO_EXAMEN_PRECIOS" />
+    </AssociationSet>
+    <AssociationSet Name="FK__PAT_TIPO___ID_TI__06CD04F7" Association="Self.FK__PAT_TIPO___ID_TI__06CD04F7">
+      <End Role="PAT_TIPO_EXAMEN" EntitySet="PAT_TIPO_EXAMEN" />
+      <End Role="PAT_TIPO_MUESTRA" EntitySet="PAT_TIPO_MUESTRA" />
+    </AssociationSet>
+    <AssociationSet Name="FK__SEG_USUAR__ID_CL__1BC821DD" Association="Self.FK__SEG_USUAR__ID_CL__1BC821DD">
+      <End Role="ADM_CLIENTES" EntitySet="ADM_CLIENTES" />
+      <End Role="SEG_USUARIOS_CLIENTES" EntitySet="SEG_USUARIOS_CLIENTES" />
+    </AssociationSet>
+    <AssociationSet Name="FK__SEG_USUAR__ID_HO__17F790F9" Association="Self.FK__SEG_USUAR__ID_HO__17F790F9">
+      <End Role="ADM_HOSPITALES" EntitySet="ADM_HOSPITALES" />
+      <End Role="SEG_USUARIOS_HOSPITALES" EntitySet="SEG_USUARIOS_HOSPITALES" />
+    </AssociationSet>
+    <AssociationSet Name="FK__SEG_USUAR__ID_US__17036CC0" Association="Self.FK__SEG_USUAR__ID_US__17036CC0">
+      <End Role="SEG_ROL_USUARIO" EntitySet="SEG_ROL_USUARIO" />
+      <End Role="SEG_USUARIOS_HOSPITALES" EntitySet="SEG_USUARIOS_HOSPITALES" />
+    </AssociationSet>
+    <AssociationSet Name="FK__SEG_USUAR__ID_US__1AD3FDA4" Association="Self.FK__SEG_USUAR__ID_US__1AD3FDA4">
+      <End Role="SEG_ROL_USUARIO" EntitySet="SEG_ROL_USUARIO" />
+      <End Role="SEG_USUARIOS_CLIENTES" EntitySet="SEG_USUARIOS_CLIENTES" />
+    </AssociationSet>
+    <AssociationSet Name="FK_EXAMENES_ADM_CAMPANIA" Association="Self.FK_EXAMENES_ADM_CAMPANIA">
+      <End Role="ADM_CAMPANIAS" EntitySet="ADM_CAMPANIAS" />
+      <End Role="PAT_EXAMENES" EntitySet="PAT_EXAMENES" />
+    </AssociationSet>
+    <AssociationSet Name="FK_EXAMENES_ADM_SUCURSALES" Association="Self.FK_EXAMENES_ADM_SUCURSALES">
+      <End Role="ADM_SUCURSALES" EntitySet="ADM_SUCURSALES" />
+      <End Role="PAT_EXAMENES" EntitySet="PAT_EXAMENES" />
+    </AssociationSet>
+    <AssociationSet Name="FK_EXAMENES_METODO_PAGO" Association="Self.FK_EXAMENES_METODO_PAGO">
+      <End Role="ADM_METODO_PAGO" EntitySet="ADM_METODO_PAGO" />
+      <End Role="PAT_EXAMENES" EntitySet="PAT_EXAMENES" />
+    </AssociationSet>
+    <AssociationSet Name="FK_EXAMENES_METODO_PAGO_ASEGURADORA" Association="Self.FK_EXAMENES_METODO_PAGO_ASEGURADORA">
+      <End Role="ADM_METODO_PAGO" EntitySet="ADM_METODO_PAGO" />
+      <End Role="PAT_EXAMENES" EntitySet="PAT_EXAMENES" />
+    </AssociationSet>
+    <AssociationSet Name="FK_PAT_EXAMEN_CAMBIO_PRECIO_PAT_EXAMENES" Association="Self.FK_PAT_EXAMEN_CAMBIO_PRECIO_PAT_EXAMENES">
+      <End Role="PAT_EXAMENES" EntitySet="PAT_EXAMENES" />
+      <End Role="PAT_EXAMEN_CAMBIO_PRECIO" EntitySet="PAT_EXAMEN_CAMBIO_PRECIO" />
+    </AssociationSet>
+    <AssociationSet Name="FK_PAT_EXAMEN_ESTADOS_PAT_EXAMENES" Association="Self.FK_PAT_EXAMEN_ESTADOS_PAT_EXAMENES">
+      <End Role="PAT_EXAMENES" EntitySet="PAT_EXAMENES" />
+      <End Role="PAT_EXAMEN_ESTADOS" EntitySet="PAT_EXAMEN_ESTADOS" />
+    </AssociationSet>
+    <AssociationSet Name="FK_SEG_ACCE_FK_SEG_AC_SEG_MODU" Association="Self.FK_SEG_ACCE_FK_SEG_AC_SEG_MODU">
+      <End Role="SEG_MODULO" EntitySet="SEG_MODULO" />
+      <End Role="SEG_ACCESO_USUARIO" EntitySet="SEG_ACCESO_USUARIO" />
+    </AssociationSet>
+    <AssociationSet Name="FK_SEG_ACCE_FK_SEG_AC_SEG_ROL" Association="Self.FK_SEG_ACCE_FK_SEG_AC_SEG_ROL">
+      <End Role="SEG_ROL" EntitySet="SEG_ROL" />
+      <End Role="SEG_ACCESO_USUARIO" EntitySet="SEG_ACCESO_USUARIO" />
+    </AssociationSet>
+    <AssociationSet Name="FK_SEG_ACCESO_USUARIO_SEG_OPCION" Association="Self.FK_SEG_ACCESO_USUARIO_SEG_OPCION">
+      <End Role="SEG_OPCION" EntitySet="SEG_OPCION" />
+      <End Role="SEG_ACCESO_USUARIO" EntitySet="SEG_ACCESO_USUARIO" />
+    </AssociationSet>
+    <AssociationSet Name="FK_SEG_OPCI_FK_SEG_OP_SEG_MODU" Association="Self.FK_SEG_OPCI_FK_SEG_OP_SEG_MODU">
+      <End Role="SEG_MODULO" EntitySet="SEG_MODULO" />
+      <End Role="SEG_OPCION" EntitySet="SEG_OPCION" />
+    </AssociationSet>
+    <AssociationSet Name="FK_SEG_ROL__FK_SEG_RO_SEG_ROL" Association="Self.FK_SEG_ROL__FK_SEG_RO_SEG_ROL">
+      <End Role="SEG_ROL" EntitySet="SEG_ROL" />
+      <End Role="SEG_ROL_USUARIO" EntitySet="SEG_ROL_USUARIO" />
+    </AssociationSet>
+    <AssociationSet Name="FK_SEG_ROL_PERMISO_SEG_PERMISO" Association="Self.FK_SEG_ROL_PERMISO_SEG_PERMISO">
+      <End Role="SEG_PERMISO" EntitySet="SEG_PERMISO" />
+      <End Role="SEG_ROL_PERMISO" EntitySet="SEG_ROL_PERMISO" />
+    </AssociationSet>
+    <AssociationSet Name="FK_SEG_ROL_PERMISO_SEG_ROL" Association="Self.FK_SEG_ROL_PERMISO_SEG_ROL">
+      <End Role="SEG_ROL" EntitySet="SEG_ROL" />
+      <End Role="SEG_ROL_PERMISO" EntitySet="SEG_ROL_PERMISO" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>

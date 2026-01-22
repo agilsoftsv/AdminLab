@@ -1,0 +1,180 @@
+@using Blo
+@using Model
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@section Scripts {
+    <script type='text/javascript'>
+        $(document).ready(function () {
+           var grid;
+             
+             //PERMITE LLENAR LOS CAMPOS CON SUS CORESPONDIENTES VALORES
+             function Edit(e) {
+                $("#ID").val(e.data.record.ID);
+                $("#ID_PAIS").val(e.data.record.ID_PAIS);
+                $("#DESCRIPCION").val(e.data.record.DESCRIPCION);
+                $("#myModal").modal("show");
+             }
+             
+             //REALIZA LA LLAMADA A UN MODAL PARA UN NUEVO REGUISTRO
+             function Add() {
+                $("#ID").val(""); //campos ocultos
+                $("#myModal").modal("show");
+             }
+             
+             //EVENTO PARA ELIMINAR UN REGISTRO
+             function Remove(e) {
+                bootbox.confirm("@PropertiesBlo.msgConfirmacion", function (result) {
+                    if (result) {
+                        $.ajax({ url: "../AdmDepartamentos/Remove",type:"POST", data: { id: e.data.record.ID } })
+                        .done(function (data, textStatus, jqXHR) {
+                            grid.reload();
+                            Mensajes(data.mensaje);
+                        })
+                        .fail(function (data, textStatus, jqXHR) {
+                            $().toastmessage('showErrorToast', "@PropertiesBlo.msgFallo");
+                        });
+                    }
+                });
+             }
+             
+             //AQUI SE ESTABLACEN LAS PROPIEDADES Y EVENTOS DEL GRID
+             grid = $("#gridDepartamentos").grid({
+                uiLibrary: "bootstrap",
+                minWidth: 600,
+                columns: [
+                    //{ field: "ID_PAIS", title: "Id Pais", sortable: true },
+                    { field: "PAIS", title: "País" },
+                   { field:"DESCRIPCION",title:"Descripcion",sortable: true },
+                    { title: "", field: "Edit", width: 42, type: "icon", icon: "glyphicon-pencil btn btn-default btn-xs", tooltip: "Editar", events: { "click": Edit } },
+                    { title: "", field: "Delete", width: 42, type: "icon", icon: "glyphicon-trash btn btn-danger btn-xs", tooltip: "Eliminar", events: { "click": Remove } }
+                ],
+                pager: { enable: true, limit: 10, sizes: [5, 10, 20,100] }
+             });
+             
+             //EVENTOS DE BOTONES
+             $("#btnAgregarDepartamentos").on("click", Add);
+             //VALIDACIONES DEL FORMULARIO
+             $('#formDepartamentos').formValidation({
+                   icon: {
+                       valid: 'glyphicon glyphicon-ok',
+                       invalid: 'glyphicon glyphicon-remove',
+                       validating: 'glyphicon glyphicon-refresh'
+                   },
+                   fields: {
+                       ID_PAIS: {
+                           validators: {
+                               notEmpty: {
+                                       message: '@PropertiesBlo.msgRequerido'
+                                    }
+                           }
+                    },
+                       DESCRIPCION: {
+                           validators: {
+                               notEmpty: {
+                                       message: '@PropertiesBlo.msgRequerido'
+                                    }
+                           }
+                    },
+                }
+             })
+             
+             //<<<<<FormValidation - Inicio de eventos de validacion>>>>>>>>>>
+             .on('success.field.fv', function (e, data) {
+               var $parent = data.element.parents('.form-group');
+               $parent.removeClass('has-success');
+               data.element.data('fv.icon').hide();
+             })
+             .on('success.form.fv', function (e) {
+               e.preventDefault();
+               var $form = $(e.target);
+               var bv = $form.data('formValidation');
+             
+               //Envio de datos
+               $.ajax({ url: $form.attr('action'), type: "POST", data: $form.serialize() })
+                   .done(function (data, textStatus, jqXHR) {
+                       $("#myModal").modal("hide");
+                       Mensajes(data.mensaje);
+                       grid.reload();
+                   })
+                   .fail(function (data, textStatus, jqXHR) {
+                       $("#myModal").modal("hide");
+                       $().toastmessage('showErrorToast', "@PropertiesBlo.msgFallo");
+                   });
+               });
+             
+             //AL CERRAR EL MODAL SE REESTABLECN LOS VALORES
+             $('#myModal').on('hide.bs.modal', function () {
+                   $('#formDepartamentos').trigger("reset"); // Resetea los valores de todos campos
+                   $("#formDepartamentos").formValidation('resetForm'); // Elimina las clases de validacion
+             })
+         });
+     </script>
+}
+
+<!-- Content Header (Page header) -->
+<section class="content-header">
+   <h1>
+   DEPARTAMENTOS
+       <small>ADMINISTRACION</small>
+   </h1>
+</section>
+
+
+<!-- Main content -->
+<section class="content" style="padding-top:0; padding-bottom:0; ">
+   <div class="box box-primary" style="margin-bottom:0; ">
+       <div class="box-body">
+           
+            <div class="row">
+                <div class="col-md-3">
+                    <button type="button" id="btnAgregarDepartamentos" class="btn btn-primary pull-left"><span class='glyphicon glyphicon-plus'></span>@PropertiesBlo.btnNuevo</button>
+                </div>
+            </div>
+           <div class="table-responsive" style="overflow-y: hidden; ">
+               @*Definicion de tabla y origen da datos (Metodo del controller)*@
+               <table id="gridDepartamentos" data-source="@Url.Action("GetDepartamentos")"></table>
+           </div>
+       </div>
+   </div><!-- /.box -->
+</section><!-- /.content -->
+
+
+<!--MODAL-->
+<div id='myModal' class='modal fade' data-backdrop="static">
+   <div class="modal-dialog">
+       <form id="formDepartamentos" action="/AdmDepartamentos/Save" method="post">
+
+           <div class="panel panel-primary">
+               <div class="panel-heading">
+                   <button type="button"class="close" data-dismiss="modal" aria-hidden="true">x</button>
+                   Departamento
+               </div>
+                <div class="panel-body">
+                   <input id="ID" type="hidden" name="ID" value="">
+
+                 <div class="form-group"> 
+                     <label for="ID_PAIS">Pais:</label>
+                    <select id=ID_PAIS name=ID_PAIS class="form-control select2-single">
+                     <option value="">Seleccione ...</option>
+                     @foreach (ADM_CAT_PAISES item in (List<ADM_CAT_PAISES>)ViewBag.paises)
+                      {
+                         <option value=@item.ID>@item.DESCRIPCION</option>
+                      }
+                    </select>
+                   </div>
+               
+                   <div class="form-group"> 
+                        <label for="DESCRIPCION">Descripcion:</label>
+                        <textarea class="form-control " id="DESCRIPCION" name="DESCRIPCION" type="text" rows="3"  maxlength="150"> </textarea>
+                   </div>
+                 </div>
+                 <div class="panel-footer text-right">
+                       <button class="btn btn-default" data-dismiss="modal">@PropertiesBlo.btnCancelar</button>
+                       <input type="submit" id="btnGuardarDepartamentos" value="@PropertiesBlo.btnGuardar" class="btn btn-primary">
+                 </div>
+              </div>
+       </form>
+   </div>
+</div>

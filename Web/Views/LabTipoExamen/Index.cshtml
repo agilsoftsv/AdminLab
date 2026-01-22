@@ -1,0 +1,414 @@
+@using Blo
+@using Web.Helpers
+@using Model
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@section Scripts {
+<script src="~/Content/plugins/EditorHTML/ckeditor.js"></script>
+    <script type='text/javascript'>
+        $(document).ready(function () {
+            var grid;
+            var gridResumenExamen;
+
+             //PERMITE LLENAR LOS CAMPOS CON SUS CORESPONDIENTES VALORES
+             function Edit(e) {
+                $("#ID").val(e.data.record.ID);
+                $("#NOMBRE").val(e.data.record.NOMBRE);
+                $("#CODIGO").val(e.data.record.CODIGO);
+                 if(e.data.record.ACTIVO == true)
+                     $("#ACTIVO").val("true");
+                 else
+                    $("#ACTIVO").val("false");
+
+                 $("#CORRELATIVO").val(e.data.record.CORRELATIVO);
+
+                 if (e.data.record.MACROSCOPICO == "1") {
+
+                     $("#MACROSCOPICO").prop("checked", true);
+                 }
+                 if (e.data.record.MICROSCOPICO == "1") {
+
+                     $("#MICROSCOPICO").prop("checked", true);
+                 }
+                 if (e.data.record.DIAGNOSTICO == "1") {
+
+                     $("#DIAGNOSTICO").prop("checked", true);
+                 }
+
+                $("#myModal").modal("show");
+             }
+
+
+             //REALIZA LA LLAMADA A UN MODAL PARA UN NUEVO REGUISTRO
+             function Add() {
+                 $("#ID").val(""); //campos ocultos
+
+                $("#myModal").modal("show");
+             }
+
+             function Monitor() {
+                 $("#ModalMonitor").modal("show");
+                 
+             }
+
+             //EVENTO PARA ELIMINAR UN REGISTRO
+             function Remove(e) {
+                bootbox.confirm("@PropertiesBlo.msgConfirmacion", function (result) {
+                    if (result) {
+                        $.ajax({ url: "../LabTipoExamen/Remove",type:"POST", data: { id: e.data.record.ID } })
+                        .done(function (data, textStatus, jqXHR) {
+                            grid.reload();
+                            Mensajes(data.mensaje);
+                        })
+                        .fail(function (data, textStatus, jqXHR) {
+                            $().toastmessage('showErrorToast', "@PropertiesBlo.msgFallo");
+                        });
+                    }
+                });
+             }
+
+             //AQUI SE ESTABLACEN LAS PROPIEDADES Y EVENTOS DEL GRID
+             grid = $("#gridTipoExamen").grid({
+                uiLibrary: "bootstrap",
+                minWidth: 600,
+                columns: [
+                   { field:"NOMBRE",title:"Nombre",sortable: true },
+                   { field: "CODIGO", title: "Codigo", sortable: true },
+                   { field: "ACTIVO", title: "Activo", sortable: true },
+                    { title: "", field: "Edit", width: 42, type: "icon", icon: "glyphicon-pencil btn btn-default btn-xs", tooltip: "Editar", events: { "click": Edit } },
+                    { title: "", field: "Delete", width: 42, type: "icon", icon: "glyphicon-trash btn btn-danger btn-xs", tooltip: "Eliminar", events: { "click": Remove } }
+                ],
+                pager: { enable: true, limit: 10, sizes: [5, 10, 20,100] }
+             });
+
+             grid.on("cellDataBound", function (e, $wrapper, id, column, record) {
+                 if (column.field == "ACTIVO") {
+                     if (record.ACTIVO == "1")
+                         $wrapper.html("<span class='glyphicon glyphicon-check' aria-hidden='true'></span>");
+                     else
+                         $wrapper.html("<span class='glyphicon glyphicon-unchecked' aria-hidden='true'></span>");
+                 }
+             });
+
+             //EVENTOS DE BOTONES
+             $("#btnAgregarTipoExamen").on("click", Add);
+
+             $("#btnMonitor").on("click", Monitor);
+
+       //      $("#resumen").on("click", Resumen);
+
+
+             //VALIDACIONES DEL FORMULARIO
+             $('#formTipoExamen').formValidation({
+                   icon: {
+                       valid: 'glyphicon glyphicon-ok',
+                       invalid: 'glyphicon glyphicon-remove',
+                       validating: 'glyphicon glyphicon-refresh'
+                   },
+                   fields: {
+                       NOMBRE: {
+                           validators: {
+                               notEmpty: {
+                                       message: '@PropertiesBlo.msgRequerido'
+                                    }
+                           }
+                    },
+                       CODIGO: {
+                           validators: {
+                               notEmpty: {
+                                       message: '@PropertiesBlo.msgRequerido'
+                                    }
+                           }
+                       },
+                       CORRELATIVO: {
+                           validators: {
+                               notEmpty: {
+                                       message: '@PropertiesBlo.msgRequerido'
+                                    }
+                           }
+                       },
+
+                }
+             })
+
+             //<<<<<FormValidation - Inicio de eventos de validacion>>>>>>>>>>
+             .on('success.field.fv', function (e, data) {
+               var $parent = data.element.parents('.form-group');
+               $parent.removeClass('has-success');
+               data.element.data('fv.icon').hide();
+             })
+             .on('success.form.fv', function (e) {
+               e.preventDefault();
+               var $form = $(e.target);
+               var bv = $form.data('formValidation');
+
+
+               for (instance in CKEDITOR.instances) {
+                   CKEDITOR.instances[instance].updateElement();
+               }
+
+
+               //Envio de datos
+               $.ajax({ url: $form.attr('action'), type: "POST", data: $form.serialize() })
+                   .done(function (data, textStatus, jqXHR) {
+                       $("#myModal").modal("hide");
+                       Mensajes(data.mensaje);
+                       grid.reload();
+                   })
+                   .fail(function (data, textStatus, jqXHR) {
+                       $("#myModal").modal("hide");
+                       $().toastmessage('showErrorToast', "@PropertiesBlo.msgFallo");
+                   });
+               });
+
+             //AL CERRAR EL MODAL SE REESTABLECN LOS VALORES
+             $('#myModal').on('hide.bs.modal', function () {
+                   $('#formTipoExamen').trigger("reset"); // Resetea los valores de todos campos
+                   $("#formTipoExamen").formValidation('resetForm'); // Elimina las clases de validacion
+             })
+
+
+            //Grid Monitor
+             //gridMonitor = $("#gridMonitor").grid({
+             //    uiLibrary: "bootstrap",
+             //    minWidth: 600,
+             //    columns: [
+             //        { field: "TIPO", title: "Tipo", sortable: true },
+             //        { field: "ACTUAL", title: "Último", sortable: true },
+             //        { field: "SIGUIENTE", title: "Siguiente", sortable: true }
+
+             //    ],
+             //    pager: { enable: true, limit: 10, sizes: [5, 10, 20, 100] }
+             //});
+
+
+        });
+
+
+        var elem = document.getElementById("ModalMonitor");
+        function openFullscreen() {
+
+            var isInFullScreen = (document.fullscreenElement && document.fullscreenElement !== null) ||
+                (document.webkitFullscreenElement && document.webkitFullscreenElement !== null) ||
+                (document.mozFullScreenElement && document.mozFullScreenElement !== null) ||
+                (document.msFullscreenElement && document.msFullscreenElement !== null);
+
+            var docElm = document.documentElement;
+            if (!isInFullScreen) {
+                if (docElm.requestFullscreen) {
+                    docElm.requestFullscreen();
+                } else if (docElm.mozRequestFullScreen) {
+                    docElm.mozRequestFullScreen();
+                } else if (docElm.webkitRequestFullScreen) {
+                    docElm.webkitRequestFullScreen();
+                } else if (docElm.msRequestFullscreen) {
+                    docElm.msRequestFullscreen();
+                }
+            } else {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                } else if (document.webkitExitFullscreen) {
+                    document.webkitExitFullscreen();
+                } else if (document.mozCancelFullScreen) {
+                    document.mozCancelFullScreen();
+                } else if (document.msExitFullscreen) {
+                    document.msExitFullscreen();
+                }
+            }
+            transition();         
+        }
+        
+
+        function transition() {
+
+            $('#ModalMonitor').fadeOut(1500);
+            $("#ModalMonitor").modal("show");
+            setTimeout(function () { $("#ModalMonitor").fadeIn(1500); }, 100);
+
+        }
+        setInterval(transition, 60000);
+
+        function Resumen(codigo) {
+               //Envio de datos
+            $.ajax({ url: "../LabTipoExamen/_resumenCodigo", type: "POST", data: { codigoE: codigo} })
+                .done(function (data, textStatus, jqXHR) {
+                    $("#Contenedor_resumenCodigo").html(data);
+                    $("#ModalResumen").modal("show");
+                })
+                .fail(function (data, textStatus, jqXHR) {
+                    $().toastmessage('showErrorToast', "@PropertiesBlo.msgFallo");
+                });
+            }
+
+
+      
+
+     </script>
+}
+
+<!-- Content Header (Page header) -->
+<section class="content-header">
+   <h1>
+   TIPOS DE EXAMENES
+       <small>LABORATORIO</small>
+   </h1>
+</section>
+
+
+<!-- Main content -->
+<section class="content" style="padding-top:0; padding-bottom:0; ">
+   <div class="box box-primary" style="margin-bottom:0; ">
+       <div class="box-body">
+           
+            <div class="row">
+                <div class="col-md-3">
+                    <button type="button" id="btnAgregarTipoExamen" class="btn btn-primary pull-left"><span class='glyphicon glyphicon-plus'></span>@PropertiesBlo.btnNuevo</button>
+                </div>
+                
+                    <div class="col-md-9">
+                        <button type="button" id="btnMonitor" class="btn btn-primary pull-left"><span class='glyphicon glyphicon-new-window'></span> Monitor</button>
+                    </div>
+
+
+                </div>
+           <div class="table-responsive" style="overflow-y: hidden; ">
+               @*Definicion de tabla y origen da datos (Metodo del controller)*@
+               <table id="gridTipoExamen" data-source="@Url.Action("GetTipoExamen")"></table>
+           </div>
+       </div>
+   </div><!-- /.box -->
+</section><!-- /.content -->
+
+
+<!--MODAL-->
+<div id='myModal' class='modal fade' data-backdrop="static">
+   <div class="modal-dialog" style="width:60%;">
+       <form id="formTipoExamen" action="/LabTipoExamen/Save" method="post">
+
+           <div class="panel panel-primary">
+               <div class="panel-heading">
+                   <button type="button"class="close" data-dismiss="modal" aria-hidden="true">x</button>
+                   Tipo de Examen
+               </div>
+               <div class="panel-body">
+                   <input id="ID" type="hidden" name="ID" value="">
+
+                   <div class="form-group">
+                       <label for="NOMBRE">Nombre:</label>
+                       <input class="form-control " id="NOMBRE" name="NOMBRE" type="text" maxlength="250"/>
+                   </div>
+                   <div class="form-group">
+                       <label for="CODIGO">Código:</label>
+                       <input class="form-control " id="CODIGO" name="CODIGO" type="text" maxlength="15">
+                   </div>
+                   <div class="form-group">
+                       <label for="CORRELATIVO">Correlativo:</label>
+                       <input class="form-control numeric" id="CORRELATIVO" name="CORRELATIVO" type="text" maxlength="10">
+                   </div>
+                   <div class="form-group">
+                       <label for="ACTIVO">Estado:</label>
+                       <select class="form-control " id="ACTIVO" name="ACTIVO">
+                           <option value="true" selected>Activo</option>
+                           <option value="false">Inactivo</option>
+                       </select>
+                   </div>
+                   <div class="form-group">
+                       <label class="pure-material-checkbox">
+                           <input type="checkbox" id="MACROSCOPICO" name="MACROSCOPICO" value="true">
+                           <span>
+                               MACROSCOPICO.
+                           </span>
+                       </label>
+                       <label class="pure-material-checkbox">
+                           <input type="checkbox" id="MICROSCOPICO" name="MICROSCOPICO" value="true">
+                           <span>
+                               MICROSCOPICO.
+                           </span>
+                       </label>
+                       <label class="pure-material-checkbox">
+                           <input type="checkbox" id="DIAGNOSTICO" name="DIAGNOSTICO" value="true">
+                           <span>
+                               DIAGNOSTICO.
+                           </span>
+                       </label>
+                   </div>
+
+                   @*<div class="form-group" id="divPlantMacro">
+                       <label for="PLANTILLA_MACROSCOPICO">Plantilla Macroscopico:</label>
+                       <textarea id="PLANTILLA_MACROSCOPICO" name="PLANTILLA_MACROSCOPICO"  class="ckeditor"></textarea>
+                   </div>
+
+                   <div class="form-group" id="divPlantMicro">
+                       <label for="PLANTILLA_MICROSCOPICO">Plantilla Microscopico:</label>
+                       <textarea id="PLANTILLA_MICROSCOPICO" name="PLANTILLA_MICROSCOPICO" class="ckeditor"></textarea>
+                   </div>
+
+                   <div class="form-group" id="divPlantDiag">
+                       <label for="PLANTILLA_DIAGNOSTICO">Plantilla Diagnóstico:</label>
+                       <textarea id="PLANTILLA_DIAGNOSTICO" name="PLANTILLA_DIAGNOSTICO" class="ckeditor"></textarea>
+                   </div>*@
+                  
+                 </div>
+                 <div class="panel-footer text-right">
+                       <button class="btn btn-default" data-dismiss="modal">@PropertiesBlo.btnCancelar</button>
+                       <input type="submit" id="btnGuardarTipoExamen" value="@PropertiesBlo.btnGuardar" class="btn btn-primary">
+                 </div>
+              </div>
+       </form>
+   </div>
+</div>
+
+<!--MODAL MONITOR-->
+<div id='ModalMonitor' class='modal fade' data-backdrop="static">
+    <div class="modal-dialog" style="width:100%; height: 100%; margin: 0;padding: 0; ">
+        <div class="panel panel-body" style="min-height: 100%; min-width: 100%; border-radius: 0; background:#2F4F4F">
+            <div class="panel-heading">                
+                <button type="button" class="add-on" aria-hidden="true"  onclick="openFullscreen()"><span class='glyphicon glyphicon-fullscreen'></span></button>
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true"><span> CODIFICACION DE ESTUDIOS </span><span class='glyphicon glyphicon-remove'></span></button>                
+            </div>         
+            <h3 style="color:white;text-align:center">MONITOR DE CONTROL DE CORRELATIVOS</h3>
+            <div class="table-responsive" style="overflow-y: hidden; ">
+
+                    @foreach (VIEW_MONITOR item in (List<VIEW_MONITOR>)ViewBag.monitor)
+                    {                        
+                        @Html.BoxAqua(item.TIPO, item.ACTUAL, item.SIGUIENTE);                                                
+                    }                
+
+            </div>
+            <div id="IframeWrapper" style="position: relative;">
+                <img align="right" style="margin-top:-50px; margin-right:20px; position:relative" src="~/Content/Images/logo-sin-fondo.png" width="400" height="125" />
+                <div id="iframeBlocker" style="position: absolute; top: 0; left: 0; width:100%; height:115px;">
+                    </div>
+                    <div style="color:whitesmoke; text-align:center;padding:1em 0;"> 
+                        <iframe src="https://www.zeitverschiebung.net/clock-widget-iframe-v2?language=es&size=medium&timezone=America%2FEl_Salvador" width="100%" height="115" frameborder="0" seamless></iframe> 
+                        
+                    </div>
+                
+                </div>
+            
+            </div> 
+    </div>
+</div>
+
+<!--MODAL RESUMEN EXAMEN-->
+<div id='ModalResumen' class='modal fade' data-backdrop="static">
+    <div class="modal-dialog">
+        <div class="panel panel-body">
+            <div class="panel-heading">                
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true"><span> RESUMEN ESTUDIO </span><span class='glyphicon glyphicon-remove'></span></button>
+            </div>
+            
+            <div id='Contenedor_resumenCodigo'>
+
+
+            </div>
+
+                
+
+            </div>
+            
+        </div>
+    </div>

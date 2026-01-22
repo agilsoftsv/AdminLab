@@ -1,0 +1,286 @@
+@using Blo
+@using Model
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@section Scripts {
+    <script type='text/javascript'>
+        $(document).ready(function () {
+            var grid;
+            var gridA;
+
+
+         //ANALIZAR SELECCION MULTIPLE (GRID) CLIENTE
+        $("#btnAplicarPagosCliente").on("click", function () {
+            bootbox.confirm("@PropertiesBlo.msgConfirmacion" + "<br>Se aplicará pago en fecha: " + $("#FECHA_CLIENTE").val(), function (result) {
+                if (result) {
+                    var ids = grid.getSelections();
+
+                    if (ids.length > 0) {
+                        $.ajax({ url: '@Url.Action("SaveCliente")', type: "POST", data: { metodoPagoCliente: $("#ID_METODOPAGO").val(), ids: ids, fecha: $("#FECHA_CLIENTE").val()} })
+                           .done(function (data, textStatus, jqXHR) {
+                               Mensajes(data.mensaje);
+                               grid.reload();
+                           })
+                           .fail(function (data, textStatus, jqXHR) {
+                               $().toastmessage('showErrorToast', "@PropertiesBlo.msgFallo");
+                           });
+                    }
+                };
+            });
+        });
+
+        //AQUI SE ESTABLACEN LAS PROPIEDADES Y EVENTOS DEL GRID
+        grid = $("#gridPagosCliente").grid({
+            uiLibrary: "bootstrap",
+            minWidth: 600,
+            //autoLoad: false,
+            primaryKey: 'ID',
+            selectionType: 'multiple',
+            selectionMethod: 'checkbox',
+            columns: [
+                { field: "CODIGO", title: "Código", width: 80, align: 'center' },
+                { field: "CLIENTE", title: "Cliente", width: 150, align: 'center' },
+                { field: "CREADO_EN", title: "Fecha examen", width: 100, align: 'center', type: 'date', format: 'dd/mm/yyyy', sortable: true },
+                { field: "PRECIO_BASE", title: "Precio Examen", align: 'right', width: 150, tmpl: "<span class='currency'>{PRECIO_BASE}</span>", sortable: true },
+                { field: "PRECIO_PAGO", title: "Valor Examen", align: 'right', width: 150, tmpl: "<span class='currency'>{PRECIO_PAGO}</span>", sortable: true },
+                { field: "PAGO_CLIENTE", title: "Valor a pagar", align: 'right', width: 150, tmpl: "<span class='currency'>{PAGO_CLIENTE}</span>", sortable: true }
+            ],
+
+            pager: { enable: true, limit: 5, sizes: [5, 10, 20, 100] }
+        });
+
+        grid.on('dataBound', function (e, records, totalRecords) {
+            $(".currency").inputmask({ removeMaskOnSubmit: true, autoUnmask: true, alias: "numeric", prefix: "$ ", groupSeparator: ',', autoGroup: true, digits: 2, digitsOptional: false, placeholder: '0' });
+        });
+
+        //EVENTO QUE PERMITE BUSCAR POR TODOS LOS CAMPOS
+        function SearchCliente() {
+            grid.reload({ page: 1, searchString: $("#txtBuscarCliente").val() });
+        }
+
+        $('#txtBuscarCliente').keypress(function (e) {
+            if (e.which == 13) {
+                SearchCliente();
+            }
+        });
+
+         //ANALIZAR SELECCION MULTIPLE (GRID) ASEGURADORA
+        $("#btnAplicarPagosAseguradora").on("click", function () {            
+            bootbox.confirm("@PropertiesBlo.msgConfirmacion" + "<br>Se aplicará pago en fecha: " + $("#FECHA_ASEGURADORA").val(), function (result) {
+                if (result) {
+                    var ids = gridA.getSelections();
+
+                    if (ids.length > 0) {
+                        $.ajax({ url: '@Url.Action("SaveAseguradora")', type: "POST", data: { metodoPagoAseguradora: $("#ID_METODO_PAGO_ASEGURADORA").val(), ids: ids, fecha: $("#FECHA_ASEGURADORA").val()} })
+                           .done(function (data, textStatus, jqXHR) {
+                               Mensajes(data.mensaje);
+                               gridA.reload();
+                           })
+                           .fail(function (data, textStatus, jqXHR) {
+                               $().toastmessage('showErrorToast', "@PropertiesBlo.msgFallo");
+                           });
+                    }
+                };
+            });
+        });
+
+
+        //AQUI SE ESTABLACEN LAS PROPIEDADES Y EVENTOS DEL GRID
+        gridA = $("#gridPagosAseguradora").grid({
+            uiLibrary: "bootstrap",
+            minWidth: 600,
+            //autoLoad: false,
+            primaryKey: 'ID_EXAMEN',
+            selectionType: 'multiple',
+            selectionMethod: 'checkbox',
+            columns: [
+                { field: "CODIGO", title: "Código", width: 80, align: 'center' },
+                { field: "CLIENTE", title: "Cliente", width: 150, align: 'center', sortable: true },
+                { field: "ASEGURADORA", title: "Aseguradora", width: 150, align: 'center', sortable: true },
+                { field: "CREADO_EN", title: "Fecha examen", width: 100, align: 'center', type: 'date', format: 'dd/mm/yyyy', sortable: true },
+                { field: "PRECIO_BASE", title: "Precio Examen", align: 'right', width: 150, tmpl: "<span class='currency'>{PRECIO_BASE}</span>", sortable: true },
+                { field: "PRECIO_PAGO", title: "Valor a Examen", align: 'right', width: 150, tmpl: "<span class='currency'>{PRECIO_PAGO}</span>", sortable: true },
+                { field: "PORCENTAJE_ASEGURADORA", title: "Participación", align: 'center', width: 100, tmpl: "<span class='porcent'>{PORCENTAJE_ASEGURADORA}</span>", sortable: true },
+                { field: "PAGO_ASEGURADORA", title: "Valor a pagar", align: 'right', width: 150, tmpl: "<span class='currency'>{PAGO_ASEGURADORA}</span>", sortable: true }
+            ],
+
+            pager: { enable: true, limit: 5, sizes: [5, 10, 20, 100] }
+        });
+        gridA.on('dataBound', function (e, records, totalRecords) {
+            $(".currency").inputmask({ removeMaskOnSubmit: true, autoUnmask: true, alias: "numeric", prefix: "$ ", groupSeparator: ',', autoGroup: true, digits: 2, digitsOptional: false, placeholder: '0' });
+        });
+        gridA.on('dataBound', function (e, records, totalRecords) {
+            $(".porcent").inputmask({ clearMaskOnLostFocus: false, removeMaskOnSubmit: true, autoUnmask: true, alias: "percentage", groupSeparator: ',', autoGroup: true, digits: 2, digitsOptional: false, placeholder: '0' });
+        });
+
+        //EVENTO QUE PERMITE BUSCAR POR TODOS LOS CAMPOS
+        function SearchAseguradora() {
+            gridA.reload({ page: 1, searchString: $("#txtBuscarAseguradora").val() });
+        }
+
+        $('#txtBuscarAseguradora').keypress(function (e) {
+            if (e.which == 13) {
+                SearchAseguradora();
+            }
+        });
+
+
+             //EVENTOS DE BOTONES
+            $("#btnBuscarCliente").on("click", SearchCliente);
+            $("#btnBuscarAseguradora").on("click", SearchAseguradora);
+
+
+             //Asignacion de Select2 a una clase CSS
+             $(".select2-single").select2({
+                 language: "es",
+                 width: '100%'
+             });
+
+         });
+    </script>
+}
+
+<!-- Content Header (Page header) -->
+<section class="content-header">
+    <h1>
+        APLICAR PAGOS
+        <small>ADMINISTRACION</small>
+    </h1>
+</section>
+
+
+<!-- Main content -->
+<section class="content" style="padding-top:0;padding-bottom:0;">
+    <div class="box box-primary" style="margin-bottom:0;">
+        <div class="box-body">
+
+            <div class="box box-success box-solid" id="divCliente">
+
+                <div class="box-header with-border">
+                    <h3 class="box-title">PAGOS DE CLIENTE</h3>
+                    <div class="box-tools pull-right">
+                        <button type="button" class="btn btn-box-tool" data-widget="collapse">
+                            <i class="fa fa-minus"></i>
+                        </button>
+                    </div>
+                </div>
+                <!-- /.box-header -->
+                <div class="box-body">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="input-group pull-right">
+                                <input type="text" id="txtBuscarCliente" class="form-control" placeholder="Buscar por código o nombre de Cliente">
+                                <span class="input-group-btn">
+                                    <button type="submit" id="btnBuscarCliente" class="btn btn-success"><span class='glyphicon glyphicon glyphicon-search'></span></button>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="table-responsive">
+                                @*Definicion de tabla y origen da datos (Metodo del controller)*@
+                                <table id="gridPagosCliente" data-source="@Url.Action("GetPagosCliente")"></table>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <!-- /.box-body -->
+                <div class="box-footer clearfix">
+            
+                    <div class="row">
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label>...</label>
+                                <button type="button" id="btnAplicarPagosCliente" class="form-control btn btn-success"><span class='glyphicon glyphicon-usd'></span> Aplicar Pagos Seleccionados</button>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label for="FECHA_CLIENTE">Fecha</label>
+                                <input type="text" id="FECHA_CLIENTE" class="form-control dpicker" value="@ViewBag.fecha" />
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label for="ID_METODOPAGO">Método de Pago</label>
+                                <select id="ID_METODOPAGO" name="ID_METODOPAGO" class="form-control select2-single">
+                                    @foreach (var item in (List<ADM_METODO_PAGO>)ViewBag.metodoPago)
+                                    {
+                                        <option value=@item.ID>@item.NOMBRE</option>
+                                    }
+                                </select>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="box box-primary box-solid collapsed-box" id="divAseguradora">
+                <div class="box-header with-border">
+                    <h3 class="box-title">PAGOS DE ASEGURADORA</h3>
+                    <div class="box-tools pull-right">
+                        <button type="button" class="btn btn-box-tool" data-widget="collapse">
+                            <i class="fa fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+                <!-- /.box-header -->
+                <div class="box-body">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="input-group pull-right">
+                                <input type="text" id="txtBuscarAseguradora" class="form-control" placeholder="Buscar por código o Aseguradora">
+                                <span class="input-group-btn">
+                                    <button type="submit" id="btnBuscarAseguradora" class="form-control btn btn-primary"><span class='glyphicon glyphicon glyphicon-search'></span></button>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="table-responsive">
+                                @*Definicion de tabla y origen da datos (Metodo del controller)*@
+                                <table id="gridPagosAseguradora" data-source="@Url.Action("GetPagosAseguradora")"></table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- /.box-body -->
+                <div class="box-footer clearfix">
+                    <div class="row">
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label>...</label>
+                                <button type="button" id="btnAplicarPagosAseguradora" class="form-control btn btn-primary"><span class='glyphicon glyphicon-usd'></span> Aplicar Pagos Seleccionados</button>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label for="FECHA_ASEGURADORA">Fecha</label>
+                                <input type="text" id="FECHA_ASEGURADORA" class="form-control dpicker" value="@ViewBag.fecha"/>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label for="ID_METODO_PAGO_ASEGURADORA">Método de Pago</label>
+                                <select id="ID_METODO_PAGO_ASEGURADORA" name="ID_METODO_PAGO_ASEGURADORA" class="form-control select2-single">
+                                    @foreach (var item in (List<ADM_METODO_PAGO>)ViewBag.metodoPago)
+                                    {
+                                        <option value=@item.ID>@item.NOMBRE</option>
+                                    }
+                                </select>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+
+
+    </div><!-- /.box -->
+</section><!-- /.content -->

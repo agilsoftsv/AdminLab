@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="32e4801922a1478f85359dd9c5b02df9" Name="Diagram1">
+        <EntityTypeShape EntityType="Model.ADM_ASEGURADORAS" Width="1.5" PointX="0.75" PointY="4.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="Model.ADM_CAMPANIAS" Width="1.5" PointX="3" PointY="10" IsExpanded="true" />
+        <EntityTypeShape EntityType="Model.ADM_CARGO_COLABORADOR" Width="1.5" PointX="6" PointY="33.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="Model.ADM_CAT_DEPARTAMENTOS" Width="1.5" PointX="3" PointY="1.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Model.ADM_CAT_MUNICIPIOS" Width="1.5" PointX="5.25" PointY="1.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="Model.ADM_CAT_PAISES" Width="1.5" PointX="0.75" PointY="1.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="Model.ADM_CATEGORIA_EGRESO" Width="1.5" PointX="12.75" PointY="18" IsExpanded="true" />
+        <EntityTypeShape EntityType="Model.ADM_CLIENTES" Width="1.5" PointX="6" PointY="6.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="Model.ADM_COLABORADORES" Width="1.5" PointX="8.25" PointY="26.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="Model.ADM_EGRESOS" Width="1.5" PointX="15" PointY="17.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Model.ADM_HOSPITALES" Width="1.5" PointX="6" PointY="10.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="Model.ADM_LABORATORIOS" Width="1.5" PointX="0.75" PointY="8.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="Model.ADM_METODO_PAGO" Width="1.5" PointX="6" PointY="23" IsExpanded="true" />
+        <EntityTypeShape EntityType="Model.ADM_OTROS_INGRESOS" Width="1.5" PointX="8.25" PointY="22.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="Model.ADM_SUCURSALES" Width="1.5" PointX="6" PointY="25.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Model.PAT_EXAMEN_CAMBIO_PRECIO" Width="1.5" PointX="10.5" PointY="11.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="Model.PAT_EXAMEN_ESTADOS" Width="1.5" PointX="10.5" PointY="16" IsExpanded="true" />
+        <EntityTypeShape EntityType="Model.PAT_EXAMENES" Width="1.5" PointX="8.25" PointY="8.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="Model.PAT_EXAMENES_IMAGENES" Width="1.5" PointX="2.75" PointY="4.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="Model.PAT_EXAMENES_PLANTILLAS" Width="1.5" PointX="7.75" PointY="1.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="Model.PAT_NOTIFICACIONES" Width="1.5" PointX="8.75" PointY="4.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="Model.PAT_PACIENTES" Width="1.5" PointX="6" PointY="29.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="Model.PAT_SOLICITUD" Width="1.5" PointX="5.25" PointY="16.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="Model.PAT_TIPO_EXAMEN" Width="1.5" PointX="0.75" PointY="11.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Model.PAT_TIPO_EXAMEN_PRECIOS" Width="1.5" PointX="3" PointY="14.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Model.PAT_TIPO_MUESTRA" Width="1.5" PointX="3" PointY="17.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="Model.SEG_ACCESO_USUARIO" Width="1.5" PointX="15" PointY="5.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="Model.SEG_LOG_AUDITORIA" Width="1.5" PointX="17.75" PointY="1.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="Model.SEG_MODULO" Width="1.5" PointX="12.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Model.SEG_OPCION" Width="1.5" PointX="12.75" PointY="9.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="Model.SEG_PARAMETRO" Width="1.5" PointX="9.75" PointY="1.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="Model.SEG_PERMISO" Width="1.5" PointX="12.75" PointY="3.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="Model.SEG_ROL" Width="1.5" PointX="12.75" PointY="6.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="Model.SEG_ROL_PERMISO" Width="1.5" PointX="15" PointY="3.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="Model.SEG_ROL_USUARIO" Width="1.5" PointX="15" PointY="10.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="Model.SEG_USUARIOS_CLIENTES" Width="1.5" PointX="17.25" PointY="9.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="Model.SEG_USUARIOS_HOSPITALES" Width="1.5" PointX="17.25" PointY="13" IsExpanded="true" />
+        <EntityTypeShape EntityType="Model.VIEW_CAMPANIAS" Width="1.5" PointX="17.75" PointY="16.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="Model.VIEW_COMPARATIVO_MES_ANIO" Width="1.5" PointX="17.75" PointY="6.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="Model.VIEW_DASH_ACTUAL_ANTERIOR" Width="1.5" PointX="19.75" PointY="1.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="Model.VIEW_DASH_EXAMEN_X_TIPO" Width="1.5" PointX="19.75" PointY="4.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="Model.VIEW_EXAMENES" Width="1.5" PointX="19.75" PointY="7.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="Model.VIEW_IMAGEN_DIAGNOSTICO_EXAMEN" Width="1.5" PointX="19.75" PointY="17.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="Model.VIEW_IMAGEN_MACROSCOPICO_EXAMEN" Width="1.5" PointX="19.75" PointY="20.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="Model.VIEW_IMAGEN_MICROSCOPICO_EXAMEN" Width="1.5" PointX="0.75" PointY="21.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="Model.VIEW_MONITOR" Width="1.5" PointX="10.75" PointY="21.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="Model.VIEW_PARETO_PAGOS_PENDIENTES" Width="1.5" PointX="12.75" PointY="21.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="Model.VIEW_RESULTADO_EXAMEN" Width="1.5" PointX="14.75" PointY="21.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="Model.VIEW_TIPO_EXAMEN" Width="1.5" PointX="16.75" PointY="21.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="Model.VIEW_EXAMENES1" Width="1.5" PointX="21.75" PointY="1.25" IsExpanded="true" />
+        <AssociationConnector Association="Model.FK__ADM_CAMPA__ID_LA__367C1819" ManuallyRouted="false" />
+        <AssociationConnector Association="Model.FK__ADM_CAMPA__ID_TI__37703C52" ManuallyRouted="false" />
+        <AssociationConnector Association="Model.FK_EXAMENES_ADM_CAMPANIA" ManuallyRouted="false" />
+        <AssociationConnector Association="Model.FK__ADM_COLAB__ID_CA__7B5B524B" ManuallyRouted="false" />
+        <AssociationConnector Association="Model.FK__ADM_CAT_D__ID_PA__797309D9" ManuallyRouted="false" />
+        <AssociationConnector Association="Model.FK__ADM_CAT_M__ID_DE__7A672E12" ManuallyRouted="false" />
+        <AssociationConnector Association="Model.FK__ADM_EGRES__ID_CA__7D439ABD" ManuallyRouted="false" />
+        <AssociationConnector Association="Model.FK__PAT_EXAME__ID_CL__4AB81AF0" ManuallyRouted="false" />
+        <AssociationConnector Association="Model.FK__PAT_SOLIC__ID_CL__4AB81AF0" ManuallyRouted="false" />
+        <AssociationConnector Association="Model.FK__SEG_USUAR__ID_CL__1BC821DD" ManuallyRouted="false" />
+        <AssociationConnector Association="Model.FK__ADM_COLAB__ID_SU__7C4F7684" ManuallyRouted="false" />
+        <AssociationConnector Association="Model.FK__PAT_EXAME__ID_HO__4BAC3F29" ManuallyRouted="false" />
+        <AssociationConnector Association="Model.FK__PAT_SOLIC__ID_HO__4BAC3F29" ManuallyRouted="false" />
+        <AssociationConnector Association="Model.FK__SEG_USUAR__ID_HO__17F790F9" ManuallyRouted="false" />
+        <AssociationConnector Association="Model.FK__ADM_OTROS__ID_ME__7E37BEF6" ManuallyRouted="false" />
+        <AssociationConnector Association="Model.FK_EXAMENES_METODO_PAGO" ManuallyRouted="false" />
+        <AssociationConnector Association="Model.FK_EXAMENES_METODO_PAGO_ASEGURADORA" ManuallyRouted="false" />
+        <AssociationConnector Association="Model.FK_EXAMENES_ADM_SUCURSALES" ManuallyRouted="false" />
+        <AssociationConnector Association="Model.FK_PAT_EXAMEN_CAMBIO_PRECIO_PAT_EXAMENES" ManuallyRouted="false" />
+        <AssociationConnector Association="Model.FK_PAT_EXAMEN_ESTADOS_PAT_EXAMENES" ManuallyRouted="false" />
+        <AssociationConnector Association="Model.FK__PAT_EXAME__ID_PA__4CA06362" ManuallyRouted="false" />
+        <AssociationConnector Association="Model.FK__PAT_EXAME__ID_TI__4D94879B" ManuallyRouted="false" />
+        <AssociationConnector Association="Model.FK__PAT_SOLIC__ID_PA__4CA06362" ManuallyRouted="false" />
+        <AssociationConnector Association="Model.FK__PAT_SOLIC__ID_TI__4D94879B" ManuallyRouted="false" />
+        <AssociationConnector Association="Model.FK__PAT_TIPO___ID_TI__05D8E0BE" ManuallyRouted="false" />
+        <AssociationConnector Association="Model.FK__PAT_TIPO___ID_TI__06CD04F7" ManuallyRouted="false" />
+        <AssociationConnector Association="Model.FK_SEG_ACCE_FK_SEG_AC_SEG_MODU" ManuallyRouted="false" />
+        <AssociationConnector Association="Model.FK_SEG_ACCE_FK_SEG_AC_SEG_ROL" ManuallyRouted="false" />
+        <AssociationConnector Association="Model.FK_SEG_ACCESO_USUARIO_SEG_OPCION" ManuallyRouted="false" />
+        <AssociationConnector Association="Model.FK_SEG_OPCI_FK_SEG_OP_SEG_MODU" ManuallyRouted="false" />
+        <AssociationConnector Association="Model.FK_SEG_ROL_PERMISO_SEG_PERMISO" ManuallyRouted="false" />
+        <AssociationConnector Association="Model.FK_SEG_ROL__FK_SEG_RO_SEG_ROL" ManuallyRouted="false" />
+        <AssociationConnector Association="Model.FK_SEG_ROL_PERMISO_SEG_ROL" ManuallyRouted="false" />
+        <AssociationConnector Association="Model.FK__SEG_USUAR__ID_US__17036CC0" ManuallyRouted="false" />
+        <AssociationConnector Association="Model.FK__SEG_USUAR__ID_US__1AD3FDA4" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

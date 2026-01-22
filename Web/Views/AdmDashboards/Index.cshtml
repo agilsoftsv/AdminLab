@@ -1,0 +1,1037 @@
+﻿
+@using Blo
+@using Model
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<script src="~/Content/plugins/chartjs/Chart.bundle.min.js"></script>
+
+<!-- Content Header (Page header) -->
+<section class="content-header">
+    <h1>
+        DASHBOARDS
+        <small>ADMINISTRACION</small>
+    </h1>
+</section>
+
+    <!-- Main content -->
+    <section class="content">
+    <div class="row">
+        <div class="col-md-6">
+            <!-- AREA CHART -->
+            <div class="box box-primary">
+                <div class="box-header with-border">
+                    <h3 class="box-title">COMPARATIVO VENTA MENSUAL</h3>
+                    <div class="box-tools pull-right">
+                        <button type="button" class="btn btn-box-tool" data-widget="collapse">
+                            <i class="fa fa-minus"></i>
+                        </button>
+                        <button type="button" class="btn btn-box-tool" data-widget="remove"><i class="fa fa-times"></i></button>
+                    </div>
+                </div>
+                <div class="box-body">
+                    <div>
+                        @*<button class="btn-box-tool" onclick="downloadArea();">Descargar</button>*@
+                        <canvas id="areaChart" style="height:250px"></canvas>
+
+
+                    </div>
+                </div>
+                <!-- /.box-body -->
+            </div>
+            <!-- /.box -->
+        </div>
+        <div class="col-md-6">
+            <!-- LINE CHART -->
+            <div class="box box-info">
+                <div class="box-header with-border">
+                    <h3 class="box-title">COMPARATIVO VENTA PERIODO ANUAL</h3>
+                    <div class="box-tools pull-right">
+                        <button type="button" class="btn btn-box-tool" data-widget="collapse">
+                            <i class="fa fa-minus"></i>
+                        </button>
+                        <button type="button" class="btn btn-box-tool" data-widget="remove"><i class="fa fa-times"></i></button>
+                    </div>
+                </div>
+                <div class="box-body">
+                    <div>
+                        @*<button class="btn-box-tool" onclick="downloadLinea();">Descargar</button>*@
+                        <canvas id="lineChart" style="height:250px"></canvas>
+                    </div>
+                </div>
+                <!-- /.box-body -->
+            </div>
+        </div>
+    </div>    
+        <div class="row">
+            <div class="col-md-12">
+                <div class="box box-success">
+                    <div class="box-header with-border">
+                        <h3 class="box-title">VENTAS DEL AÑO</h3>
+                        <div class="box-tools pull-right">
+                            <button type="button" class="btn btn-box-tool" data-widget="collapse">
+                                <i class="fa fa-minus"></i>
+                            </button>
+                            <button type="button" class="btn btn-box-tool" data-widget="remove"><i class="fa fa-times"></i></button>
+                        </div>
+                    </div>
+                    <div class="box-body">
+                        @*<button class="btn-box-tool" onclick="downloadPie();">Descargar</button>*@
+                        <canvas id="barChart2" style="width:250px; height:250px"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    <div class="row">
+        <div class="col-md-12">
+            <!-- AREA CHART -->
+            <div class="box box-primary">
+                <div class="box-header with-border">
+                    <h3 class="box-title">TOP PENDIENTES DE PAGO</h3>
+                    <div class="box-tools pull-right">
+                        <button type="button" class="btn btn-box-tool" data-widget="collapse">
+                            <i class="fa fa-minus"></i>
+                        </button>
+                        <button type="button" class="btn btn-box-tool" data-widget="remove"><i class="fa fa-times"></i></button>
+                    </div>
+                </div>
+                <div class="box-body">
+                    <div>
+                        @*<button class="btn-box-tool" onclick="downloadPareto();">Descargar</button>*@
+                        <canvas id="barChart" style="height:250px"></canvas>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+        <div class="row">
+            <!-- DONUT CHART -->
+            <div class="col-md-12">
+                <div class="box box-danger">
+                    <div class="box-header with-border">
+                        <h3 class="box-title">TOP 5 CLIENTES (Mes Actual)</h3>
+                        <div class="box-tools pull-right">
+                            <button type="button" class="btn btn-box-tool" data-widget="collapse">
+                                <i class="fa fa-minus"></i>
+                            </button>
+                            <button type="button" class="btn btn-box-tool" data-widget="remove"><i class="fa fa-times"></i></button>
+                        </div>
+                    </div>
+                    <div class="box-body">
+                        @*<button class="btn-box-tool" onclick="downloadPie();">Descargar</button>*@
+                        <canvas id="ChartTop5" style="height:250px"></canvas>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="row">
+            <!-- DONUT CHART -->
+            <div class="col-md-6">
+                <div class="box box-danger">
+                    <div class="box-header with-border">
+                        <h3 class="box-title">ESTADO ESTUDIOS (Año Actual)</h3>
+                        <div class="box-tools pull-right">
+                            <button type="button" class="btn btn-box-tool" data-widget="collapse">
+                                <i class="fa fa-minus"></i>
+                            </button>
+                            <button type="button" class="btn btn-box-tool" data-widget="remove"><i class="fa fa-times"></i></button>
+                        </div>
+                    </div>
+                    <div class="box-body">
+                        @*<button class="btn-box-tool" onclick="downloadPie();">Descargar</button>*@
+                        <canvas id="pieChart" style="height:250px"></canvas>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <!-- BAR CHART -->
+                <div class="box box-success">
+                    <div class="box-header with-border">
+                        <h3 class="box-title"> ESTADO PAGO ESTUDIOS (Año Actual)</h3>
+                        <div class="box-tools pull-right">
+                            <button type="button" class="btn btn-box-tool" data-widget="collapse">
+                                <i class="fa fa-minus"></i>
+                            </button>
+                            <button type="button" class="btn btn-box-tool" data-widget="remove"><i class="fa fa-times"></i></button>
+                        </div>
+                    </div>
+                    <div class="box-body">
+                        @*<button class="btn-box-tool" onclick="downloadBar();">Descargar</button>*@
+                        <div>
+                            <canvas id="pieChart2" style="height:250px"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="row">
+            <!-- DONUT CHART -->
+            <div class="col-md-6">
+                <div class="box box-danger">
+                    <div class="box-header with-border">
+                        <h3 class="box-title">ESTUDIOS POR GENERO</h3>
+                        <div class="box-tools pull-right">
+                            <button type="button" class="btn btn-box-tool" data-widget="collapse">
+                                <i class="fa fa-minus"></i>
+                            </button>
+                            <button type="button" class="btn btn-box-tool" data-widget="remove"><i class="fa fa-times"></i></button>
+                        </div>
+                    </div>
+                    <div class="box-body">
+                        @*<button class="btn-box-tool" onclick="downloadPie();">Descargar</button>*@
+                        <canvas id="pieChartGenero" style="height:250px"></canvas>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <!-- BAR CHART -->
+                <div class="box box-success">
+                    <div class="box-header with-border">
+                        <h3 class="box-title"> ESTUDIOS POR EDAD </h3>
+                        <div class="box-tools pull-right">
+                            <button type="button" class="btn btn-box-tool" data-widget="collapse">
+                                <i class="fa fa-minus"></i>
+                            </button>
+                            <button type="button" class="btn btn-box-tool" data-widget="remove"><i class="fa fa-times"></i></button>
+                        </div>
+                    </div>
+                    <div class="box-body">
+                        @*<button class="btn-box-tool" onclick="downloadBar();">Descargar</button>*@
+                        <div>
+                            <canvas id="pieChartEdad" style="height:250px"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    
+
+    <script type="text/javascript">
+
+            /*
+            BARRA PARETO
+             */
+            jQuery.ajax({
+                url: '@Url.Action("DashParetoPagosPendientes", "AdmDashboards")',
+                type: "GET",
+                dataType: "json",
+                contentType: "application/json; charset=utf-8",
+                success: function (data) {
+                    var arrayNombre = [];
+                    var arrayExamenes = [];
+                    var arrayPendiente = [];
+                    var arrayEqv = [];
+
+                    for (var i = 0; i < data.length; i++) {
+
+                        arrayNombre.push(data[i].nombre)
+                        arrayExamenes.push(data[i].examenes)
+                        arrayPendiente.push(data[i].pendientes)
+                        arrayEqv.push(data[i].eqv)
+                    }
+
+
+                    var data = {
+                        labels: arrayNombre,
+                        datasets: [{
+                            type: "line",
+                            label: "Acumulado",
+                            borderColor: "#BA1E14",
+                            backgroundColor: "#BA1E14",
+                            pointBorderWidth: 5,
+                            fill: false,
+                            data: arrayEqv,
+                            yAxisID: 'y-axis-2'
+                        }, {
+                            type: "bar",
+                            label: "Examenes",
+                            fontSize: 5,
+                            borderColor: "#56B513",
+                            backgroundColor: "#56B513",
+                            data: arrayExamenes,
+                            yAxisID: 'y-axis-1'
+                        }, {
+                            type: "bar",
+                            label: "Monto",
+                            borderColor: "#000FAA",
+                            backgroundColor: "#000FAA",
+                            data: arrayPendiente,
+                            yAxisID: 'y-axis-1'
+                        }]
+                    };
+
+                    var options = {
+                        title: {
+                            display: true,
+                            text: "PARETO: TOP 15 PENDIENTE DE PAGO",
+                            fontSize: 12,
+                        },
+                        tooltips: {
+                            callbacks: {
+                                label: function (tooltipItem, data) {
+                                    var datasetLabel = data.datasets[tooltipItem.datasetIndex].label || '';
+
+                                    var datasetValueUSD = new Intl.NumberFormat('es-SV', {
+                                        //maximumSignificantDigits: 2,
+                                        style: 'currency',
+                                        currency: 'USD'
+                                    }).format(tooltipItem.yLabel);
+
+
+                                    var datasetValue = new Intl.NumberFormat('es-SV', {
+                                        //maximumSignificantDigits: 2
+                                    }).format(tooltipItem.yLabel);
+
+                                    if (datasetLabel == 'Examenes') {
+                                        return datasetLabel + ' : ' + datasetValue;
+                                    } else if (datasetLabel == 'Monto') {
+                                        return datasetLabel + ' : ' + datasetValueUSD;
+                                    }
+                                    else if (datasetLabel == 'Acumulado') {
+                                        return data['labels'][tooltipItem['index']] + ': ' + data['datasets'][0]['data'][tooltipItem['index']] + '%';
+                                    }
+                                }
+                            }
+                        },
+                        scales: {
+                            xAxes: [{
+                                stacked: true,
+                                scaleLabel: {
+                                    display: true,
+                                    labelString: "Clientes"
+                                }
+                            }],
+
+                            yAxes: [{
+                                type: "linear",
+                                position: "left",
+                                id: "y-axis-1",
+                                stacked: true,
+                                ticks: {
+                                    suggestedMin: 0
+                                },
+                                scaleLabel: {
+                                    display: true,
+                                    labelString: "Examenes"
+                                }
+                            }, {
+                                type: "linear",
+                                position: "right",
+                                id: "y-axis-2",
+                                ticks: {
+                                    suggestedMin: 0,
+                                    callback: function (value) {
+                                        return value + "%";
+                                    }
+                                },
+                                scaleLabel: {
+                                    display: true,
+                                    labelString: "Porcentaje"
+                                }
+                            }]
+                        }
+
+                    };
+
+                        var ctx = document.getElementById("barChart").getContext("2d");
+
+                        window.myBar = new Chart(ctx, {
+                            type: 'bar',
+                            data: data,
+                            options: options
+                        });
+
+                },
+                error: function (error) {
+                    console.log(error)
+                }
+
+            });
+
+            function downloadPareto() {
+                myBar.update({
+                    duration: 0
+                });
+                var link = document.createElement('a');
+                link.href = myBar.toBase64Image();
+                link.download = myBar.options.title.text + '.png';
+                link.click();
+                myBar.update({
+                    duration: 0
+                });
+            }
+
+
+
+            /*
+            LINEA
+             */
+            jQuery.ajax({
+                url: '@Url.Action("DashComparativoPagosDosMesAno", "AdmDashboards")',
+                type: "GET",
+                dataType: "json",
+                contentType: "application/json; charset=utf-8",
+                success: function (data) {
+                    var arrayMes = [];
+                    var arrayContador = [];
+                    var arrayValor = [];
+
+
+                    for (var i = 0; i < data.length; i++) {
+
+                        arrayMes.push(data[i].MES)
+                        arrayContador.push(data[i].CONTADOR)
+                        arrayValor.push(data[i].VALOR)
+
+                    }
+
+            var chartColors = {
+                red: 'rgb(255, 99, 132)',
+                orange: 'rgb(255, 159, 64)',
+                yellow: 'rgb(255, 205, 86)',
+                green: 'rgb(75, 192, 192)',
+                blue: 'rgb(54, 162, 235)',
+                purple: 'rgb(153, 102, 255)',
+                grey: 'rgb(231,233,237)'
+            };
+
+
+            var config = {
+                type: 'line',
+                data: {
+                    labels: arrayMes,
+                    datasets: [{
+                        label: "ESTUDIO",
+                        backgroundColor: chartColors.red,
+                        borderColor: chartColors.red,
+                        data: arrayContador,
+                        fill: true,
+                    }, {
+                        label: "VENTA",
+                        fill: true,
+                        backgroundColor: chartColors.blue,
+                        borderColor: chartColors.blue,
+                        data: arrayValor,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    title: {
+                        display: true,
+                        text: 'VENTA PERIODO'
+                    },
+                    tooltips: {
+                        mode: 'label',
+                        callbacks: {
+                            label: function (tooltipItem, data) {
+                                var datasetLabel = data.datasets[tooltipItem.datasetIndex].label || '';
+
+                                var datasetValueUSD = new Intl.NumberFormat('es-SV', {
+                                    //maximumSignificantDigits: 2,
+                                    style: 'currency',
+                                    currency: 'USD'
+                                }).format(tooltipItem.yLabel);
+
+
+                                var datasetValue = new Intl.NumberFormat('es-SV', {
+                                    //maximumSignificantDigits: 2
+                                }).format(tooltipItem.yLabel);
+
+                                if (datasetLabel == 'ESTUDIO') {
+                                    return datasetLabel + ' : ' + datasetValue;
+                                } else if (datasetLabel == 'VENTA') {
+                                    return datasetLabel + ' : ' + datasetValueUSD;
+                                }
+                            }
+                        }
+                    },
+                    hover: {
+                        mode: 'nearest',
+                        intersect: true
+                    },
+                    scales: {
+                        xAxes: [{
+                            display: true,
+                            scaleLabel: {
+                                display: true,
+                                labelString: 'Mes'
+                            }
+                        }],
+                        yAxes: [{
+                            display: true,
+                            scaleLabel: {
+                                display: true,
+                                labelString: 'Estudios'
+                            }
+                        }]
+                    }
+                }
+            };
+
+
+                var ctxLine = document.getElementById("lineChart").getContext("2d");
+                window.myLine = new Chart(ctxLine, config);
+
+            },
+            error: function (error) {
+                console.log(error)
+            }
+
+        });
+
+
+            function downloadLinea() {
+                myLine.update({
+                    duration: 0
+                });
+                var link = document.createElement('a');
+                link.href = myLine.toBase64Image();
+                link.download = myLine.options.title.text + '.png';
+                link.click();
+                myLine.update({
+                    duration: 0
+                });
+            }
+
+
+            /*
+            AREA
+             */
+
+              jQuery.ajax({
+                            url: '@Url.Action("DashComparativoMes", "AdmDashboards")',
+                            type: "GET",
+                            dataType: "json",
+                            contentType: "application/json; charset=utf-8",
+                            success: function (data) {
+                                var arrayMes = [];
+                                var arrayContador = [];
+                                var arrayValor = [];
+
+
+                                for (var i = 0; i < data.length; i++) {
+
+                                    arrayMes.push(data[i].MES)
+                                    arrayContador.push(data[i].CONTADOR)
+                                    arrayValor.push(data[i].VENTA)
+
+                                }
+
+            var ctxareaChart = document.getElementById("areaChart").getContext('2d');
+            var myChartareaChart = new Chart(ctxareaChart, {
+                type: 'line',
+                data: {
+                    labels: arrayMes,
+                    datasets: [{
+                        label: 'Estudios', // Name the series
+                        data: arrayContador, // Specify the data values array
+                        fill: true,
+                        borderColor: '#2196f3', // Add custom color border (Line)
+                        backgroundColor: '#2196f3', // Add custom color background (Points and Fill)
+                        borderWidth: 1 // Specify bar border width
+                    },
+                    {
+                        label: 'Ventas', // Name the series
+                        data: arrayValor, // Specify the data values array
+                        fill: true,
+                        borderColor: '#4CAF50', // Add custom color border (Line)
+                        backgroundColor: '#4CAF50', // Add custom color background (Points and Fill)
+                        borderWidth: 1 // Specify bar border width
+                    }]
+                },
+                options: {
+                    responsive: true, // Instruct chart js to respond nicely.
+                    maintainAspectRatio: false, // Add to prevent default behaviour of full-width/height
+                    title: {
+                        display: true,
+                        text: 'COMPARATIVO VENTA MES ACTUAL MES ANTERIOR'
+                    },
+                    tooltips: {
+                        mode: 'label',
+                        callbacks: {
+                            label: function (tooltipItem, data) {
+                                var datasetLabel = data.datasets[tooltipItem.datasetIndex].label || '';
+
+                                var datasetValueUSD = new Intl.NumberFormat('es-SV', {
+                                    //maximumSignificantDigits: 2,
+                                    style: 'currency',
+                                    currency: 'USD'
+                                }).format(tooltipItem.yLabel);
+
+
+                                var datasetValue = new Intl.NumberFormat('es-SV', {
+                                    //maximumSignificantDigits: 2
+                                }).format(tooltipItem.yLabel);
+
+                                if (datasetLabel == 'Estudios') {
+                                    return datasetLabel + ' : ' + datasetValue;
+                                } else if (datasetLabel == 'Ventas') {
+                                    return datasetLabel + ' : ' + datasetValueUSD;
+                                }
+                            }
+                        }
+                    },
+                }
+            });
+
+                },
+                error: function (error) {
+                    console.log(error)
+                }
+
+        });
+
+
+
+            /*
+            DONUT
+             */
+               jQuery.ajax({
+                            url: '@Url.Action("DashEstados", "AdmDashboards")',
+                type: "GET",
+                dataType: "json",
+                contentType: "application/json; charset=utf-8",
+                success: function (data) {
+                    var arrayTipo=[];
+                    var arrayCantidad=[];
+
+                    for (var i = 0; i < data.length; i++) {
+                        arrayTipo.push(data[i].ESTADO)
+                        arrayCantidad.push(data[i].CANTIDAD)
+                    }
+
+                    var ctxDonut = document.getElementById("pieChart");
+                    var myChart = new Chart(ctxDonut, {
+                        type: 'pie',
+                        data: {
+                            labels: arrayTipo,
+                            datasets: [{
+                                data: arrayCantidad,
+                                backgroundColor: ["red", "yellow", "pink", "cyan", "blue", "orange", "brown", "green", "grey", "purple", "lawngreen", "lightGray","granate"],
+                            }]
+                        },
+                        options: {
+                            //cutoutPercentage: 40,
+                            responsive: true,
+                            title: {
+                                display: false,
+                                text: "DONUT",
+                                fontSize: 20,
+                            },
+                            legend: {
+                            position: 'bottom',
+                            fontSize: 12,
+                            align:'center',
+                            },
+                        }
+                    });
+
+                },
+                error: function (error) {
+                    console.log(error)
+                }
+
+            });
+
+        jQuery.ajax({
+                            url: '@Url.Action("DashEstadoPagos", "AdmDashboards")',
+                type: "GET",
+                dataType: "json",
+                contentType: "application/json; charset=utf-8",
+                success: function (data) {
+                    var arrayTipo=[];
+                    var arrayCantidad=[];
+
+                    for (var i = 0; i < data.length; i++) {
+                        arrayTipo.push(data[i].ESTADO)
+                        arrayCantidad.push(data[i].CANTIDAD)
+                    }
+
+                    var ctxDonut = document.getElementById("pieChart2");
+                    var myChart = new Chart(ctxDonut, {
+                        type: 'pie',
+                        data: {
+                            labels: arrayTipo,
+                            datasets: [{
+                                data: arrayCantidad,
+                                backgroundColor: [ "green", "lawngreen", "lightGray","granate"],
+                            }]
+                        },
+                        options: {
+                            //cutoutPercentage: 40,
+                            responsive: true,
+                            title: {
+                                display: false,
+                                text: "DONUT",
+                                fontSize: 20,
+                            },
+                            legend: {
+                            position: 'bottom',
+                            fontSize: 12,
+                            align:'center',
+                            },
+                        }
+                    });
+
+                },
+                error: function (error) {
+                    console.log(error)
+                }
+
+            });
+
+            //function downloadPie() {
+            //    myChart.update({
+            //        duration: 0
+            //    });
+            //    var link = document.createElement('a');
+            //    link.href = myChart.toBase64Image();
+            //    link.download = myChart.options.title.text + '.png';
+            //    link.click();
+            //    myChart.update({
+            //        duration: 0
+            //    });
+            //}
+
+
+
+
+
+              function downloadArea() {
+                  myChartareaChart.update({
+                      duration: 0
+                  });
+                  var link = document.createElement('a');
+                  link.href = myChartareaChart.toBase64Image();
+                  link.download = myChartareaChart.options.title.text + '.png';
+                  link.click();
+                  myChartareaChart.update({
+                      duration: 0
+                  });
+              }
+
+
+        /////////////////////////////////////////////////////////////////////////////////////////////
+                      jQuery.ajax({
+                            url: '@Url.Action("DashVenta", "AdmDashboards")',
+                            type: "GET",
+                            dataType: "json",
+                            contentType: "application/json; charset=utf-8",
+                            success: function (data) {
+                                var arrayMes = [];
+                                var arrayContador = [];
+                                var arrayValor = [];
+
+                                for (var i = 0; i < data.length; i++) {
+
+                                    arrayMes.push(data[i].MES)
+                                    arrayContador.push(data[i].CONTADOR)
+                                    arrayValor.push(data[i].VENTA)
+
+                                }
+
+                                var ctxbarChart2 = document.getElementById('barChart2').getContext('2d');
+                                var myctxbarChart2 = new Chart(ctxbarChart2, {
+                                    type: 'bar',
+                                    data: {
+                                        labels: arrayMes,
+                                        datasets: [{
+                                            data: arrayContador,
+                                            label: "Estudios",
+                                            borderColor: "#3e95cd",
+                                            backgroundColor: "rgb(62,149,205)",
+                                            borderWidth: 2,
+                                            type: 'line'
+                                        }, {
+                                            data: arrayValor,
+                                            label: "Ventas",
+                                            borderColor: "#3cba9f",
+                                            backgroundColor: "#3cba9f",
+                                            borderWidth: 2
+                                        }
+                                        ]
+                                    },
+                                    options: {
+                                        responsive: true, // Instruct chart js to respond nicely.
+                                        maintainAspectRatio: false, // Add to prevent default behaviour of full-width/height
+                                        title: {
+                                            display: true,
+                                            text: 'CONSOLIDADO DE VENTAS'
+                                        },
+                                        tooltips: {
+                                            mode: 'label',
+                                            callbacks: {
+                                                label: function (tooltipItem, data) {
+                                                    var datasetLabel = data.datasets[tooltipItem.datasetIndex].label || '';
+
+                                                    var datasetValueUSD = new Intl.NumberFormat('es-SV', {
+                                                        //maximumSignificantDigits: 2,
+                                                        style: 'currency',
+                                                        currency: 'USD'
+                                                    }).format(tooltipItem.yLabel);
+
+
+                                                    var datasetValue = new Intl.NumberFormat('es-SV', {
+                                                        //maximumSignificantDigits: 2
+                                                    }).format(tooltipItem.yLabel);
+
+                                                    if (datasetLabel == 'Estudios') {
+                                                        return datasetLabel + ' : ' + datasetValue;
+                                                    } else if (datasetLabel == 'Ventas') {
+                                                        return datasetLabel + ' : ' + datasetValueUSD;
+                                                    }
+                                                }
+                                            }
+                                        },
+                                    }
+                                });
+
+                            },
+                            error: function (error) {
+                                console.log(error)
+                            }
+
+              });
+        //////////////////////////////////////////////////////////////////////////////////////////////
+        jQuery.ajax({
+                            url: '@Url.Action("DashPacienteGenero", "AdmDashboards")',
+                type: "GET",
+                dataType: "json",
+                contentType: "application/json; charset=utf-8",
+                success: function (data) {
+                    var arrayTipo=[];
+                    var arrayCantidad=[];
+
+                    for (var i = 0; i < data.length; i++) {
+                        arrayTipo.push(data[i].GENERO)
+                        arrayCantidad.push(data[i].CANTIDAD)
+                    }
+
+                    var ctxDonutGenero = document.getElementById("pieChartGenero");
+                    var myChartGenero = new Chart(ctxDonutGenero, {
+                        type: 'doughnut',
+                        data: {
+                            labels: arrayTipo,
+                            datasets: [{
+                                data: arrayCantidad,
+                                backgroundColor: ["pink", "cyan", "blue", "orange", "brown", "green", "grey", "purple", "lawngreen", "lightGray","granate"],
+                            }]
+                        },
+                        options: {
+                            //cutoutPercentage: 40,
+                            responsive: true,
+                            title: {
+                                display: false,
+                                text: "DONUT",
+                                fontSize: 20,
+                            },
+                            legend: {
+                            position: 'bottom',
+                            fontSize: 12,
+                            align:'center',
+                            },
+                        }
+                    });
+
+                },
+                error: function (error) {
+                    console.log(error)
+                }
+
+                      });
+        /////////////////////////////////////////////////////////////////////
+
+        jQuery.ajax({
+                            url: '@Url.Action("DashPacienteEdad", "AdmDashboards")',
+                type: "GET",
+                dataType: "json",
+                contentType: "application/json; charset=utf-8",
+                success: function (data) {
+                    var arrayTipo=[];
+                    var arrayCantidad = [];
+                    var arrayRango = [];
+
+                    for (var i = 0; i < data.length; i++) {
+                        arrayTipo.push(data[i].EDAD)
+                        arrayCantidad.push(data[i].CANTIDAD)
+                        arrayRango.push(data[i].RANGO)
+                    }
+
+                    var ctxDonutGenero = document.getElementById("pieChartEdad");
+                    var myChartGenero = new Chart(ctxDonutGenero, {
+                        type: 'doughnut',
+                        data: {
+                            labels: arrayRango,
+                            datasets: [{
+                                data: arrayCantidad,
+                                backgroundColor: ["pink", "cyan", "blue", "orange", "brown", "green", "grey", "purple", "lawngreen", "lightGray","granate"],
+                            }]
+                        },
+                        options: {
+                            //cutoutPercentage: 40,
+                            responsive: true,
+                            title: {
+                                display: false,
+                                text: "DONUT",
+                                fontSize: 20,
+                            },
+                            legend: {
+                            position: 'bottom',
+                            fontSize: 12,
+                            align:'center',
+                            },
+                        }
+                    });
+
+                },
+                error: function (error) {
+                    console.log(error)
+                }
+
+            });
+        /////////////////////////////////////////////////////////
+            jQuery.ajax({
+                url: '@Url.Action("DashTopClienteMes", "AdmDashboards")',
+                type: "GET",
+                dataType: "json",
+                contentType: "application/json; charset=utf-8",
+                success: function (data) {
+                    var arrayCliente = [];
+                    var arrayMes = [];
+                    var arrayContador = [];
+                    var arrayVenta = [];
+
+                    for (var i = 0; i < data.length; i++) {
+
+                        arrayCliente.push(data[i].CLIENTE)
+                        arrayMes.push(data[i].MES)
+                        arrayContador.push(data[i].CONTADOR)
+                        arrayVenta.push(data[i].VENTA)
+                    }
+
+
+                    var data = {
+                        labels: arrayCliente,
+                        datasets: [{
+                            type: "line",
+                            label: "Venta",
+                            borderColor: "green",
+                            backgroundColor: "lawngreen",
+                            pointBorderWidth: 5,
+                            fill: false,
+                            data: arrayVenta,
+                            yAxisID: 'y-axis-2'
+                        }, {
+                            type: "bar",
+                            label: "Estudio",
+                            fontSize: 5,
+                            borderColor: "blue",
+                            backgroundColor: "orange",
+                            data: arrayContador,
+                            yAxisID: 'y-axis-1'
+                        }]
+                    };
+
+                    var options = {
+                        title: {
+                            display: true,
+                            text: "TOP 5 CLIENTE",
+                            fontSize: 12,
+                        },
+                        tooltips: {
+                            callbacks: {
+                                label: function (tooltipItem, data) {
+                                    var datasetLabel = data.datasets[tooltipItem.datasetIndex].label || '';
+
+                                    var datasetValueUSD = new Intl.NumberFormat('es-SV', {
+                                        //maximumSignificantDigits: 2,
+                                        style: 'currency',
+                                        currency: 'USD'
+                                    }).format(tooltipItem.yLabel);
+
+
+                                    var datasetValue = new Intl.NumberFormat('es-SV', {
+                                        //maximumSignificantDigits: 2
+                                    }).format(tooltipItem.yLabel);
+
+                                    if (datasetLabel == 'Estudio') {
+                                        return datasetLabel + ' : ' + datasetValue;
+                                    } else if (datasetLabel == 'Venta') {
+                                        return datasetLabel + ' : ' + datasetValueUSD;
+                                    }
+                                    else if (datasetLabel == 'MES') {
+                                        return data['labels'][tooltipItem['index']] + ': ' + data['datasets'][0]['data'][tooltipItem['index']] + '$%';
+                                    }
+                                }
+                            }
+                        },
+                        scales: {
+                            //xAxes: [{
+                            //    stacked: true,
+                            //    scaleLabel: {
+                            //        display: true,
+                            //        labelString: "Clientes"
+                            //    }
+                            //}],
+
+                            yAxes: [{
+                                type: "linear",
+                                position: "left",
+                                id: "y-axis-1",
+                                stacked: true,
+                                ticks: {
+                                    suggestedMin: 0
+                                },
+                                scaleLabel: {
+                                    display: true,
+                                    labelString: "Estudios"
+                                }
+                            }, {
+                                type: "linear",
+                                position: "right",
+                                id: "y-axis-2",
+                                ticks: {
+                                    suggestedMin: 0,
+                                    callback: function (value) {
+                                        return value + "$";
+                                    }
+                                },
+                                scaleLabel: {
+                                    display: true,
+                                    labelString: "Venta"
+                                }
+                            }]
+                        }
+
+                    };
+
+                    var ctx = document.getElementById("ChartTop5").getContext("2d");
+
+                        window.myBar = new Chart(ctx, {
+                            type: 'bar',
+                            data: data,
+                            options: options
+                        });
+
+                },
+                error: function (error) {
+                    console.log(error)
+                }
+
+            });
+
+
+    </script>
+
+
+
+</section>
+    <!-- /.content -->

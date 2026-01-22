@@ -1,0 +1,363 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\jos_a\\Source\\Repos\\ORGANIZACION\\LabPatologico\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{191F6C3F-BED2-41BB-845C-46F6C6C64A11}|Web\\Web.csproj|c:\\users\\jos_a\\source\\repos\\organizacion\\labpatologico\\web\\web.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{191F6C3F-BED2-41BB-845C-46F6C6C64A11}|Web\\Web.csproj|solutionrelative:web\\web.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{191F6C3F-BED2-41BB-845C-46F6C6C64A11}|Web\\Web.csproj|c:\\users\\jos_a\\source\\repos\\organizacion\\labpatologico\\web\\controllers\\administracion\\admfinanzascontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{191F6C3F-BED2-41BB-845C-46F6C6C64A11}|Web\\Web.csproj|solutionrelative:web\\controllers\\administracion\\admfinanzascontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{191F6C3F-BED2-41BB-845C-46F6C6C64A11}|Web\\Web.csproj|C:\\Users\\jos_a\\Source\\Repos\\ORGANIZACION\\LabPatologico\\web\\views\\admfinanzas\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{191F6C3F-BED2-41BB-845C-46F6C6C64A11}|Web\\Web.csproj|solutionrelative:web\\views\\admfinanzas\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6028A82E-1BB3-4B47-BD36-1451CA7B82A0}|Dao\\Dao.csproj|C:\\Users\\jos_a\\Source\\Repos\\ORGANIZACION\\LabPatologico\\dao\\genericdao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6028A82E-1BB3-4B47-BD36-1451CA7B82A0}|Dao\\Dao.csproj|solutionrelative:dao\\genericdao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E3FC32EC-90C0-4B50-B495-BD527A270D5A}|Blo\\Blo.csproj|C:\\Users\\jos_a\\Source\\Repos\\ORGANIZACION\\LabPatologico\\blo\\laboratorio\\examenesimagenesblo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E3FC32EC-90C0-4B50-B495-BD527A270D5A}|Blo\\Blo.csproj|solutionrelative:blo\\laboratorio\\examenesimagenesblo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E3FC32EC-90C0-4B50-B495-BD527A270D5A}|Blo\\Blo.csproj|C:\\Users\\jos_a\\Source\\Repos\\ORGANIZACION\\LabPatologico\\blo\\laboratorio\\imagemigrationservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E3FC32EC-90C0-4B50-B495-BD527A270D5A}|Blo\\Blo.csproj|solutionrelative:blo\\laboratorio\\imagemigrationservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1BADD5E5-D037-444B-8877-D7BB4353AEC5}|ConsolaMigradora\\ConsolaMigradora.csproj|C:\\Users\\jos_a\\Source\\Repos\\ORGANIZACION\\LabPatologico\\consolamigradora\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1BADD5E5-D037-444B-8877-D7BB4353AEC5}|ConsolaMigradora\\ConsolaMigradora.csproj|solutionrelative:consolamigradora\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{87753F29-AA61-47D7-8E4F-844405D35932}|Model\\Model.csproj|C:\\Users\\jos_a\\Source\\Repos\\ORGANIZACION\\LabPatologico\\model\\laboratorio\\pat_examenes_imagenes.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{87753F29-AA61-47D7-8E4F-844405D35932}|Model\\Model.csproj|solutionrelative:model\\laboratorio\\pat_examenes_imagenes.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{87753F29-AA61-47D7-8E4F-844405D35932}|Model\\Model.csproj|C:\\Users\\jos_a\\Source\\Repos\\ORGANIZACION\\LabPatologico\\model\\laboratorio\\imagenpendientedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{87753F29-AA61-47D7-8E4F-844405D35932}|Model\\Model.csproj|solutionrelative:model\\laboratorio\\imagenpendientedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{87753F29-AA61-47D7-8E4F-844405D35932}|Model\\Model.csproj|C:\\Users\\jos_a\\Source\\Repos\\ORGANIZACION\\LabPatologico\\model\\baseentity.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{87753F29-AA61-47D7-8E4F-844405D35932}|Model\\Model.csproj|solutionrelative:model\\baseentity.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6028A82E-1BB3-4B47-BD36-1451CA7B82A0}|Dao\\Dao.csproj|C:\\Users\\jos_a\\Source\\Repos\\ORGANIZACION\\LabPatologico\\dao\\igenericdao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6028A82E-1BB3-4B47-BD36-1451CA7B82A0}|Dao\\Dao.csproj|solutionrelative:dao\\igenericdao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E3FC32EC-90C0-4B50-B495-BD527A270D5A}|Blo\\Blo.csproj|C:\\Users\\jos_a\\Source\\Repos\\ORGANIZACION\\LabPatologico\\blo\\genericblo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E3FC32EC-90C0-4B50-B495-BD527A270D5A}|Blo\\Blo.csproj|solutionrelative:blo\\genericblo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E3FC32EC-90C0-4B50-B495-BD527A270D5A}|Blo\\Blo.csproj|C:\\Users\\jos_a\\Source\\Repos\\ORGANIZACION\\LabPatologico\\blo\\igenericblo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E3FC32EC-90C0-4B50-B495-BD527A270D5A}|Blo\\Blo.csproj|solutionrelative:blo\\igenericblo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E3FC32EC-90C0-4B50-B495-BD527A270D5A}|Blo\\Blo.csproj|C:\\Users\\jos_a\\Source\\Repos\\ORGANIZACION\\LabPatologico\\blo\\seguridad\\rolblo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E3FC32EC-90C0-4B50-B495-BD527A270D5A}|Blo\\Blo.csproj|solutionrelative:blo\\seguridad\\rolblo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6028A82E-1BB3-4B47-BD36-1451CA7B82A0}|Dao\\Dao.csproj|C:\\Users\\jos_a\\Source\\Repos\\ORGANIZACION\\LabPatologico\\dao\\laboratorio\\examenesimagenesdao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6028A82E-1BB3-4B47-BD36-1451CA7B82A0}|Dao\\Dao.csproj|solutionrelative:dao\\laboratorio\\examenesimagenesdao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6028A82E-1BB3-4B47-BD36-1451CA7B82A0}|Dao\\Dao.csproj|C:\\Users\\jos_a\\Source\\Repos\\ORGANIZACION\\LabPatologico\\dao\\laboratorio\\iexamenesimagenesdao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6028A82E-1BB3-4B47-BD36-1451CA7B82A0}|Dao\\Dao.csproj|solutionrelative:dao\\laboratorio\\iexamenesimagenesdao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E3FC32EC-90C0-4B50-B495-BD527A270D5A}|Blo\\Blo.csproj|C:\\Users\\jos_a\\Source\\Repos\\ORGANIZACION\\LabPatologico\\blo\\laboratorio\\iexamenesimagenesblo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E3FC32EC-90C0-4B50-B495-BD527A270D5A}|Blo\\Blo.csproj|solutionrelative:blo\\laboratorio\\iexamenesimagenesblo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E3FC32EC-90C0-4B50-B495-BD527A270D5A}|Blo\\Blo.csproj|C:\\Users\\jos_a\\Source\\Repos\\ORGANIZACION\\LabPatologico\\blo\\ninjectblo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E3FC32EC-90C0-4B50-B495-BD527A270D5A}|Blo\\Blo.csproj|solutionrelative:blo\\ninjectblo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 20,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "ExamenesImagenesDao.cs",
+              "DocumentMoniker": "C:\\Users\\jos_a\\Source\\Repos\\ORGANIZACION\\LabPatologico\\Dao\\Laboratorio\\ExamenesImagenesDao.cs",
+              "RelativeDocumentMoniker": "Dao\\Laboratorio\\ExamenesImagenesDao.cs",
+              "ToolTip": "C:\\Users\\jos_a\\Source\\Repos\\ORGANIZACION\\LabPatologico\\Dao\\Laboratorio\\ExamenesImagenesDao.cs",
+              "RelativeToolTip": "Dao\\Laboratorio\\ExamenesImagenesDao.cs",
+              "ViewState": "AQIAAA4AAAAAAAAAAAAAwBEAAABNAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-11T05:43:13.584Z",
+              "IsPinned": true
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "IExamenesImagenesDao.cs",
+              "DocumentMoniker": "C:\\Users\\jos_a\\Source\\Repos\\ORGANIZACION\\LabPatologico\\Dao\\Laboratorio\\IExamenesImagenesDao.cs",
+              "RelativeDocumentMoniker": "Dao\\Laboratorio\\IExamenesImagenesDao.cs",
+              "ToolTip": "C:\\Users\\jos_a\\Source\\Repos\\ORGANIZACION\\LabPatologico\\Dao\\Laboratorio\\IExamenesImagenesDao.cs",
+              "RelativeToolTip": "Dao\\Laboratorio\\IExamenesImagenesDao.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAsAAABHAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-11T06:02:28.335Z",
+              "IsPinned": true
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "ExamenesImagenesBlo.cs",
+              "DocumentMoniker": "C:\\Users\\jos_a\\Source\\Repos\\ORGANIZACION\\LabPatologico\\Blo\\Laboratorio\\ExamenesImagenesBlo.cs",
+              "RelativeDocumentMoniker": "Blo\\Laboratorio\\ExamenesImagenesBlo.cs",
+              "ToolTip": "C:\\Users\\jos_a\\Source\\Repos\\ORGANIZACION\\LabPatologico\\Blo\\Laboratorio\\ExamenesImagenesBlo.cs",
+              "RelativeToolTip": "Blo\\Laboratorio\\ExamenesImagenesBlo.cs",
+              "ViewState": "AQIAAEoAAAAAAAAAAAAkwFEAAAAcAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-11T05:44:20.191Z",
+              "IsPinned": true,
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "IExamenesImagenesBlo.cs",
+              "DocumentMoniker": "C:\\Users\\jos_a\\Source\\Repos\\ORGANIZACION\\LabPatologico\\Blo\\Laboratorio\\IExamenesImagenesBlo.cs",
+              "RelativeDocumentMoniker": "Blo\\Laboratorio\\IExamenesImagenesBlo.cs",
+              "ToolTip": "C:\\Users\\jos_a\\Source\\Repos\\ORGANIZACION\\LabPatologico\\Blo\\Laboratorio\\IExamenesImagenesBlo.cs",
+              "RelativeToolTip": "Blo\\Laboratorio\\IExamenesImagenesBlo.cs",
+              "ViewState": "AQIAAAYAAAAAAAAAAAAAAA4AAABDAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-11T05:59:38.824Z",
+              "IsPinned": true
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "ImageMigrationService.cs",
+              "DocumentMoniker": "C:\\Users\\jos_a\\Source\\Repos\\ORGANIZACION\\LabPatologico\\Blo\\Laboratorio\\ImageMigrationService.cs",
+              "RelativeDocumentMoniker": "Blo\\Laboratorio\\ImageMigrationService.cs",
+              "ToolTip": "C:\\Users\\jos_a\\Source\\Repos\\ORGANIZACION\\LabPatologico\\Blo\\Laboratorio\\ImageMigrationService.cs",
+              "RelativeToolTip": "Blo\\Laboratorio\\ImageMigrationService.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAoAAABFAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-11T05:52:38.36Z",
+              "IsPinned": true
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "ImagenPendienteDto.cs",
+              "DocumentMoniker": "C:\\Users\\jos_a\\Source\\Repos\\ORGANIZACION\\LabPatologico\\Model\\Laboratorio\\ImagenPendienteDto.cs",
+              "RelativeDocumentMoniker": "Model\\Laboratorio\\ImagenPendienteDto.cs",
+              "ToolTip": "C:\\Users\\jos_a\\Source\\Repos\\ORGANIZACION\\LabPatologico\\Model\\Laboratorio\\ImagenPendienteDto.cs",
+              "RelativeToolTip": "Model\\Laboratorio\\ImagenPendienteDto.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAMAAAABAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-16T23:37:34.884Z",
+              "IsPinned": true
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "BaseEntity.cs",
+              "DocumentMoniker": "C:\\Users\\jos_a\\Source\\Repos\\ORGANIZACION\\LabPatologico\\Model\\BaseEntity.cs",
+              "RelativeDocumentMoniker": "Model\\BaseEntity.cs",
+              "ToolTip": "C:\\Users\\jos_a\\Source\\Repos\\ORGANIZACION\\LabPatologico\\Model\\BaseEntity.cs",
+              "RelativeToolTip": "Model\\BaseEntity.cs",
+              "ViewState": "AQIAABcAAAAAAAAAAAAAwDMAAAAJAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-16T23:23:30.024Z",
+              "IsPinned": true
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "NinjectBlo.cs",
+              "DocumentMoniker": "C:\\Users\\jos_a\\Source\\Repos\\ORGANIZACION\\LabPatologico\\Blo\\NinjectBlo.cs",
+              "RelativeDocumentMoniker": "Blo\\NinjectBlo.cs",
+              "ToolTip": "C:\\Users\\jos_a\\Source\\Repos\\ORGANIZACION\\LabPatologico\\Blo\\NinjectBlo.cs",
+              "RelativeToolTip": "Blo\\NinjectBlo.cs",
+              "ViewState": "AQIAABkAAAAAAAAAAAAAAB4AAAA9AAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-11T04:34:19.388Z",
+              "IsPinned": true
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "GenericDao.cs",
+              "DocumentMoniker": "C:\\Users\\jos_a\\Source\\Repos\\ORGANIZACION\\LabPatologico\\Dao\\GenericDao.cs",
+              "RelativeDocumentMoniker": "Dao\\GenericDao.cs",
+              "ToolTip": "C:\\Users\\jos_a\\Source\\Repos\\ORGANIZACION\\LabPatologico\\Dao\\GenericDao.cs",
+              "RelativeToolTip": "Dao\\GenericDao.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAALQCAABKAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-17T18:11:51.41Z",
+              "IsPinned": true,
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "IGenericDao.cs",
+              "DocumentMoniker": "C:\\Users\\jos_a\\Source\\Repos\\ORGANIZACION\\LabPatologico\\Dao\\IGenericDao.cs",
+              "RelativeDocumentMoniker": "Dao\\IGenericDao.cs",
+              "ToolTip": "C:\\Users\\jos_a\\Source\\Repos\\ORGANIZACION\\LabPatologico\\Dao\\IGenericDao.cs",
+              "RelativeToolTip": "Dao\\IGenericDao.cs",
+              "ViewState": "AQIAAKMAAAAAAAAAAAA8wMUAAAA7AAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-17T19:24:07.204Z",
+              "IsPinned": true
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "GenericBlo.cs",
+              "DocumentMoniker": "C:\\Users\\jos_a\\Source\\Repos\\ORGANIZACION\\LabPatologico\\Blo\\GenericBlo.cs",
+              "RelativeDocumentMoniker": "Blo\\GenericBlo.cs",
+              "ToolTip": "C:\\Users\\jos_a\\Source\\Repos\\ORGANIZACION\\LabPatologico\\Blo\\GenericBlo.cs",
+              "RelativeToolTip": "Blo\\GenericBlo.cs",
+              "ViewState": "AQIAACABAAAAAAAAAAAMwCoBAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-17T19:11:08.085Z",
+              "IsPinned": true
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "IGenericBlo.cs",
+              "DocumentMoniker": "C:\\Users\\jos_a\\Source\\Repos\\ORGANIZACION\\LabPatologico\\Blo\\IGenericBlo.cs",
+              "RelativeDocumentMoniker": "Blo\\IGenericBlo.cs",
+              "ToolTip": "C:\\Users\\jos_a\\Source\\Repos\\ORGANIZACION\\LabPatologico\\Blo\\IGenericBlo.cs",
+              "RelativeToolTip": "Blo\\IGenericBlo.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-19T20:22:05.051Z",
+              "IsPinned": true
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\jos_a\\Source\\Repos\\ORGANIZACION\\LabPatologico\\ConsolaMigradora\\Program.cs",
+              "RelativeDocumentMoniker": "ConsolaMigradora\\Program.cs",
+              "ToolTip": "C:\\Users\\jos_a\\Source\\Repos\\ORGANIZACION\\LabPatologico\\ConsolaMigradora\\Program.cs",
+              "RelativeToolTip": "ConsolaMigradora\\Program.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAUAAAAWAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-20T06:35:01.27Z",
+              "IsPinned": true
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:132:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:129:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{5e929736-0e81-4d52-a78e-546a1649faca}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:129:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:131:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:130:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Web.config",
+              "DocumentMoniker": "C:\\Users\\jos_a\\Source\\Repos\\ORGANIZACION\\LabPatologico\\Web\\Web.config",
+              "RelativeDocumentMoniker": "Web\\Web.config",
+              "ToolTip": "C:\\Users\\jos_a\\Source\\Repos\\ORGANIZACION\\LabPatologico\\Web\\Web.config",
+              "RelativeToolTip": "Web\\Web.config",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAABkAAAA7AAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000601|",
+              "WhenOpened": "2026-01-22T15:31:52.323Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\jos_a\\Source\\Repos\\ORGANIZACION\\LabPatologico\\Web\\Views\\AdmFinanzas\\Index.cshtml",
+              "RelativeDocumentMoniker": "Web\\Views\\AdmFinanzas\\Index.cshtml",
+              "ToolTip": "C:\\Users\\jos_a\\Source\\Repos\\ORGANIZACION\\LabPatologico\\Web\\Views\\AdmFinanzas\\Index.cshtml",
+              "RelativeToolTip": "Web\\Views\\AdmFinanzas\\Index.cshtml",
+              "ViewState": "AQIAAAYAAAAAAAAAAAAAABUAAAAhAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-12T23:08:36.426Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "AdmFinanzasController.cs",
+              "DocumentMoniker": "C:\\Users\\jos_a\\Source\\Repos\\ORGANIZACION\\LabPatologico\\Web\\Controllers\\Administracion\\AdmFinanzasController.cs",
+              "RelativeDocumentMoniker": "Web\\Controllers\\Administracion\\AdmFinanzasController.cs",
+              "ToolTip": "C:\\Users\\jos_a\\Source\\Repos\\ORGANIZACION\\LabPatologico\\Web\\Controllers\\Administracion\\AdmFinanzasController.cs",
+              "RelativeToolTip": "Web\\Controllers\\Administracion\\AdmFinanzasController.cs",
+              "ViewState": "AQIAABAAAAAAAAAAAAAQwBcAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-12T23:02:03.576Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "PAT_EXAMENES_IMAGENES.cs",
+              "DocumentMoniker": "C:\\Users\\jos_a\\Source\\Repos\\ORGANIZACION\\LabPatologico\\Model\\Laboratorio\\PAT_EXAMENES_IMAGENES.cs",
+              "RelativeDocumentMoniker": "Model\\Laboratorio\\PAT_EXAMENES_IMAGENES.cs",
+              "ToolTip": "C:\\Users\\jos_a\\Source\\Repos\\ORGANIZACION\\LabPatologico\\Model\\Laboratorio\\PAT_EXAMENES_IMAGENES.cs",
+              "RelativeToolTip": "Model\\Laboratorio\\PAT_EXAMENES_IMAGENES.cs",
+              "ViewState": "AQIAABcAAAAAAAAAAAAgwBwAAAAeAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-20T06:51:53.718Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "RolBlo.cs",
+              "DocumentMoniker": "C:\\Users\\jos_a\\Source\\Repos\\ORGANIZACION\\LabPatologico\\Blo\\Seguridad\\RolBlo.cs",
+              "RelativeDocumentMoniker": "Blo\\Seguridad\\RolBlo.cs",
+              "ToolTip": "C:\\Users\\jos_a\\Source\\Repos\\ORGANIZACION\\LabPatologico\\Blo\\Seguridad\\RolBlo.cs",
+              "RelativeToolTip": "Blo\\Seguridad\\RolBlo.cs",
+              "ViewState": "AQIAAB4AAAAAAAAAAAAIwC4AAAAcAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-19T17:58:49.841Z"
+            }
+          ]
+        },
+        {
+          "DockedWidth": 132,
+          "SelectedChildIndex": -1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{3fd5e0cc-709a-4f8c-94c3-7f0f8dff5bb2}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

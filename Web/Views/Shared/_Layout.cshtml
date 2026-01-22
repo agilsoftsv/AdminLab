@@ -1,0 +1,267 @@
+﻿@using Model
+@using Blo;
+
+
+   
+
+
+<!DOCTYPE html>
+<html lang="es-sv">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>SGL | CDPO</title>
+    <!-- Tell the browser to be responsive to screen width -->
+    <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
+    <link rel="shortcut icon" href="~/Content/Images/favicon.ico" type="image/x-icon" />
+
+    <!-- CSS -->
+    <link href="~/Content/plugins/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="~/Content/plugins/validation/css/formValidation.css" rel="stylesheet" />
+    <link href="~/Content/plugins/toastmessage/resources/css/jquery.toastmessage.css" rel="stylesheet" />
+    <link href="~/Content/plugins/datepicker/jquery.datetimepicker.min.css" rel="stylesheet" />
+    <link href="~/Content/plugins/select2/css/select2.min.css" rel="stylesheet" />
+    <link href="~/Content/tema/css/font-awesome.min.css" rel="stylesheet" />
+    <link href="~/Content/tema/css/adminLTE.min.css" rel="stylesheet" />
+    <link href="~/Content/tema/css/skins/skin-blue.min.css" rel="stylesheet" />
+    <link href="~/Content/tema/css/skins/skin-yellow.min.css" rel="stylesheet" />
+    <link href="~/Content/Plugins/Grid/css/grid.min.css" rel="stylesheet" />
+    <link href="~/Content/plugins/colorpicker/css/bootstrap-colorpicker.min.css" rel="stylesheet" />
+    <link href="~/Content/plugins/bootstrap-select/css/bootstrap-select.min.css" rel="stylesheet" />
+    <link href="~/Content/tema/css/Style.css" rel="stylesheet" />
+    <link href="~/Content/plugins/pace/pace.min.css" rel="stylesheet" />
+
+    <link href="~/Content/plugins/dataTables/css/jquery.dataTables.min.css" rel="stylesheet" />
+    <link href="~/Content/plugins/dataTables/css/buttons.dataTables.min.css" rel="stylesheet" />
+
+    <!-- JS -->
+    <script src="~/Content/plugins/jQuery/jQuery-2.1.4.min.js"></script>
+    <script src="~/Content/plugins/bootstrap/js/bootstrap.min.js"></script>
+    <script src="~/Content/plugins/validation/js/formValidation.js"></script>
+    <script src="~/Content/plugins/validation/js/framework/bootstrap.min.js"></script>
+
+    <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+             <script src="~/Content/html5shiv.min.js"></script>
+            <script src="~/Content/respond.min.js"></script>
+    <![endif]-->
+
+</head>
+
+<body class="skin-yellow  fixed sidebar-mini">
+
+    <div class="locked" style="display:none;z-index:15000;"></div>
+
+    <div class="wrapper">
+
+        <header class="main-header">
+
+            <!-- Logo de empresa -->
+            <div class="logo">
+                <a href="/Home" class="logo">
+                    <span class="glyphicon glyphicon-home"></span>
+                </a>
+            </div>
+
+            <nav class="navbar navbar-static-top" role="navigation">
+                <!-- Sidebar toggle button-->
+                <a href="#" class="sidebar-toggle" data-toggle="offcanvas" role="button">
+                    <span class="sr-only">Toggle navigation</span>
+                </a>
+                <div class="pull-left">
+                    <ul class="nav navbar-nav">
+                        <li class="dropdown active">
+                            <a href="#" class="dropdown-toggle" data-toggle="dropdown">SISTEMA DE LABORATORIO</a>
+                        </li>
+
+                    </ul>
+                </div>
+                    <!-- Menu de usuario -->
+                    <div class="navbar-custom-menu">
+                        <ul class="nav navbar-nav">
+
+                            <!-- Messages: style can be found in dropdown.less-->
+                            <li class="dropdown messages-menu">
+                                <a href="#" id="linkLoadNotas" class="dropdown-toggle" data-toggle="dropdown">
+                                    <i class="fa fa-comments-o"></i>
+                                    <span class="label label-warning">@Session["total"]</span>
+                                </a>
+
+                            </li>
+
+                            <!-- Usuario logeado -->
+                            <li class="dropdown user user-menu active">
+                                <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                                    <img src="~/SegPerfil/VerFoto" class="user-image" alt="Imagen Usuario">                                    
+                                    <span class="hidden-xs">@Session["MyNombre"].ToString().ToUpper()</span>
+                                    <span class="caret"></span>
+                                </a>
+                                <ul class="dropdown-menu">
+                                    <!-- Imagen de usuario -->
+                                    <li class="user-header">
+                                        <img src="~/SegPerfil/VerFoto" class="img-circle" alt="User Image">
+
+                                        <p>
+                                            @Session["MyNombre"].ToString().ToUpper()
+                                            <small>@Session["MyRol"].ToString().ToUpper()</small>
+                                        </p>
+
+                                    </li>
+                                    <!-- Opciones al Pie-->
+                                    <li class="user-footer">
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <a href="@Url.Action("Index", "SegPerfil")" class="btn btn-primary" style="width:100%">Perfil</a>
+
+                                            </div>
+                                            <div class="col-md-6">
+
+                                                <a href="@Url.Action("SignOut", "SegLogin")" class="btn btn-default btn-flat" style="width:100%">Salir</a>
+                                            </div>
+                                        </div>
+                                    </li>
+
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+</nav>
+        </header><!-- /.Encabezado -->
+
+
+        <aside class="main-sidebar"style="background:white;"><!--agregue style background -->
+            <section class="sidebar">
+                <!-- sidebar menu -->
+                <div class="center-block" style="width:60%;">
+                    <img src="~/Content/Images/logoLogin.png" class="img-responsive">
+                </div>
+                @Html.Raw(@Session["bootstrapMenu"])
+            </section>
+        </aside>
+
+        <!-- Contenido de la pagina -->
+        <div class="content-wrapper">
+            @RenderBody()
+            <br />
+        </div>
+
+        <footer class="main-footer">
+            <div class="pull-right hidden-xs">
+                <b>Version</b> 1.0
+            </div>
+            <strong>&copy; @DateTime.Now.Year <a target="_blank" href="https://agilsoft.svwhs.com/"> Agilsoft, S.A. de C.V.</a><br /></strong> Todos los derechos reservados.
+            <strong>Centro Diagnóstico de Patología Oncologica</strong>
+        </footer>
+
+    </div>
+
+    @RenderSection("scripts", required: false)
+
+
+    <script data-pace-options='
+            {
+            "restartOnRequestAfter": true,
+            "eventLag": false,
+            "ajax": { "trackMethods": ["POST"] },
+            "startOnPageLoad": true
+            }'
+            src="~/Content/plugins/pace/pace.min.js">
+    </script>
+  
+
+
+    <script src="~/Content/plugins/bootstrap/js/bootstrap-filestyle.min.js"></script>
+    <script src="~/Content/plugins/toastmessage/javascript/jquery.toastmessage.js"></script>
+    <script src="~/Content/plugins/select2/js/select2.full.min.js"></script>
+    <script src="~/Content/plugins/bootstrap/js/bootbox.min.js"></script>
+    <script src="~/Content/plugins/slimScroll/jquery.slimscroll.min.js"></script>
+    <script src="~/Content/jfunciones.js"></script>
+    <script src="~/Content/tema/js/app.min.js"></script>
+    <script src="~/Content/plugins/dataformat/date.format.js"></script>
+    <script src="~/Content/plugins/Grid/js/grid.js"></script>
+    <script src="~/Content/jquery.inputmask.bundle.js"></script>
+    <script src="~/Content/plugins/bootstrap/js/bootstrap-modal-mult.js"></script>
+    <script src="~/Content/plugins/colorpicker/js/bootstrap-colorpicker.min.js"></script>
+    <script src="~/Content/plugins/bootstrap-select/js/bootstrap-select.min.js"></script>
+    <script src="~/Content/plugins/datepicker/jquery.datetimepicker.full.min.js"></script>
+
+    <!-- JS FILTRAR COLUMNAS Y EXPORTAR-->
+    <script src="~/Content/plugins/dataTables/js/jquery.dataTables.min.js"></script>
+    <script src="~/Content/plugins/dataTables/js/dataTables.fixedHeader.min.js"></script>
+    <script src="~/Content/plugins/dataTables/js/dataTables.buttons.min.js"></script>
+    <script src="~/Content/plugins/dataTables/js/jszip.min.js"></script>
+    <script src="~/Content/plugins/dataTables/js/pdfmake.min.js"></script>
+    <script href="~/Content/plugins/dataTables/js/pdfmake.min.js.map"></script>
+    <script src="~/Content/plugins/dataTables/js/vfs_fonts.js"></script>
+    <script src="~/Content/plugins/dataTables/js/buttons.html5.min.js"></script>
+
+</body>
+
+</html>
+@*
+    //=====================================================================================================================
+    //CONTENEDORES PARA LA CARGA DE VISTAS PARCIALES
+    //=====================================================================================================================
+*@
+
+<div id="VerNotas"></div>
+<script type="text/javascript">
+        $(document).ready(function () {
+
+            //=============================================
+            //IMPLEMENTACION DE LLAMADA A VISTAS PARCIALES
+            //=============================================
+
+            $("#linkLoadNotas").on("click", load_Notas);
+
+
+            setInterval(function () {
+                Pace.ignore(function () {
+                    $.ajax({
+                        url: "../Home/LoadSesion",
+                        type: "POST",
+                        dataType: "json",
+                        success: function (data, textStatus, jqXHR) {
+
+                        }
+                    });
+                });
+            }, 1000 * 60);
+    });
+
+
+            function load_Notas() {
+                $.ajax({
+                    url: '@Url.Action("_LoadNotas", "LabNotificacion")',
+                    type: "POST",
+                    cache: false,
+                    success: function (data) {
+                        $("#VerNotas").html(data);
+                        $("#myModalNotas").modal("show");
+                    },
+                    error: function () {
+                        $().toastmessage('showErrorToast', "@PropertiesBlo.msgFallo");
+                    }
+                });
+            }
+
+
+            function fin_Notas(idNota) {
+                $("#myModalNotas").modal("hide");
+                $.ajax({
+                    url: '@Url.Action("Atendido", "LabNotificacion")',
+                    type: "POST",
+                    data:{id:idNota},
+                    cache: false,
+                    success: function (data) {
+                    
+                        load_Notas();
+                    },
+                    error: function () {
+                        $().toastmessage('showErrorToast', "@PropertiesBlo.msgFallo");
+                    }
+                });
+
+            }
+           
+</script>

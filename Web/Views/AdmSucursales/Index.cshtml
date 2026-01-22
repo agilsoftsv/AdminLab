@@ -1,0 +1,380 @@
+﻿@using Blo
+@using Model
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!DOCTYPE html>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        var grid;
+        editando = false;
+
+        //PERMITE LLENAR LOS CAMPOS CON SUS CORESPONDIENTES VALORES
+        function Edit(e) {
+
+            editando = true;
+            $("#ID").val(e.data.record.ID);
+            $("#CODIGO").val(e.data.record.CODIGO);
+            $("#CODIGO").prop('disabled', true);
+            $("#NOMBRE").val(e.data.record.NOMBRE);
+            $("#DIRECCION").val(e.data.record.DIRECCION);
+            GetDetpMuni(e.data.record.ID_PAIS, e.data.record.ID_DEPARTAMENTO, e.data.record.ID_MUNICIPIO);
+            $("#TELEFONO").val(e.data.record.TELEFONO);
+            $("#CORREO").val(e.data.record.CORREO);
+            $("#myModal").modal("show");
+        }
+
+        //REALIZA LA LLAMADA A UN MODAL PARA UN NUEVO REGISTRO
+        function Add() {
+            $("#ID").val("");
+            $("#CODIGO").val("");
+            $("#NOMBRE").val("");
+            $("#CORREO").val("");
+            $("#TELEFONO").val("");
+            $("#DIRECCION").val("");
+            $("#ID_PAIS").val("");
+            $("#ID_PAIS").change();
+            $("#ID_DEPARTAMENTO").empty();
+            $("#ID_MUNICIPIO").empty();
+            $("#CODIGO").prop('disabled', false);
+            $("#myModal").modal("show");
+        }
+
+        //EVENTOS DE BOTONES
+        $("#btnAgregar").on("click", Add);
+        $("#btnBuscar").on("click", Search);
+
+        //AQUI SE ESTABLACEN LAS PROPIEDADES Y EVENTOS DEL GRID
+        grid = $("#gridSucursal").grid({
+            uiLibrary: "bootstrap",
+            minWidth: 600,
+            columns: [
+                { field: "CODIGO", title: "Código Sucursal", sortable: true },
+                { field: "NOMBRE", title: "Nombre Sucursal", sortable: true },
+                { field: "TELEFONO", title: "Teléfono Sucursal", sortable: true },
+                { field: "CORREO", title: "Correo Sucursal", sortable: true },
+                { field: "DIRECCION", title: "Dirección Sucursal", sortable: true },
+                { title: "", field: "Edit", width: 42, type: "icon", icon: "glyphicon-pencil btn btn-default btn-xs", tooltip: "Editar", events: { "click": Edit } },
+                { title: "", field: "Delete", width: 42, type: "icon", icon: "glyphicon-trash btn btn-danger btn-xs", tooltip: "Eliminar", events: { "click": Remove } }
+            ],
+            pager: { enable: true, limit: 10, sizes: [5, 10, 20, 100] }
+        });
+
+        //EVENTO QUE PERMITE BUSCAR POR TODOS LOS CAMPOS
+        function Search() {
+            grid.reload({ page: 1, searchString: $("#txtBuscar").val() });
+        }
+
+        $('#txtBuscar').keypress(function (e) {
+            if (e.which == 13) {
+                Search();
+            }
+        });
+
+        //EVENTO PARA ELIMINAR UN REGISTRO
+        function Remove(e) {
+            bootbox.confirm("@PropertiesBlo.msgConfirmacion", function (result) {
+                if (result) {
+                    $.ajax({ url: "../AdmSucursales/Remove", type: "POST", data: { id: e.data.record.ID } })
+                        .done(function (data, textStatus, jqXHR) {
+                            grid.reload();
+                            Mensajes(data.mensaje);
+                        })
+                        .fail(function (data, textStatus, jqXHR) {
+                            $().toastmessage('showErrorToast', "@PropertiesBlo.msgFallo");
+                        });
+                }
+            });
+        }
+
+        //VALIDACIONES DEL FORMULARIO
+        $('#formSucursal').formValidation({
+            icon: {
+                valid: 'glyphicon glyphicon-ok',
+                invalid: 'glyphicon glyphicon-remove',
+                validating: 'glyphicon glyphicon-refresh'
+            },
+            fields: {
+                CODIGO: {
+                    validators: {
+                        notEmpty: {
+                            message: '@PropertiesBlo.msgRequerido'
+                        },
+                        remote: {
+                            url: '../AdmSucursales/ValidaCod',
+                            type: 'POST',
+                            delay: 2000
+                        }
+                    }
+
+                },
+                 NOMBRE: {
+                    validators: {
+                        notEmpty: {
+                            message: '@PropertiesBlo.msgRequerido'
+                        }
+                    }
+                },
+                 CORREO: {
+                    validators: {
+                         emailAddress: {
+                            message: 'La dirección de Correo no es válida'
+                        }
+                    }
+                },
+                DIRECCION: {
+                    validators: {
+                        notEmpty: {
+                            message: '@PropertiesBlo.msgRequerido'
+                        }
+                    }
+                }
+            }
+        })
+
+             //<<<<<FormValidation - Inicio de eventos de validacion>>>>>>>>>>
+        .on('success.field.fv', function (e, data) {
+            var $parent = data.element.parents('.form-group');
+            $parent.removeClass('has-success');
+            data.element.data('fv.icon').hide();
+        })
+            .on('success.form.fv', function (e) {
+                e.preventDefault();
+                var $form = $(e.target);
+                var bv = $form.data('formValidation');
+
+                //Envio de datos
+                $.ajax({ url: $form.attr('action'), type: "POST", data: $form.serialize() })
+                    .done(function (data, textStatus, jqXHR) {
+                        $("#myModal").modal("hide");
+                        Mensajes(data.mensaje);
+                        grid.clear();
+                        grid.reload();
+                    })
+                    .fail(function (data, textStatus, jqXHR) {
+                        $("#myModal").modal("hide");
+                        $().toastmessage('showErrorToast', "@PropertiesBlo.msgFallo");
+                    });
+
+            });
+
+         //AL CERRAR EL MODAL SE REESTABLECN LOS VALORES
+    $('#myModal').on('hide.bs.modal', function () {
+        $('#formSucursal').trigger("reset"); // Resetea los valores de todos campos
+        $("#formSucursal").formValidation('resetForm'); // Elimina las clases de validacion
+    })
+
+    //Anular ENTER en etiquetas input
+    $('textarea').keypress(function (e) {
+        if (e.which == 13) {
+            return false;
+        }
+    })
+
+      // DEPARTAMENTOS POR PAIS.
+        function DepartamentosXPais(pais, selectVal) {
+            Pace.ignore(function () {
+                $.post('@Url.Action("DepartamentosXPais")', { pais: pais }, function (response) {
+
+                    $("#ID_MUNICIPIO").empty();
+                    $("#ID_DEPARTAMENTO").empty();
+                    $.each(response.departamentos, function (i, item) {
+                        $("#ID_DEPARTAMENTO").append("<option value='" + item.ID + "'>" + item.DESCRIPCION + "</option>");
+                    });
+                    //Seleccionar valor predetermindo
+                    $("#ID_DEPARTAMENTO").val(selectVal);
+                    $("#ID_DEPARTAMENTO").change();
+
+                }, 'json');
+            });
+        }
+
+       // MUNICIPIOS POR DEPARTAMENTO
+        function MunicipiosXDepartamento(pais, depto, selectVal) {
+            Pace.ignore(function () {
+                $.post('@Url.Action("MunicipiosXDepartamento")', { pais: pais, depto: depto }, function (response) {
+
+                    $("#ID_MUNICIPIO").empty();
+                    $.each(response.municipios, function (i, item) {
+                        $("#ID_MUNICIPIO").append("<option value='" + item.ID + "'>" + item.DESCRIPCION + "</option>");
+                    });
+                    //Seleccionar valor predetermindo
+                    $("#ID_MUNICIPIO").val(selectVal);
+                    $("#ID_MUNICIPIO").change();
+
+                }, 'json');
+            });
+        }
+
+          // OBTENER DEPARTAMENTO,MUNICIPIO
+        function GetDetpMuni(pais, depto,municipio) {
+            Pace.ignore(function () {
+                $.post('@Url.Action("GetDetpMuni")', { pais: pais, depto: depto }, function (response) {
+
+                    $("#ID_DEPARTAMENTO").empty();
+                    $("#ID_MUNICIPIO").empty();
+
+                    $.each(response.departamentos, function (i, item) {
+                        $("#ID_DEPARTAMENTO").append("<option value='" + item.ID + "'>" + item.DESCRIPCION + "</option>");
+                    });
+
+                    $.each(response.municipios, function (i, item) {
+                        $("#ID_MUNICIPIO").append("<option value='" + item.ID + "'>" + item.DESCRIPCION + "</option>");
+                    });
+
+                    //Seleccionar valor predetermindo
+                    $("#ID_PAIS").val(pais);
+                    $("#ID_PAIS").change();
+                    $("#ID_DEPARTAMENTO").val(depto);
+                    $("#ID_DEPARTAMENTO").change();
+                    $("#ID_MUNICIPIO").val(municipio);
+                    $("#ID_MUNICIPIO").change();
+
+                    editando = false;
+
+                }, 'json');
+            });
+        }
+
+        //Asignacion de Select2 a una clase CSS
+        $(".select2-single").select2({
+            language: "es",
+            width: '100%'
+        });
+
+        // Anidando departamentos
+        $("#ID_PAIS").change(function () {
+            if (!editando)
+                DepartamentosXPais($(this).val(), 0);
+        });
+
+        // Anidando municipios
+        $("#ID_DEPARTAMENTO").change(function () {
+            if (!editando)
+                MunicipiosXDepartamento($("#ID_PAIS").val(), $(this).val(), 0);
+        });
+
+    });
+</script>
+
+<section class="content-header">
+    <h1>
+        SUCURSALES
+        <small>ADMINISTRACIÓN</small>
+    </h1>
+</section>
+<!-- Main content -->
+<section class="content" style="padding-top:0;padding-bottom:0;">
+    <div class="box box-primary" style="margin-bottom:0;">
+        <div class="box-body">
+
+            <div class="row">
+                <div class="col-md-3">
+                    <button type="button" id="btnAgregar" class="btn btn-primary pull-left"><span class='glyphicon glyphicon-plus'></span>@PropertiesBlo.btnNuevo</button>
+                </div>
+                <div class="col-md-9 ">
+                    <div class="input-group pull-right">
+                        <input type="text" id="txtBuscar" class="form-control" placeholder="Buscar ...">
+                        <span class="input-group-btn">
+                            <button type="submit" id="btnBuscar" class="btn btn-primary"><span class='glyphicon glyphicon glyphicon-search'></span></button>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="table-responsive" style="overflow-y: hidden;">
+                @*Definicion de tabla y origen da datos (Metodo del controller)*@
+                <table id="gridSucursal" data-source="@Url.Action("GetSucursal")"></table>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!--MODAL-->
+<div id='myModal' class='modal fade' data-backdrop="static">
+    <div class="modal-dialog modal-lg" style="width:80%">
+        <form id="formSucursal" action="/AdmSucursales/Save" method="post">
+            <div class="panel panel-primary">
+                <div class="panel-heading">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+                    SUCURSALES
+                </div>
+                <div class="panel-body">
+                    <!--ID_SUCURSAL es el ID de esta entidad se debe cambiar porque en la vista
+                    principal no pueden existir elementos con el mismo id
+                    para evitar problemas con el envio a nuestro controller se mantiene el name con el nombre original-->
+                    <input id="ID" type="hidden" name="ID" value="">    
+
+                    <div class="row">
+                        <div class="col-md-12">
+                            <!-- LADO IZQUIERDO COLUMNA 1-->
+                            <div class="col-md-6">
+                                <!--CODIGO-->
+                                <div class="form-group ">
+                                    <label for="CODIGO">Código Sucursal:</label>
+                                    <input class="form-control" id="CODIGO" name="CODIGO" type="text" maxlength="15">
+                                </div>
+                                <!--PAIS-->
+                                <div class="form-group">
+                                    <label for="ID_PAIS">País</label><br>
+                                    <select id="ID_PAIS" name="ID_PAIS" class="form-control select2-single">
+                                        <option value="">Seleccione ...</option>
+                                        @foreach (ADM_CAT_PAISES item in (List<ADM_CAT_PAISES>)ViewBag.Paises)
+                                        {
+                                            <option value=@item.ID>@item.DESCRIPCION</option>
+                                        }
+                                    </select>
+                                </div>
+                                <!--DEPARTAMENTO-->
+                                <div class="form-group">
+                                    <label for="ID_DEPARTAMENTO">Departamento</label><br>
+                                    <select id="ID_DEPARTAMENTO" name="ID_DEPARTAMENTO" class="form-control select2-single"></select>
+                                </div>
+                                <!--MUNICIPIO-->
+                                <div class="form-group">
+                                    <label for="ID_MUNICIPIO">Municipio</label><br>
+                                    <select id="ID_MUNICIPIO" name="ID_MUNICIPIO" class="form-control select2-single"></select>
+                                </div>
+
+                            </div>
+                            <!-- LADO IZQUIERDO COLUMNA 2-->
+                            <div class="col-md-6">
+                                <!--NOMBRE-->
+                                <div class="form-group">
+                                    <label for="NOMBRE">Sucursal</label>
+                                    <input class="form-control" id="NOMBRE" name="NOMBRE" type="text" maxlength="255">
+                                </div>
+
+                                <!--TELEFONO-->
+                                <div class="form-group ">
+                                    <label for="TELEFONO">Teléfono Sucursal:</label>
+                                    <input class="form-control" id="TELEFONO" name="TELEFONO" type="text" maxlength="8">
+                                </div>
+
+                                <!--CORREO-->
+                                <div class="form-group ">
+                                    <label for="CORREO">Correo Sucursal:</label>
+                                    <input class="form-control" id="CORREO" name="CORREO" type="text" maxlength="100">
+                                </div>
+
+                                <!--DIRECCION SUCURSAL-->
+                                <div class="form-group">
+                                    <label for="DIRECCION">Dirección Sucursal</label>
+                                    <textarea class="form-control" id="DIRECCION" name="DIRECCION" rows="4"></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+                <div class="panel-footer text-right">
+                    <button class="btn btn-default" data-dismiss="modal">@PropertiesBlo.btnCancelar</button>
+                    <input type="submit" id="btnGuardarSucursal" value="@PropertiesBlo.btnGuardar" class="btn btn-primary">
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

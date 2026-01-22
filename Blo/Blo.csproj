@@ -1,0 +1,192 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\EntityFramework.6.5.1\build\EntityFramework.props" Condition="Exists('..\packages\EntityFramework.6.5.1\build\EntityFramework.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{E3FC32EC-90C0-4B50-B495-BD527A270D5A}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Blo</RootNamespace>
+    <AssemblyName>Blo</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+    <TargetFrameworkProfile />
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.5.1\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.5.1\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="log4net, Version=3.2.0.0, Culture=neutral, PublicKeyToken=669e0ddf0bb1aa2a, processorArchitecture=MSIL">
+      <HintPath>..\packages\log4net.3.2.0\lib\net462\log4net.dll</HintPath>
+    </Reference>
+    <Reference Include="Ninject, Version=3.3.6.0, Culture=neutral, PublicKeyToken=c7192dc5380945e7, processorArchitecture=MSIL">
+      <HintPath>..\packages\Ninject.3.3.6\lib\net45\Ninject.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Transactions" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Administracion\AseguradoraBlo.cs" />
+    <Compile Include="Administracion\CampaniasBlo.cs" />
+    <Compile Include="Administracion\CargoColaboradorBlo.cs" />
+    <Compile Include="Administracion\CategoriaEgresoBlo.cs" />
+    <Compile Include="Administracion\ClientesBlo.cs" />
+    <Compile Include="Administracion\ColaboradoresBlo.cs" />
+    <Compile Include="Administracion\DepartamentosBlo.cs" />
+    <Compile Include="Laboratorio\ExamenCambioPrecioBlo.cs" />
+    <Compile Include="Administracion\ICampaniasBlo.cs" />
+    <Compile Include="Laboratorio\IExamenCambioPrecioBlo.cs" />
+    <Compile Include="Administracion\ILaboratoriosBlo.cs" />
+    <Compile Include="Administracion\LaboratoriosBlo.cs" />
+    <Compile Include="Administracion\PagosBlo.cs" />
+    <Compile Include="Administracion\EgresosBlo.cs" />
+    <Compile Include="Administracion\IPagosBlo.cs" />
+    <Compile Include="Laboratorio\ExamenesBlo.cs" />
+    <Compile Include="Laboratorio\ExamenesImagenesBlo.cs" />
+    <Compile Include="Laboratorio\ExamenesPlantillasBlo.cs" />
+    <Compile Include="Laboratorio\ExamenEstadosBlo.cs" />
+    <Compile Include="Administracion\HospitalesBlo.cs" />
+    <Compile Include="Administracion\IAseguradoraBlo.cs" />
+    <Compile Include="Administracion\ICargoColaboradorBlo.cs" />
+    <Compile Include="Administracion\ICategoriaEgresoBlo.cs" />
+    <Compile Include="Administracion\IClientesBlo.cs" />
+    <Compile Include="Administracion\IColaboradoresBlo.cs" />
+    <Compile Include="Administracion\IDepartamentosBlo.cs" />
+    <Compile Include="Administracion\IEgresosBlo.cs" />
+    <Compile Include="Laboratorio\IExamenesBlo.cs" />
+    <Compile Include="Laboratorio\IExamenesImagenesBlo.cs" />
+    <Compile Include="Laboratorio\IExamenesPlantillasBlo.cs" />
+    <Compile Include="Laboratorio\IExamenEstadosBlo.cs" />
+    <Compile Include="Administracion\IHospitalesBlo.cs" />
+    <Compile Include="Administracion\IMetodoPagoBlo.cs" />
+    <Compile Include="Administracion\IMunicipiosBlo.cs" />
+    <Compile Include="Administracion\IOtrosIngresosBlo.cs" />
+    <Compile Include="Administracion\IPaisesBlo.cs" />
+    <Compile Include="Administracion\ISucursalBlo.cs" />
+    <Compile Include="Administracion\OtrosIngresosBlo.cs" />
+    <Compile Include="Laboratorio\ImageMigrationService.cs" />
+    <Compile Include="Laboratorio\INotificacionesBlo.cs" />
+    <Compile Include="Laboratorio\IPacientesBlo.cs" />
+    <Compile Include="Laboratorio\ISolicitudBlo.cs" />
+    <Compile Include="Laboratorio\ITipoExamenBlo.cs" />
+    <Compile Include="Laboratorio\ITipoExamenPrecioBlo.cs" />
+    <Compile Include="Laboratorio\ITipoMuestraBlo.cs" />
+    <Compile Include="Administracion\MetodoPagoBlo.cs" />
+    <Compile Include="Administracion\MunicipiosBlo.cs" />
+    <Compile Include="Administracion\PaisesBlo.cs" />
+    <Compile Include="Administracion\SucursalBlo.cs" />
+    <Compile Include="Laboratorio\NotificacionesBlo.cs" />
+    <Compile Include="Laboratorio\PacientesBlo.cs" />
+    <Compile Include="Laboratorio\SolicitudBlo.cs" />
+    <Compile Include="Laboratorio\TipoExamenBlo.cs" />
+    <Compile Include="Laboratorio\TipoExamenPrecioBlo.cs" />
+    <Compile Include="Laboratorio\TipoMuestraBlo.cs" />
+    <Compile Include="GenericBlo.cs" />
+    <Compile Include="IGenericBlo.cs" />
+    <Compile Include="NinjectBlo.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="PropertiesBlo.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>PropertiesBlo.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Seguridad\AccesoUsuarioBlo.cs" />
+    <Compile Include="Seguridad\BitacoraBlo.cs" />
+    <Compile Include="Seguridad\IAccesoUsuarioBlo.cs" />
+    <Compile Include="Seguridad\IBitacoraBlo.cs" />
+    <Compile Include="Seguridad\IModuloBlo.cs" />
+    <Compile Include="Seguridad\IOpcionBlo.cs" />
+    <Compile Include="Seguridad\IParametroBlo.cs" />
+    <Compile Include="Seguridad\IPermisoBlo.cs" />
+    <Compile Include="Seguridad\IRolBlo.cs" />
+    <Compile Include="Seguridad\IRolPermisoBlo.cs" />
+    <Compile Include="Seguridad\IRolUsuarioBlo.cs" />
+    <Compile Include="Seguridad\IUsuarioClienteBlo.cs" />
+    <Compile Include="Seguridad\IUsuarioHospitalBlo.cs" />
+    <Compile Include="Seguridad\ModuloBlo.cs" />
+    <Compile Include="Seguridad\OpcionBlo.cs" />
+    <Compile Include="Seguridad\ParametroBlo.cs" />
+    <Compile Include="Seguridad\PermisoBlo.cs" />
+    <Compile Include="Seguridad\RolBlo.cs" />
+    <Compile Include="Seguridad\RolPermisoBlo.cs" />
+    <Compile Include="Seguridad\RolUsuarioBlo.cs" />
+    <Compile Include="Seguridad\UsuarioClienteBlo.cs" />
+    <Compile Include="Seguridad\UsuarioHospitalBlo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="PropertiesBlo.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>PropertiesBlo.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Dao\Dao.csproj">
+      <Project>{6028a82e-1bb3-4b47-bd36-1451ca7b82a0}</Project>
+      <Name>Dao</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Model\Model.csproj">
+      <Project>{87753f29-aa61-47d7-8e4f-844405d35932}</Project>
+      <Name>Model</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>Este proyecto hace referencia a los paquetes NuGet que faltan en este equipo. Use la restauración de paquetes NuGet para descargarlos. Para obtener más información, consulte http://go.microsoft.com/fwlink/?LinkID=322105. El archivo que falta es {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\EntityFramework.6.5.1\build\EntityFramework.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.5.1\build\EntityFramework.props'))" />
+    <Error Condition="!Exists('..\packages\EntityFramework.6.5.1\build\EntityFramework.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.5.1\build\EntityFramework.targets'))" />
+  </Target>
+  <Import Project="..\packages\EntityFramework.6.5.1\build\EntityFramework.targets" Condition="Exists('..\packages\EntityFramework.6.5.1\build\EntityFramework.targets')" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

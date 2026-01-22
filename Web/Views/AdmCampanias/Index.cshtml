@@ -1,0 +1,360 @@
+﻿@using Blo
+@using Model
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@section Scripts {
+    <script type='text/javascript'>
+        $(document).ready(function () {
+           var grid;
+
+             //PERMITE LLENAR LOS CAMPOS CON SUS CORESPONDIENTES VALORES
+             function Edit(e) {
+                $("#ID").val(e.data.record.ID);
+                $("#ID_LABORATORIO").val(e.data.record.ID_LABORATORIO);
+                $("#ID_LABORATORIO").change();
+                $("#ID_TIPO_EXAMEN").val(e.data.record.ID_TIPO_EXAMEN);
+                $("#ID_TIPO_EXAMEN").change();
+                $("#NOMBRE").val(e.data.record.NOMBRE);
+                $("#DESCRIPCION").val(e.data.record.DESCRIPCION);
+                $("#CANTIDAD_TOTAL").val(e.data.record.CANTIDAD_TOTAL);
+                $("#CANTIDAD_USADOS").val(e.data.record.CANTIDAD_USADOS);
+                $("#CANTIDAD_DISPONIBLE").val(e.data.record.CANTIDAD_DISPONIBLE);
+                $("#PRECIO_CONJUNTO").val(e.data.record.PRECIO_CONJUNTO);
+                $("#PRECIO_UNITARIO").val(e.data.record.PRECIO_UNITARIO);
+                $("#ESTADO").val(e.data.record.ESTADO?"true":"false");
+                $("#myModal").modal("show");
+             }
+
+             //REALIZA LA LLAMADA A UN MODAL PARA UN NUEVO REGUISTRO
+             function Add() {
+                 $("#ID").val(""); //campos ocultos
+                 $("#ID_LABORATORIO").val("");
+                 $("#ID_LABORATORIO").change();
+                 $("#ID_TIPO_EXAMEN").val("");
+                 $("#ID_TIPO_EXAMEN").change();
+                $("#myModal").modal("show");
+             }
+
+             //EVENTO PARA ELIMINAR UN REGISTRO
+             function Remove(e) {
+                bootbox.confirm("@PropertiesBlo.msgConfirmacion", function (result) {
+                    if (result) {
+                        $.ajax({ url: "../AdmCampanias/Remove",type:"POST", data: { id: e.data.record.ID } })
+                        .done(function (data, textStatus, jqXHR) {
+                            grid.reload();
+                            Mensajes(data.mensaje);
+                        })
+                        .fail(function (data, textStatus, jqXHR) {
+                            $().toastmessage('showErrorToast', "@PropertiesBlo.msgFallo");
+                        });
+                    }
+                });
+             }
+
+             //AQUI SE ESTABLACEN LAS PROPIEDADES Y EVENTOS DEL GRID
+             grid = $("#gridCampanias").grid({
+                uiLibrary: "bootstrap",
+                minWidth: 600,
+                columns: [
+                    { field: "ADM_LABORATORIOS.NOMBRE", width: 150, title: "Laboratorio", sortable: true },
+                    { field: "PAT_TIPO_EXAMEN.NOMBRE", width: 150,title: "Tipo de Examen", sortable: true },
+                    { field: "NOMBRE", title: "Nombre", width: 150, sortable: true },
+                    { field: "PRECIO_CONJUNTO", title: "Precio", width: 100, align: 'right', tmpl: "<span class='currency'>{PRECIO_CONJUNTO}</span>"},
+                    { field: "CANTIDAD_TOTAL", title: "Total", width: 100, sortable: true },
+                    { field: "CANTIDAD_DISPONIBLE", width: 100, title: "Disponible", sortable: true },
+                    { field: "ESTADO", title: "Estado", width: 100,sortable: true },
+                   { title: "", field: "Edit", width: 42, type: "icon", icon: "glyphicon-pencil btn btn-default btn-xs", tooltip: "Editar", events: { "click": Edit } },
+                   { title: "", field: "Delete", width: 42, type: "icon", icon: "glyphicon-trash btn btn-danger btn-xs", tooltip: "Eliminar", events: { "click": Remove } }
+                ],
+                pager: { enable: true, limit: 10, sizes: [5, 10, 20,100] }
+             });
+             grid.on('dataBound', function (e, records, totalRecords) {
+                 $(".currency").inputmask({ removeMaskOnSubmit: true, autoUnmask: true, alias: "numeric", prefix: "$ ", groupSeparator: ',', autoGroup: true, digits: 2, digitsOptional: false, placeholder: '0' });
+             });
+
+             grid.on("cellDataBound", function (e, $wrapper, id, column, record) {
+
+                 if (column.field == "ADM_LABORATORIOS.NOMBRE") {
+                     $wrapper.html(record.LABORATORIO);
+                 }
+
+                 if (column.field == "PAT_TIPO_EXAMEN.NOMBRE") {
+                     $wrapper.html(record.TIPO_EXAMEN);
+                 }
+
+                 if (column.field == "ESTADO") {
+                     if (record.ESTADO)
+                         $wrapper.html("<small class='label label-success'><i class='fa fa-unlock'></i> Abierta </small>");
+                     else
+                         $wrapper.html("<small class='label label-danger'><i class='fa fa-lock'></i> Cerrada </small>");
+                 }
+             });
+
+             //EVENTO QUE PERMITE BUSCAR POR TODOS LOS CAMPOS
+             function Search() {
+                 grid.reload({ page: 1, searchString: $("#txtBuscar").val() });
+             }
+
+             $('#txtBuscar').keypress(function (e) {
+                 if (e.which == 13) {
+                     Search();
+                 }
+             });
+
+             //EVENTOS DE BOTONES
+             $("#btnBuscar").on("click", Search);
+             $("#btnAgregarCampanias").on("click", Add);
+
+             //VALIDACIONES DEL FORMULARIO
+             $('#formCampanias').formValidation({
+                   icon: {
+                       valid: 'glyphicon glyphicon-ok',
+                       invalid: 'glyphicon glyphicon-remove',
+                       validating: 'glyphicon glyphicon-refresh'
+                   },
+                   fields: {
+                       ID_LABORATORIO: {
+                           validators: {
+                               notEmpty: {
+                                       message: '@PropertiesBlo.msgRequerido'
+                                    }
+                           }
+                    },
+                       NOMBRE: {
+                           validators: {
+                               notEmpty: {
+                                       message: '@PropertiesBlo.msgRequerido'
+                                    }
+                           }
+                    },
+                       DESCRIPCION: {
+                           validators: {
+                               notEmpty: {
+                                       message: '@PropertiesBlo.msgRequerido'
+                                    }
+                           }
+                    },
+                       CANTIDAD_TOTAL: {
+                           validators: {
+                               notEmpty: {
+                                       message: '@PropertiesBlo.msgRequerido'
+                                    }
+                           }
+                    },
+                       CANTIDAD_USADOS: {
+                           validators: {
+                               notEmpty: {
+                                       message: '@PropertiesBlo.msgRequerido'
+                                    }
+                           }
+                    },
+                       CANTIDAD_DISPONIBLE: {
+                           validators: {
+                               notEmpty: {
+                                       message: '@PropertiesBlo.msgRequerido'
+                                    }
+                           }
+                    },
+                       PRECIO_CONJUNTO: {
+                           validators: {
+                               notEmpty: {
+                                       message: '@PropertiesBlo.msgRequerido'
+                                    }
+                           }
+                    },
+                       PRECIO_UNITARIO: {
+                           validators: {
+                               notEmpty: {
+                                       message: '@PropertiesBlo.msgRequerido'
+                                    }
+                           }
+                    },
+                       ESTADO: {
+                           validators: {
+                               notEmpty: {
+                                       message: '@PropertiesBlo.msgRequerido'
+                                    }
+                           }
+                    },
+                }
+             })
+
+             //<<<<<FormValidation - Inicio de eventos de validacion>>>>>>>>>>
+             .on('success.field.fv', function (e, data) {
+               var $parent = data.element.parents('.form-group');
+               $parent.removeClass('has-success');
+               data.element.data('fv.icon').hide();
+             })
+             .on('success.form.fv', function (e) {
+                 e.preventDefault();
+
+
+               var $form = $(e.target);
+               var bv = $form.data('formValidation');
+
+               //Envio de datos
+               $.ajax({ url: $form.attr('action'), type: "POST", data: $form.serialize() })
+                   .done(function (data, textStatus, jqXHR) {
+                       $("#myModal").modal("hide");
+                       Mensajes(data.mensaje);
+                       grid.reload();
+                   })
+                   .fail(function (data, textStatus, jqXHR) {
+                       $("#myModal").modal("hide");
+                       $().toastmessage('showErrorToast', "@PropertiesBlo.msgFallo");
+                   });
+
+                 });
+
+             $("#CANTIDAD_TOTAL").focusout(function () {
+                 var precioUnit = (parseFloat($("#PRECIO_CONJUNTO").val()).toFixed(2) / parseInt($("#CANTIDAD_TOTAL").val(),10)).toFixed(2);
+                 $("#PRECIO_UNITARIO").val(precioUnit);
+             });
+
+             $("#PRECIO_CONJUNTO").focusout(function () {
+                 var precioUnit = (parseFloat($("#PRECIO_CONJUNTO").val()).toFixed(2) / parseInt($("#CANTIDAD_TOTAL").val(),10)).toFixed(2);
+                 $("#PRECIO_UNITARIO").val(precioUnit);
+             });
+
+             //AL CERRAR EL MODAL SE REESTABLECN LOS VALORES
+             $('#myModal').on('hide.bs.modal', function () {
+                   $('#formCampanias').trigger("reset"); // Resetea los valores de todos campos
+                   $("#formCampanias").formValidation('resetForm'); // Elimina las clases de validacion
+             })
+
+         
+             $('#btnReporte').click(function () {
+                 var win = window.open("../AdmCampanias/Reporte", '_blank');
+                 win.focus();
+             })
+         });
+    </script>
+}
+
+<!-- Content Header (Page header) -->
+<section class="content-header">
+    <h1>
+        CAMPAÑAS
+        <small>ADMINISTRACION</small>
+    </h1>
+</section>
+
+
+<!-- Main content -->
+<section class="content" style="padding-top:0; padding-bottom:0; ">
+    <div class="box box-primary" style="margin-bottom:0; ">
+        <div class="box-body">
+
+            <div class="row">
+                <div class="col-md-2">
+                    <button type="button" id="btnAgregarCampanias" class="btn btn-primary form-control"><span class='glyphicon glyphicon-plus'></span>@PropertiesBlo.btnNuevo</button>
+                </div>
+                <div class="col-md-2">
+                    <div class="form-group">
+                        <input type="button" id="btnReporte" value="Imprimir" class="btn btn-default form-control">
+                    </div>
+                </div>
+                <div class="col-md-8">
+                    <div class="input-group pull-right">
+                        <input type="text" id="txtBuscar" class="form-control" placeholder="Buscar ...">
+                        <span class="input-group-btn">
+                            <button type="submit" id="btnBuscar" class="btn btn-primary"><span class='glyphicon glyphicon glyphicon-search'></span></button>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div class="table-responsive" style="overflow-y: hidden; ">
+                @*Definicion de tabla y origen da datos (Metodo del controller)*@
+                <table id="gridCampanias" data-source="@Url.Action("GetCampanias")"></table>
+            </div>
+        </div>
+    </div><!-- /.box -->
+</section><!-- /.content -->
+<!--MODAL-->
+<div id='myModal' class='modal fade' data-backdrop="static">
+    <div class="modal-dialog">
+        <form id="formCampanias" action="/AdmCampanias/Save" method="post">
+
+            <div class="panel panel-primary">
+                <div class="panel-heading">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">x</button>
+                    Campaña
+                </div>
+                <div class="panel-body">
+                    <input id="ID" type="hidden" name="ID" value="">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="ID_LABORATORIO">Laboratorio:</label>
+                                <select id=ID_LABORATORIO name=ID_LABORATORIO class="form-control select2-single">
+                                    <option value="">Seleccione ...</option>
+                                    @foreach (ADM_LABORATORIOS item in (List<ADM_LABORATORIOS>)ViewBag.laboratorio)
+                                    {
+                                        <option value=@item.ID>@item.NOMBRE</option>
+                                    }
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="ID_TIPO_EXAMEN">Tipo de Examen:</label>
+                                <select id=ID_TIPO_EXAMEN name=ID_TIPO_EXAMEN class="form-control select2-single">
+                                    <option value="">Seleccione ...</option>
+                                    @foreach (PAT_TIPO_EXAMEN item in (List<PAT_TIPO_EXAMEN>)ViewBag.tipoExamen)
+                                    {
+                                        <option value=@item.ID>@item.NOMBRE</option>
+                                    }
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="NOMBRE">Nombre:</label>
+                                <input class="form-control " id="NOMBRE" name="NOMBRE" type="text" maxlength="100">
+                            </div>
+                            <div class="form-group">
+                                <label for="DESCRIPCION">Descripcion:</label>
+                                <textarea class="form-control " id="DESCRIPCION" name="DESCRIPCION" type="text" rows="8" maxlength="250"> </textarea>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="CANTIDAD_TOTAL">Cantidad Total:</label>
+                                <input class="form-control numeric" id="CANTIDAD_TOTAL" name="CANTIDAD_TOTAL" type="text" maxlength="18">
+                            </div>
+                            <div class="form-group">
+                                <label for="CANTIDAD_USADOS">Cantidad Usados:</label>
+                                <input class="form-control numeric" id="CANTIDAD_USADOS" name="CANTIDAD_USADOS" type="text" maxlength="18" disabled>
+                            </div>
+                            <div class="form-group">
+                                <label for="CANTIDAD_DISPONIBLE">Cantidad Disponible:</label>
+                                <input class="form-control numeric" id="CANTIDAD_DISPONIBLE" name="CANTIDAD_DISPONIBLE" type="text" maxlength="18" disabled>
+                            </div>
+                            <div class="form-group">
+                                <label for="PRECIO_CONJUNTO">Precio Conjunto:</label>
+                                <input class="form-control decimal" id="PRECIO_CONJUNTO" name="PRECIO_CONJUNTO" type="text" maxlength="30">
+                            </div>
+                            <div class="form-group">
+                                <label for="PRECIO_UNITARIO">Precio Unitario:</label>
+                                <input class="form-control decimal" id="PRECIO_UNITARIO" name="PRECIO_UNITARIO" type="text" maxlength="30" disabled>
+                            </div>
+                            <div class="form-group">
+                                <label for="ESTADO">Estado:</label>
+                                <select id=ESTADO name=ESTADO class="form-control">
+                                    <option value="true">Abierta</option>
+                                    <option value="false">Cerrada</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                   
+                 
+                </div>
+                <div class="panel-footer text-right">
+                    <button class="btn btn-default" data-dismiss="modal">@PropertiesBlo.btnCancelar</button>
+                    <input type="submit" id="btnGuardarCampanias" value="@PropertiesBlo.btnGuardar" class="btn btn-primary">
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

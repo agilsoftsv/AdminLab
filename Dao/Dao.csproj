@@ -1,0 +1,176 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\EntityFramework.6.5.1\build\EntityFramework.props" Condition="Exists('..\packages\EntityFramework.6.5.1\build\EntityFramework.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{6028A82E-1BB3-4B47-BD36-1451CA7B82A0}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Dao</RootNamespace>
+    <AssemblyName>Dao</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+    <TargetFrameworkProfile />
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.5.1\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.5.1\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="log4net, Version=3.2.0.0, Culture=neutral, PublicKeyToken=669e0ddf0bb1aa2a, processorArchitecture=MSIL">
+      <HintPath>..\packages\log4net.3.2.0\lib\net462\log4net.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+    <Reference Include="zxing">
+      <HintPath>..\Web\App_Start\zxing.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Administracion\AseguradoraDao.cs" />
+    <Compile Include="Administracion\CampaniasDao.cs" />
+    <Compile Include="Administracion\CargoColaboradorDao.cs" />
+    <Compile Include="Administracion\CategoriaEgresoDao.cs" />
+    <Compile Include="Administracion\ClientesDao.cs" />
+    <Compile Include="Administracion\ColaboradoresDao.cs" />
+    <Compile Include="Administracion\DepartamentosDao.cs" />
+    <Compile Include="Administracion\ICampaniasDao.cs" />
+    <Compile Include="Administracion\ILaboratoriosDao.cs" />
+    <Compile Include="Administracion\LaboratoriosDao.cs" />
+    <Compile Include="Administracion\PagosDao.cs" />
+    <Compile Include="Administracion\EgresosDao.cs" />
+    <Compile Include="Administracion\IPagosDao.cs" />
+    <Compile Include="Laboratorio\IExamenCambioPrecioDao.cs" />
+    <Compile Include="Laboratorio\ExamenCambioPrecioDao.cs" />
+    <Compile Include="Laboratorio\ExamenesDao.cs" />
+    <Compile Include="Laboratorio\ExamenesImagenesDao.cs" />
+    <Compile Include="Laboratorio\ExamenesPlantillasDao.cs" />
+    <Compile Include="Laboratorio\ExamenEstadosDao.cs" />
+    <Compile Include="Administracion\HospitalesDao.cs" />
+    <Compile Include="Administracion\IAseguradoraDao.cs" />
+    <Compile Include="Administracion\ICargoColaboradorDao.cs" />
+    <Compile Include="Administracion\ICategoriaEgresoDao.cs" />
+    <Compile Include="Administracion\IClientesDao.cs" />
+    <Compile Include="Administracion\IColaboradoresDao.cs" />
+    <Compile Include="Administracion\IDepartamentosDao.cs" />
+    <Compile Include="Administracion\IEgresosDao.cs" />
+    <Compile Include="Laboratorio\IExamenesDao.cs" />
+    <Compile Include="Laboratorio\IExamenesImagenesDao.cs" />
+    <Compile Include="Laboratorio\IExamenesPlantillasDao.cs" />
+    <Compile Include="Laboratorio\IExamenEstadosDao.cs" />
+    <Compile Include="Administracion\IHospitalesDao.cs" />
+    <Compile Include="Administracion\IMetodoPagoDao.cs" />
+    <Compile Include="Administracion\IMunicipiosDao.cs" />
+    <Compile Include="Administracion\IOtrosIngresosDao.cs" />
+    <Compile Include="Administracion\IPaisesDao.cs" />
+    <Compile Include="Administracion\ISucursalDao.cs" />
+    <Compile Include="Administracion\OtrosIngresosDao.cs" />
+    <Compile Include="Laboratorio\INotificacionesDao.cs" />
+    <Compile Include="Laboratorio\IPacientesDao.cs" />
+    <Compile Include="Laboratorio\ISolicitudDao.cs" />
+    <Compile Include="Laboratorio\ITipoExamenDao.cs" />
+    <Compile Include="Laboratorio\ITipoExamenPrecioDao.cs" />
+    <Compile Include="Laboratorio\ITipoMuestraDao.cs" />
+    <Compile Include="Administracion\MetodoPagoDao.cs" />
+    <Compile Include="Administracion\MunicipiosDao.cs" />
+    <Compile Include="Administracion\PaisesDao.cs" />
+    <Compile Include="Administracion\SucursalDao.cs" />
+    <Compile Include="Laboratorio\NotificacionesDao.cs" />
+    <Compile Include="Laboratorio\PacientesDao.cs" />
+    <Compile Include="Laboratorio\SolicitudDao.cs" />
+    <Compile Include="Laboratorio\TipoExamenDao.cs" />
+    <Compile Include="Laboratorio\TipoExamenPrecioDao.cs" />
+    <Compile Include="Laboratorio\TipoMuestraDao.cs" />
+    <Compile Include="GenericDao.cs" />
+    <Compile Include="IGenericDao.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Seguridad\AccesoUsuarioDao.cs" />
+    <Compile Include="Seguridad\BitacoraDao.cs" />
+    <Compile Include="Seguridad\IAccesoUsuarioDao.cs" />
+    <Compile Include="Seguridad\IBitacoraDao.cs" />
+    <Compile Include="Seguridad\IModuloDao.cs" />
+    <Compile Include="Seguridad\IOpcionDao.cs" />
+    <Compile Include="Seguridad\IParametroDao.cs" />
+    <Compile Include="Seguridad\IPermisoDao.cs" />
+    <Compile Include="Seguridad\IRolDao.cs" />
+    <Compile Include="Seguridad\IRolPermisoDao.cs" />
+    <Compile Include="Seguridad\IRolUsuarioDao.cs" />
+    <Compile Include="Seguridad\IUsuarioClienteDao.cs" />
+    <Compile Include="Seguridad\IUsuarioHospitalDao.cs" />
+    <Compile Include="Seguridad\ModuloDao.cs" />
+    <Compile Include="Seguridad\OpcionDao.cs" />
+    <Compile Include="Seguridad\ParametroDao.cs" />
+    <Compile Include="Seguridad\PermisoDao.cs" />
+    <Compile Include="Seguridad\RolDao.cs" />
+    <Compile Include="Seguridad\RolPermisoDao.cs" />
+    <Compile Include="Seguridad\RolUsuarioDao.cs" />
+    <Compile Include="Seguridad\UsuarioClienteDao.cs" />
+    <Compile Include="Seguridad\UsuarioHospitalDao.cs" />
+    <Compile Include="SortHelper.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Model\Model.csproj">
+      <Project>{87753f29-aa61-47d7-8e4f-844405d35932}</Project>
+      <Name>Model</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="System\Web\" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>Este proyecto hace referencia a los paquetes NuGet que faltan en este equipo. Use la restauración de paquetes NuGet para descargarlos. Para obtener más información, consulte http://go.microsoft.com/fwlink/?LinkID=322105. El archivo que falta es {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\EntityFramework.6.5.1\build\EntityFramework.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.5.1\build\EntityFramework.props'))" />
+    <Error Condition="!Exists('..\packages\EntityFramework.6.5.1\build\EntityFramework.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.5.1\build\EntityFramework.targets'))" />
+  </Target>
+  <Import Project="..\packages\EntityFramework.6.5.1\build\EntityFramework.targets" Condition="Exists('..\packages\EntityFramework.6.5.1\build\EntityFramework.targets')" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

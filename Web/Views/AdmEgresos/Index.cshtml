@@ -1,0 +1,234 @@
+@using Blo
+@using Model
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@section Scripts {
+    <script type='text/javascript'>
+        $(document).ready(function () {
+           var grid;
+             
+             //PERMITE LLENAR LOS CAMPOS CON SUS CORESPONDIENTES VALORES
+             function Edit(e) {
+                $("#ID").val(e.data.record.ID);
+                $("#ID_CATEGORIA_EGRESO").val(e.data.record.ID_CATEGORIA_EGRESO);
+                $("#DESCRIPCION").val(e.data.record.DESCRIPCION);
+                $("#COSTO").val(e.data.record.COSTO);
+                $("#FECHA_EGRESO").val(formatDate(e.data.record.FECHA_EGRESO, 'dd/mm/yyyy'));
+                $("#CREADO_EN").val(formatDate(e.data.record.CREADO_EN, 'dd/mm/yyyy'));
+                $("#CREADO_POR").val(e.data.record.CREADO_POR);
+                $("#ACTUALIZADO_EN").val(formatDate(e.data.record.ACTUALIZADO_EN, 'dd/mm/yyyy'));
+                $("#ACTUALIZADO_POR").val(e.data.record.ACTUALIZADO_POR);
+                $("#myModal").modal("show");
+             }
+             
+             //REALIZA LA LLAMADA A UN MODAL PARA UN NUEVO REGUISTRO
+             function Add() {
+                $("#ID").val(""); //campos ocultos
+                $("#myModal").modal("show");
+             }
+             
+             //EVENTO PARA ELIMINAR UN REGISTRO
+             function Remove(e) {
+                bootbox.confirm("@PropertiesBlo.msgConfirmacion", function (result) {
+                    if (result) {
+                        $.ajax({ url: "../AdmEgresos/Remove",type:"POST", data: { id: e.data.record.ID } })
+                        .done(function (data, textStatus, jqXHR) {
+                            grid.reload();
+                            Mensajes(data.mensaje);
+                        })
+                        .fail(function (data, textStatus, jqXHR) {
+                            $().toastmessage('showErrorToast', "@PropertiesBlo.msgFallo");
+                        });
+                    }
+                });
+             }
+             
+             //AQUI SE ESTABLACEN LAS PROPIEDADES Y EVENTOS DEL GRID
+             grid = $("#gridEgresos").grid({
+                uiLibrary: "bootstrap",
+                minWidth: 600,
+                columns: [
+                   { field: "TIPO", title: "Tipo de Egreso" },
+                   { field:"DESCRIPCION",title:"Descripcion",sortable: true },
+                   { field: "COSTO", title: "Costo", width: 150, tmpl: "<span class='currency'>{COSTO}</span>", sortable: true },                   
+                   { field:"FECHA_EGRESO",title:"Fecha Egreso",type: 'date', format: 'dd/mm/yyyy', sortable: true },    
+                    { title: "", field: "Edit", width: 42, type: "icon", icon: "glyphicon-pencil btn btn-default btn-xs", tooltip: "Editar", events: { "click": Edit } },
+                    { title: "", field: "Delete", width: 42, type: "icon", icon: "glyphicon-trash btn btn-danger btn-xs", tooltip: "Eliminar", events: { "click": Remove } }
+                ],
+                pager: { enable: true, limit: 10, sizes: [5, 10, 20,100] }
+             });
+
+             grid.on('dataBound', function (e, records, totalRecords) {
+                 $(".currency").inputmask({ removeMaskOnSubmit: true, autoUnmask: true, alias: "numeric", prefix: "$ ", groupSeparator: ',', autoGroup: true, digits: 2, digitsOptional: false, placeholder: '0' });
+             });
+
+             //EVENTO QUE PERMITE BUSCAR POR TODOS LOS CAMPOS
+             function Search() {
+                 grid.reload({ page: 1, searchString: $("#txtBuscar").val() });
+             }
+
+             $('#txtBuscar').keypress(function (e) {
+                 if (e.which == 13) {
+                     Search();
+                 }
+             });
+
+             //EVENTOS DE BOTONES
+             $("#btnAgregarEgresos").on("click", Add);
+             $("#btnBuscar").on("click", Search);
+
+             //VALIDACIONES DEL FORMULARIO
+             $('#formEgresos').formValidation({
+                   icon: {
+                       valid: 'glyphicon glyphicon-ok',
+                       invalid: 'glyphicon glyphicon-remove',
+                       validating: 'glyphicon glyphicon-refresh'
+                   },
+                   fields: {
+                       ID_CATEGORIA_EGRESO: {
+                           validators: {
+                               notEmpty: {
+                                       message: '@PropertiesBlo.msgRequerido'
+                                    }
+                           }
+                    },
+                       DESCRIPCION: {
+                           validators: {
+                               notEmpty: {
+                                       message: '@PropertiesBlo.msgRequerido'
+                                    }
+                           }
+                    },
+                       COSTO: {
+                           validators: {
+                               notEmpty: {
+                                       message: '@PropertiesBlo.msgRequerido'
+                                    }
+                           }
+                    },
+                       FECHA_EGRESO: {
+                           validators: {
+                               notEmpty: {
+                                       message: '@PropertiesBlo.msgRequerido'
+                                    }
+                           }
+                    }                
+                }
+             })
+             
+             //<<<<<FormValidation - Inicio de eventos de validacion>>>>>>>>>>
+             .on('success.field.fv', function (e, data) {
+               var $parent = data.element.parents('.form-group');
+               $parent.removeClass('has-success');
+               data.element.data('fv.icon').hide();
+             })
+             .on('success.form.fv', function (e) {
+               e.preventDefault();
+               var $form = $(e.target);
+               var bv = $form.data('formValidation');
+             
+               //Envio de datos
+               $.ajax({ url: $form.attr('action'), type: "POST", data: $form.serialize() })
+                   .done(function (data, textStatus, jqXHR) {
+                       $("#myModal").modal("hide");
+                       Mensajes(data.mensaje);
+                       grid.reload();
+                   })
+                   .fail(function (data, textStatus, jqXHR) {
+                       $("#myModal").modal("hide");
+                       $().toastmessage('showErrorToast', "@PropertiesBlo.msgFallo");
+                   });
+               });
+             
+             //AL CERRAR EL MODAL SE REESTABLECN LOS VALORES
+             $('#myModal').on('hide.bs.modal', function () {
+                   $('#formEgresos').trigger("reset"); // Resetea los valores de todos campos
+                   $("#formEgresos").formValidation('resetForm'); // Elimina las clases de validacion
+             })
+         });
+     </script>
+}
+
+<!-- Content Header (Page header) -->
+<section class="content-header">
+   <h1>
+   EGRESOS
+       <small>ADMINISTRACION</small>
+   </h1>
+</section>
+
+
+<!-- Main content -->
+<section class="content" style="padding-top:0; padding-bottom:0; ">
+   <div class="box box-primary" style="margin-bottom:0; ">
+       <div class="box-body">
+           
+            <div class="row">
+                <div class="col-md-3">
+                    <button type="button" id="btnAgregarEgresos" class="btn btn-primary pull-left"><span class='glyphicon glyphicon-plus'></span>@PropertiesBlo.btnNuevo</button>
+                </div>
+                <div class="col-md-9 ">
+                    <div class="input-group pull-right">
+                        <input type="text" id="txtBuscar" class="form-control" placeholder="Buscar ...">
+                        <span class="input-group-btn">
+                            <button type="submit" id="btnBuscar" class="btn btn-primary"><span class='glyphicon glyphicon glyphicon-search'></span></button>
+                        </span>
+                    </div>
+                </div>
+            </div>
+           <div class="table-responsive" style="overflow-y: hidden; ">
+               @*Definicion de tabla y origen da datos (Metodo del controller)*@
+               <table id="gridEgresos" data-source="@Url.Action("GetEgresos")"></table>
+           </div>
+       </div>
+   </div><!-- /.box -->
+</section><!-- /.content -->
+
+
+<!--MODAL-->
+<div id='myModal' class='modal fade' data-backdrop="static">
+   <div class="modal-dialog">
+       <form id="formEgresos" action="/AdmEgresos/Save" method="post">
+
+           <div class="panel panel-primary">
+               <div class="panel-heading">
+                   <button type="button"class="close" data-dismiss="modal" aria-hidden="true">x</button>
+                   Egreso
+               </div>
+                <div class="panel-body">
+                   <input id="ID" type="hidden" name="ID" value="">
+
+                 <div class="form-group"> 
+                     <label for="ID_CATEGORIA_EGRESO">Categoria Egreso:</label>
+                    <select id=ID_CATEGORIA_EGRESO name=ID_CATEGORIA_EGRESO class="form-control select2-single">
+                     <option value="">Seleccione ...</option>
+                     @foreach (ADM_CATEGORIA_EGRESO item in (List<ADM_CATEGORIA_EGRESO>)ViewBag.categorias)
+                      {
+                         <option value=@item.ID>@item.CATEGORIA</option>
+                      }
+                    </select>
+                   </div>
+               
+                   <div class="form-group"> 
+                        <label for="DESCRIPCION">Descripcion:</label>
+                        <textarea class="form-control " id="DESCRIPCION" name="DESCRIPCION" type="text" rows="3"  maxlength="8000"> </textarea>
+                   </div>
+                   <div class="form-group"> 
+                        <label for="COSTO">Costo:</label>
+                        <input class="form-control decimal" id="COSTO" name="COSTO" type="text"  maxlength="30">
+                   </div>
+                   <div class="form-group"> 
+                        <label for="FECHA_EGRESO">Fecha Egreso:</label>
+                        <input  class="form-control dpicker" id="FECHA_EGRESO" name="FECHA_EGRESO" type="text">
+                   </div>
+                 </div>
+                 <div class="panel-footer text-right">
+                       <button class="btn btn-default" data-dismiss="modal">@PropertiesBlo.btnCancelar</button>
+                       <input type="submit" id="btnGuardarEgresos" value="@PropertiesBlo.btnGuardar" class="btn btn-primary">
+                 </div>
+              </div>
+       </form>
+   </div>
+</div>

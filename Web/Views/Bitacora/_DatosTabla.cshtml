@@ -1,0 +1,43 @@
+﻿@using Blo
+@using Model
+@model List<SEG_LOG_AUDITORIA>
+@{
+    Layout = null;
+}
+
+<table id="example" class="display" style="width:100%">
+    <thead>
+        <tr>
+            <th>Tabla</th>
+            <th>Campo</th>
+            <th>Origen</th>
+            <th>Acción</th>
+            <th>Fecha</th>
+            <th>Valor Anterior</th>
+            <th>Valor Actual</th>
+            <th>Usuario</th>
+            <th>IP</th>
+            <th>Dispositivo</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (SEG_LOG_AUDITORIA item in Model)
+        {
+            <tr>
+                <td>@item.TABLA</td>
+                <td>@item.CAMPO</td>
+                <td>@item.ID_ORIGEN</td>
+                <td>@item.ACCION</td>
+                <td>@item.FECHA_HORA</td>
+                <td>@item.VALOR_ANTERIOR</td>
+                <td>@item.VALOR_ACTUAL</td>
+                <td>@item.USUARIO</td>
+                <td>@item.IP</td>
+                <td>@item.HOST</td>
+            </tr>
+        }
+
+
+    </tbody>
+
+</table>

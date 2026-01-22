@@ -1,0 +1,200 @@
+@using Blo
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@section Scripts {
+    <script type='text/javascript'>
+        $(document).ready(function () {
+           var grid;
+             
+             //PERMITE LLENAR LOS CAMPOS CON SUS CORESPONDIENTES VALORES
+             function Edit(e) {
+                $("#ID").val(e.data.record.ID);
+                $("#NOMBRE").val(e.data.record.NOMBRE);
+                $("#SEXO").val(e.data.record.SEXO);
+                $("#EDAD").val(e.data.record.EDAD);
+                $("#myModal").modal("show");
+             }
+             
+             //REALIZA LA LLAMADA A UN MODAL PARA UN NUEVO REGUISTRO
+             function Add() {
+                $("#ID").val(""); //campos ocultos
+                $("#myModal").modal("show");
+             }
+             
+             //EVENTO PARA ELIMINAR UN REGISTRO
+             function Remove(e) {
+                bootbox.confirm("@PropertiesBlo.msgConfirmacion", function (result) {
+                    if (result) {
+                        $.ajax({ url: "../LabPacientes/Remove",type:"POST", data: { id: e.data.record.ID } })
+                        .done(function (data, textStatus, jqXHR) {
+                            grid.reload();
+                            Mensajes(data.mensaje);
+                        })
+                        .fail(function (data, textStatus, jqXHR) {
+                            $().toastmessage('showErrorToast', "@PropertiesBlo.msgFallo");
+                        });
+                    }
+                });
+             }
+
+             function Examenes(e){
+                 window.location.href = "../LabExamenes?id=" + e.data.record.ID;
+             }
+             
+             //AQUI SE ESTABLACEN LAS PROPIEDADES Y EVENTOS DEL GRID
+             grid = $("#gridPacientes").grid({
+                uiLibrary: "bootstrap",
+                minWidth: 600,
+                columns: [
+                    { field: "ID", title: "Código", width: 80, sortable: true },
+                    { field: "NOMBRE", title: "Nombre", sortable: true },
+                    { field: "GENERO", title: "Género", width: 100},
+                    { field: "EDAD", title: "Edad",width: 50, sortable: true },
+                   { title: "", field: "Examenes", width: 42, type: "icon", icon: "glyphicon-list-alt btn btn-success btn-xs", tooltip: "Examenes", events: { "click": Examenes } },
+                    { title: "", field: "Edit", width: 42, type: "icon", icon: "glyphicon-pencil btn btn-default btn-xs", tooltip: "Editar", events: { "click": Edit } },
+                    { title: "", field: "Delete", width: 42, type: "icon", icon: "glyphicon-trash btn btn-danger btn-xs", tooltip: "Eliminar", events: { "click": Remove } }
+                ],
+                pager: { enable: true, limit: 10, sizes: [5, 10, 20,100] }
+             });
+
+             //EVENTO QUE PERMITE BUSCAR POR TODOS LOS CAMPOS
+             function Search() {
+                 grid.reload({ page: 1, searchString: $("#txtBuscar").val() });
+             }
+
+             $('#txtBuscar').keypress(function (e) {
+                 if (e.which == 13) {
+                     Search();
+                 }
+             });
+             
+             //EVENTOS DE BOTONES
+             $("#btnAgregarPacientes").on("click", Add);
+             $("#btnBuscar").on("click", Search);
+
+             //VALIDACIONES DEL FORMULARIO
+             $('#formPacientes').formValidation({
+                   icon: {
+                       valid: 'glyphicon glyphicon-ok',
+                       invalid: 'glyphicon glyphicon-remove',
+                       validating: 'glyphicon glyphicon-refresh'
+                   },
+                   fields: {
+                       NOMBRE: {
+                           validators: {
+                               notEmpty: {
+                                       message: '@PropertiesBlo.msgRequerido'
+                                    }
+                           }
+                    }
+                }
+             })
+             
+             //<<<<<FormValidation - Inicio de eventos de validacion>>>>>>>>>>
+             .on('success.field.fv', function (e, data) {
+               var $parent = data.element.parents('.form-group');
+               $parent.removeClass('has-success');
+               data.element.data('fv.icon').hide();
+             })
+             .on('success.form.fv', function (e) {
+               e.preventDefault();
+               var $form = $(e.target);
+               var bv = $form.data('formValidation');
+             
+               //Envio de datos
+               $.ajax({ url: $form.attr('action'), type: "POST", data: $form.serialize() })
+                   .done(function (data, textStatus, jqXHR) {
+                       $("#myModal").modal("hide");
+                       Mensajes(data.mensaje);
+                       grid.reload();
+                   })
+                   .fail(function (data, textStatus, jqXHR) {
+                       $("#myModal").modal("hide");
+                       $().toastmessage('showErrorToast', "@PropertiesBlo.msgFallo");
+                   });
+               });
+             
+             //AL CERRAR EL MODAL SE REESTABLECN LOS VALORES
+             $('#myModal').on('hide.bs.modal', function () {
+                   $('#formPacientes').trigger("reset"); // Resetea los valores de todos campos
+                   $("#formPacientes").formValidation('resetForm'); // Elimina las clases de validacion
+             })
+         });
+     </script>
+}
+
+<!-- Content Header (Page header) -->
+<section class="content-header">
+   <h1>
+   PACIENTES
+       <small>LABORATORIO</small>
+   </h1>
+</section>
+
+
+<!-- Main content -->
+<section class="content" style="padding-top:0; padding-bottom:0; ">
+   <div class="box box-primary" style="margin-bottom:0; ">
+       <div class="box-body">
+           
+            <div class="row">
+                <div class="col-md-3">
+                    <button type="button" id="btnAgregarPacientes" class="btn btn-primary pull-left"><span class='glyphicon glyphicon-plus'></span>@PropertiesBlo.btnNuevo</button>
+                </div>
+                <div class="col-md-9 ">
+                    <div class="input-group pull-right">
+                        <input type="text" id="txtBuscar" class="form-control" placeholder="Buscar ...">
+                        <span class="input-group-btn">
+                            <button type="submit" id="btnBuscar" class="btn btn-primary"><span class='glyphicon glyphicon glyphicon-search'></span></button>
+                        </span>
+                    </div>
+                </div>
+            </div>
+           <div class="table-responsive" style="overflow-y: hidden; ">
+               @*Definicion de tabla y origen da datos (Metodo del controller)*@
+               <table id="gridPacientes" data-source="@Url.Action("GetPacientes")"></table>
+           </div>
+       </div>
+   </div><!-- /.box -->
+</section><!-- /.content -->
+
+
+<!--MODAL-->
+<div id='myModal' class='modal fade' data-backdrop="static">
+   <div class="modal-dialog">
+       <form id="formPacientes" action="/LabPacientes/Save" method="post">
+
+           <div class="panel panel-primary">
+               <div class="panel-heading">
+                   <button type="button"class="close" data-dismiss="modal" aria-hidden="true">x</button>
+                   Paciente
+               </div>
+                <div class="panel-body">
+                   <input id="ID" type="hidden" name="ID" value="">
+
+                   <div class="form-group"> 
+                        <label for="NOMBRE">Nombre:</label>
+                        <input class="form-control " id="NOMBRE" name="NOMBRE" type="text"   maxlength="300">
+                   </div>
+                   <div class="form-group"> 
+                        <label for="SEXO">Género:</label>
+                       <select class="form-control " id="SEXO" name="SEXO">
+                           <option value="F" selected>Mujer</option>
+                           <option value="M">Hombre</option>
+                       </select>
+                   </div>
+                   <div class="form-group"> 
+                        <label for="EDAD">Edad:</label>
+                        <input  class="form-control" id="EDAD" name="EDAD" type="text">
+                   </div>
+                 </div>
+                 <div class="panel-footer text-right">
+                       <button class="btn btn-default" data-dismiss="modal">@PropertiesBlo.btnCancelar</button>
+                       <input type="submit" id="btnGuardarPacientes" value="@PropertiesBlo.btnGuardar" class="btn btn-primary">
+                 </div>
+              </div>
+       </form>
+   </div>
+</div>

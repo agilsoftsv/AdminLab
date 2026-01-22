@@ -1,0 +1,121 @@
+﻿@using Blo
+@using Model
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+@section Scripts {
+    <script type="text/javascript">
+        $(document).ready(function () {
+            //=============================================
+            //IMPLEMENTACION DE LLAMADA A VISTAS PARCIAL
+            //=============================================
+            function ObtenerDatosTabla() {
+                $.ajax({
+                    url: '@Url.Action("_DatosTabla", "CliEstadoCuenta")',
+                    type: "POST",
+                    cache: false,
+                    success: function (data) {
+                        $("#_DatosEstadoCuenta").html(data);
+                        var TablaEstadoCuenta = $('#TablaEstadoCuenta').DataTable({
+                            orderCellsTop: true,
+                            fixedHeader: true,
+                            pagingType: "full_numbers",
+                            dom: 'Bfrtip',
+                            buttons: [
+                                'copy',
+                                {
+                                    extend: 'excel'
+                                },
+                                {
+                                    extend: 'pdf',
+                                    messageBottom: null
+                                }
+                            ]
+                        });
+
+
+                        $('#TablaEstadoCuenta thead tr').clone(true).appendTo('#TablaEstadoCuenta thead');
+                        $('#TablaEstadoCuenta thead tr:eq(1) th').each(function (i) {
+                            var title = $(this).text();
+                            $(this).html('<input type="text" placeholder="Buscar ' + title + '" />');
+
+                            $('input', this).on('keyup change', function () {
+                                if (TablaEstadoCuenta.column(i).search() !== this.value) {
+                                    TablaEstadoCuenta
+                                        .column(i)
+                                        .search(this.value)
+                                        .draw();
+                                }
+                            });
+                        });
+
+                    },
+                    error: function () {
+                        $().toastmessage('showErrorToast', "@PropertiesBlo.msgFallo");
+                    }
+                });
+            }
+
+               //Envio de datos
+                $("#formFiltroEstadoCuenta").formValidation('resetForm'); // Elimina las clases de validacion
+                ObtenerDatosTabla();
+
+            });
+
+      function imprimirReporte(url) {        
+        var win = window.open(url, '_blank');
+        
+        win.focus();
+      }
+        $('#btnBuscarEstadoCuenta').click(function(){
+            imprimirReporte("../AdmClientes/Reporte?id=" + $('#ID_CLIENTE').val());
+      })
+
+        
+    </script>
+}
+
+<style type="text/css">
+    h4 {
+        text-align: center;
+    }
+</style>
+
+<!-- Content Header (Page header) -->
+<section class="content-header">
+    <h1>
+        ESTADO DE CUENTA 
+        <small>CLIENTE</small>
+    </h1>
+    <input id="ID" type="hidden" name="ID" value="">
+    <input id="ID_CLIENTE" type="hidden" name="ID_CLIENTE" value="@ViewBag.ID_CLIENTE">
+</section>
+
+<!-- Main content -->
+<section class="content" style="padding-top:0;padding-bottom:0;">
+    <div class="box box-default">  
+        <div class="box-body">
+
+            <form id="formFiltroEstadoCuenta">
+                <div class="row">
+                    <div class="col-md-12">                                                          
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <input type="button" id="btnBuscarEstadoCuenta"  value="Imprimir" class="btn btn-primary form-control">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+
+        </div>
+
+    </div><!-- /.box -->
+        
+            <div id="_DatosEstadoCuenta"></div>
+        
+
+
+</section><!-- /.content -->

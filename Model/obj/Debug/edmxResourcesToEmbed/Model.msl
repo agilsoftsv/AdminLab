@@ -1,0 +1,874 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+  <EntityContainerMapping StorageEntityContainer="ModelStoreContainer" CdmEntityContainer="Entities">
+    <EntitySetMapping Name="ADM_ASEGURADORAS">
+      <EntityTypeMapping TypeName="Model.ADM_ASEGURADORAS">
+        <MappingFragment StoreEntitySet="ADM_ASEGURADORAS">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="NOMBRE" ColumnName="NOMBRE" />
+          <ScalarProperty Name="ARCHIVO" ColumnName="ARCHIVO" />
+          <ScalarProperty Name="NOMBRE_ARCHIVO" ColumnName="NOMBRE_ARCHIVO" />
+          <ScalarProperty Name="TIPO_ARCHIVO" ColumnName="TIPO_ARCHIVO" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ADM_CAMPANIAS">
+      <EntityTypeMapping TypeName="Model.ADM_CAMPANIAS">
+        <MappingFragment StoreEntitySet="ADM_CAMPANIAS">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="ID_LABORATORIO" ColumnName="ID_LABORATORIO" />
+          <ScalarProperty Name="ID_TIPO_EXAMEN" ColumnName="ID_TIPO_EXAMEN" />
+          <ScalarProperty Name="NOMBRE" ColumnName="NOMBRE" />
+          <ScalarProperty Name="DESCRIPCION" ColumnName="DESCRIPCION" />
+          <ScalarProperty Name="CANTIDAD_TOTAL" ColumnName="CANTIDAD_TOTAL" />
+          <ScalarProperty Name="CANTIDAD_USADOS" ColumnName="CANTIDAD_USADOS" />
+          <ScalarProperty Name="CANTIDAD_DISPONIBLE" ColumnName="CANTIDAD_DISPONIBLE" />
+          <ScalarProperty Name="PRECIO_CONJUNTO" ColumnName="PRECIO_CONJUNTO" />
+          <ScalarProperty Name="PRECIO_UNITARIO" ColumnName="PRECIO_UNITARIO" />
+          <ScalarProperty Name="ESTADO" ColumnName="ESTADO" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ADM_CARGO_COLABORADOR">
+      <EntityTypeMapping TypeName="Model.ADM_CARGO_COLABORADOR">
+        <MappingFragment StoreEntitySet="ADM_CARGO_COLABORADOR">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="NOMBRE" ColumnName="NOMBRE" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ADM_CAT_DEPARTAMENTOS">
+      <EntityTypeMapping TypeName="Model.ADM_CAT_DEPARTAMENTOS">
+        <MappingFragment StoreEntitySet="ADM_CAT_DEPARTAMENTOS">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="ID_PAIS" ColumnName="ID_PAIS" />
+          <ScalarProperty Name="DESCRIPCION" ColumnName="DESCRIPCION" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ADM_CAT_MUNICIPIOS">
+      <EntityTypeMapping TypeName="Model.ADM_CAT_MUNICIPIOS">
+        <MappingFragment StoreEntitySet="ADM_CAT_MUNICIPIOS">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="ID_DEPARTAMENTO" ColumnName="ID_DEPARTAMENTO" />
+          <ScalarProperty Name="DESCRIPCION" ColumnName="DESCRIPCION" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ADM_CAT_PAISES">
+      <EntityTypeMapping TypeName="Model.ADM_CAT_PAISES">
+        <MappingFragment StoreEntitySet="ADM_CAT_PAISES">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="DESCRIPCION" ColumnName="DESCRIPCION" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ADM_CATEGORIA_EGRESO">
+      <EntityTypeMapping TypeName="Model.ADM_CATEGORIA_EGRESO">
+        <MappingFragment StoreEntitySet="ADM_CATEGORIA_EGRESO">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="CATEGORIA" ColumnName="CATEGORIA" />
+          <ScalarProperty Name="DESCRIPCION" ColumnName="DESCRIPCION" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ADM_CLIENTES">
+      <EntityTypeMapping TypeName="Model.ADM_CLIENTES">
+        <MappingFragment StoreEntitySet="ADM_CLIENTES">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="NOMBRE" ColumnName="NOMBRE" />
+          <ScalarProperty Name="TELEFONO" ColumnName="TELEFONO" />
+          <ScalarProperty Name="DIRECCION" ColumnName="DIRECCION" />
+          <ScalarProperty Name="CORREO" ColumnName="CORREO" />
+          <ScalarProperty Name="FECHA_NACIMIENTO" ColumnName="FECHA_NACIMIENTO" />
+          <ScalarProperty Name="CREADO_EN" ColumnName="CREADO_EN" />
+          <ScalarProperty Name="CREADO_POR" ColumnName="CREADO_POR" />
+          <ScalarProperty Name="ACTUALIZADO_EN" ColumnName="ACTUALIZADO_EN" />
+          <ScalarProperty Name="ACTUALIZADO_POR" ColumnName="ACTUALIZADO_POR" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ADM_COLABORADORES">
+      <EntityTypeMapping TypeName="Model.ADM_COLABORADORES">
+        <MappingFragment StoreEntitySet="ADM_COLABORADORES">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="ID_SUCURSAL" ColumnName="ID_SUCURSAL" />
+          <ScalarProperty Name="ID_CARGO" ColumnName="ID_CARGO" />
+          <ScalarProperty Name="DESCRIPCION" ColumnName="DESCRIPCION" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ADM_EGRESOS">
+      <EntityTypeMapping TypeName="Model.ADM_EGRESOS">
+        <MappingFragment StoreEntitySet="ADM_EGRESOS">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="ID_CATEGORIA_EGRESO" ColumnName="ID_CATEGORIA_EGRESO" />
+          <ScalarProperty Name="DESCRIPCION" ColumnName="DESCRIPCION" />
+          <ScalarProperty Name="COSTO" ColumnName="COSTO" />
+          <ScalarProperty Name="FECHA_EGRESO" ColumnName="FECHA_EGRESO" />
+          <ScalarProperty Name="CREADO_EN" ColumnName="CREADO_EN" />
+          <ScalarProperty Name="CREADO_POR" ColumnName="CREADO_POR" />
+          <ScalarProperty Name="ACTUALIZADO_EN" ColumnName="ACTUALIZADO_EN" />
+          <ScalarProperty Name="ACTUALIZADO_POR" ColumnName="ACTUALIZADO_POR" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ADM_HOSPITALES">
+      <EntityTypeMapping TypeName="Model.ADM_HOSPITALES">
+        <MappingFragment StoreEntitySet="ADM_HOSPITALES">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="CODIGO" ColumnName="CODIGO" />
+          <ScalarProperty Name="NOMBRE" ColumnName="NOMBRE" />
+          <ScalarProperty Name="ID_PAIS" ColumnName="ID_PAIS" />
+          <ScalarProperty Name="ID_DEPARTAMENTO" ColumnName="ID_DEPARTAMENTO" />
+          <ScalarProperty Name="ID_MUNICIPIO" ColumnName="ID_MUNICIPIO" />
+          <ScalarProperty Name="DIRECCION" ColumnName="DIRECCION" />
+          <ScalarProperty Name="CREADO_EN" ColumnName="CREADO_EN" />
+          <ScalarProperty Name="CREADO_POR" ColumnName="CREADO_POR" />
+          <ScalarProperty Name="ACTUALIZADO_EN" ColumnName="ACTUALIZADO_EN" />
+          <ScalarProperty Name="ACTUALIZADO_POR" ColumnName="ACTUALIZADO_POR" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ADM_LABORATORIOS">
+      <EntityTypeMapping TypeName="Model.ADM_LABORATORIOS">
+        <MappingFragment StoreEntitySet="ADM_LABORATORIOS">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="NOMBRE" ColumnName="NOMBRE" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ADM_METODO_PAGO">
+      <EntityTypeMapping TypeName="Model.ADM_METODO_PAGO">
+        <MappingFragment StoreEntitySet="ADM_METODO_PAGO">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="NOMBRE" ColumnName="NOMBRE" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ADM_OTROS_INGRESOS">
+      <EntityTypeMapping TypeName="Model.ADM_OTROS_INGRESOS">
+        <MappingFragment StoreEntitySet="ADM_OTROS_INGRESOS">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="ID_METODO_PAGO" ColumnName="ID_METODO_PAGO" />
+          <ScalarProperty Name="CONCEPTO" ColumnName="CONCEPTO" />
+          <ScalarProperty Name="MONTO" ColumnName="MONTO" />
+          <ScalarProperty Name="FECHA_INGRESO" ColumnName="FECHA_INGRESO" />
+          <ScalarProperty Name="CREADO_EN" ColumnName="CREADO_EN" />
+          <ScalarProperty Name="CREADO_POR" ColumnName="CREADO_POR" />
+          <ScalarProperty Name="ACTUALIZADO_EN" ColumnName="ACTUALIZADO_EN" />
+          <ScalarProperty Name="ACTUALIZADO_POR" ColumnName="ACTUALIZADO_POR" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ADM_SUCURSALES">
+      <EntityTypeMapping TypeName="Model.ADM_SUCURSALES">
+        <MappingFragment StoreEntitySet="ADM_SUCURSALES">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="CODIGO" ColumnName="CODIGO" />
+          <ScalarProperty Name="NOMBRE" ColumnName="NOMBRE" />
+          <ScalarProperty Name="ID_PAIS" ColumnName="ID_PAIS" />
+          <ScalarProperty Name="ID_DEPARTAMENTO" ColumnName="ID_DEPARTAMENTO" />
+          <ScalarProperty Name="ID_MUNICIPIO" ColumnName="ID_MUNICIPIO" />
+          <ScalarProperty Name="TELEFONO" ColumnName="TELEFONO" />
+          <ScalarProperty Name="CORREO" ColumnName="CORREO" />
+          <ScalarProperty Name="DIRECCION" ColumnName="DIRECCION" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="PAT_EXAMEN_CAMBIO_PRECIO">
+      <EntityTypeMapping TypeName="Model.PAT_EXAMEN_CAMBIO_PRECIO">
+        <MappingFragment StoreEntitySet="PAT_EXAMEN_CAMBIO_PRECIO">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="ID_EXAMEN" ColumnName="ID_EXAMEN" />
+          <ScalarProperty Name="ID_USUARIO_SOLICITA" ColumnName="ID_USUARIO_SOLICITA" />
+          <ScalarProperty Name="ID_USUARIO_AUTORIZA" ColumnName="ID_USUARIO_AUTORIZA" />
+          <ScalarProperty Name="PRECIO_SOLICITA" ColumnName="PRECIO_SOLICITA" />
+          <ScalarProperty Name="RAZON" ColumnName="RAZON" />
+          <ScalarProperty Name="FECHA_SOLICITA" ColumnName="FECHA_SOLICITA" />
+          <ScalarProperty Name="ESTADO_SOLICITUD" ColumnName="ESTADO_SOLICITUD" />
+          <ScalarProperty Name="PRECIO_AUTORIZA" ColumnName="PRECIO_AUTORIZA" />
+          <ScalarProperty Name="FECHA_AUTIROZA" ColumnName="FECHA_AUTIROZA" />
+          <ScalarProperty Name="OBSERVACION" ColumnName="OBSERVACION" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="PAT_EXAMEN_ESTADOS">
+      <EntityTypeMapping TypeName="Model.PAT_EXAMEN_ESTADOS">
+        <MappingFragment StoreEntitySet="PAT_EXAMEN_ESTADOS">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="ID_EXAMEN" ColumnName="ID_EXAMEN" />
+          <ScalarProperty Name="ID_USUARIO" ColumnName="ID_USUARIO" />
+          <ScalarProperty Name="ESTADO" ColumnName="ESTADO" />
+          <ScalarProperty Name="FECHA" ColumnName="FECHA" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="PAT_EXAMENES">
+      <EntityTypeMapping TypeName="Model.PAT_EXAMENES">
+        <MappingFragment StoreEntitySet="PAT_EXAMENES">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="CODIGO" ColumnName="CODIGO" />
+          <ScalarProperty Name="CODIGO_BARRA" ColumnName="CODIGO_BARRA" />
+          <ScalarProperty Name="ID_HOSPITAL" ColumnName="ID_HOSPITAL" />
+          <ScalarProperty Name="ID_TIPO_MUESTRA" ColumnName="ID_TIPO_MUESTRA" />
+          <ScalarProperty Name="ID_PACIENTE" ColumnName="ID_PACIENTE" />
+          <ScalarProperty Name="ID_CLIENTE" ColumnName="ID_CLIENTE" />
+          <ScalarProperty Name="DIAGNOSTICO_CLINICO" ColumnName="DIAGNOSTICO_CLINICO" />
+          <ScalarProperty Name="HISTORIA_CLINICA" ColumnName="HISTORIA_CLINICA" />
+          <ScalarProperty Name="TRATAMIENTO" ColumnName="TRATAMIENTO" />
+          <ScalarProperty Name="BIOPSIAS_PREVIAS" ColumnName="BIOPSIAS_PREVIAS" />
+          <ScalarProperty Name="DESCRIPCION" ColumnName="DESCRIPCION" />
+          <ScalarProperty Name="DIAGNOSTICO" ColumnName="DIAGNOSTICO" />
+          <ScalarProperty Name="MACROSCOPICO" ColumnName="MACROSCOPICO" />
+          <ScalarProperty Name="MICROSCOPICO" ColumnName="MICROSCOPICO" />
+          <ScalarProperty Name="ESTADO_PAGO" ColumnName="ESTADO_PAGO" />
+          <ScalarProperty Name="ID_ASEGURADORA" ColumnName="ID_ASEGURADORA" />
+          <ScalarProperty Name="PRECIO_BASE" ColumnName="PRECIO_BASE" />
+          <ScalarProperty Name="PRECIO_PAGO" ColumnName="PRECIO_PAGO" />
+          <ScalarProperty Name="ESTADO" ColumnName="ESTADO" />
+          <ScalarProperty Name="MOTIVO_RECHAZO" ColumnName="MOTIVO_RECHAZO" />
+          <ScalarProperty Name="ID_PATOLOGO" ColumnName="ID_PATOLOGO" />
+          <ScalarProperty Name="ID_COLABORADOR" ColumnName="ID_COLABORADOR" />
+          <ScalarProperty Name="CREADO_EN" ColumnName="CREADO_EN" />
+          <ScalarProperty Name="CREADO_POR" ColumnName="CREADO_POR" />
+          <ScalarProperty Name="ACTUALIZADO_EN" ColumnName="ACTUALIZADO_EN" />
+          <ScalarProperty Name="ACTUALIZADO_POR" ColumnName="ACTUALIZADO_POR" />
+          <ScalarProperty Name="PAGO_CLIENTE" ColumnName="PAGO_CLIENTE" />
+          <ScalarProperty Name="PAGO_ASEGURADORA" ColumnName="PAGO_ASEGURADORA" />
+          <ScalarProperty Name="FECHA_PAGO_CLIENTE" ColumnName="FECHA_PAGO_CLIENTE" />
+          <ScalarProperty Name="FECHA_PAGO_ASEGURADORA" ColumnName="FECHA_PAGO_ASEGURADORA" />
+          <ScalarProperty Name="PORCENTAJE_ASEGURADORA" ColumnName="PORCENTAJE_ASEGURADORA" />
+          <ScalarProperty Name="FECHA_REPORTE" ColumnName="FECHA_REPORTE" />
+          <ScalarProperty Name="FECHA_RECIBIDA" ColumnName="FECHA_RECIBIDA" />
+          <ScalarProperty Name="ID_METODOPAGO" ColumnName="ID_METODOPAGO" />
+          <ScalarProperty Name="ESTADO_PAGO_ASEGURADORA" ColumnName="ESTADO_PAGO_ASEGURADORA" />
+          <ScalarProperty Name="ID_METODO_PAGO_ASEGURADORA" ColumnName="ID_METODO_PAGO_ASEGURADORA" />
+          <ScalarProperty Name="APLICO_PAGO_CLIENTE" ColumnName="APLICO_PAGO_CLIENTE" />
+          <ScalarProperty Name="APLICO_PAGO_ASEGURADORA" ColumnName="APLICO_PAGO_ASEGURADORA" />
+          <ScalarProperty Name="ID_SUCURSAL" ColumnName="ID_SUCURSAL" />
+          <ScalarProperty Name="ID_CAMPANIA" ColumnName="ID_CAMPANIA" />
+          <ScalarProperty Name="ESTADO_COLABORADOR" ColumnName="ESTADO_COLABORADOR" />
+          <ScalarProperty Name="ID_ASIGNO" ColumnName="ID_ASIGNO" />
+          <ScalarProperty Name="FECHA_ASIGNACION" ColumnName="FECHA_ASIGNACION" />
+          <ScalarProperty Name="REFERENCIA" ColumnName="REFERENCIA" />
+          <ScalarProperty Name="ES_POSITIVO" ColumnName="ES_POSITIVO" />
+          <ScalarProperty Name="AUDIO_MACRO" ColumnName="AUDIO_MACRO" />
+          <ScalarProperty Name="EXPEDIENTE" ColumnName="EXPEDIENTE" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="PAT_EXAMENES_IMAGENES">
+      <EntityTypeMapping TypeName="Model.PAT_EXAMENES_IMAGENES">
+        <MappingFragment StoreEntitySet="PAT_EXAMENES_IMAGENES">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="ID_EXAMEN" ColumnName="ID_EXAMEN" />
+          <ScalarProperty Name="TIPO_MUESTA" ColumnName="TIPO_MUESTA" />
+          <ScalarProperty Name="FOTO" ColumnName="FOTO" />
+          <ScalarProperty Name="FOTO_TIPO" ColumnName="FOTO_TIPO" />
+          <ScalarProperty Name="FOTO_NOMBRE" ColumnName="FOTO_NOMBRE" />
+          <ScalarProperty Name="RUTA_FOTO_FS" ColumnName="RUTA_FOTO_FS" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="PAT_EXAMENES_PLANTILLAS">
+      <EntityTypeMapping TypeName="Model.PAT_EXAMENES_PLANTILLAS">
+        <MappingFragment StoreEntitySet="PAT_EXAMENES_PLANTILLAS">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="ID_EXAMEN" ColumnName="ID_EXAMEN" />
+          <ScalarProperty Name="NOMBRE_PLANTILLA" ColumnName="NOMBRE_PLANTILLA" />
+          <ScalarProperty Name="TIPO_PLANTILLA" ColumnName="TIPO_PLANTILLA" />
+          <ScalarProperty Name="PLANTILLA" ColumnName="PLANTILLA" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="PAT_NOTIFICACIONES">
+      <EntityTypeMapping TypeName="Model.PAT_NOTIFICACIONES">
+        <MappingFragment StoreEntitySet="PAT_NOTIFICACIONES">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="DESCRIPCION" ColumnName="DESCRIPCION" />
+          <ScalarProperty Name="ID_USUARIO" ColumnName="ID_USUARIO" />
+          <ScalarProperty Name="FECHA_CREACION" ColumnName="FECHA_CREACION" />
+          <ScalarProperty Name="ARCHIVO" ColumnName="ARCHIVO" />
+          <ScalarProperty Name="ID_REMITENTE" ColumnName="ID_REMITENTE" />
+          <ScalarProperty Name="ESTADO" ColumnName="ESTADO" />
+          <ScalarProperty Name="ARCHIVO_NOMBRE" ColumnName="ARCHIVO_NOMBRE" />
+          <ScalarProperty Name="ARCHIVO_TIPO" ColumnName="ARCHIVO_TIPO" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="PAT_PACIENTES">
+      <EntityTypeMapping TypeName="Model.PAT_PACIENTES">
+        <MappingFragment StoreEntitySet="PAT_PACIENTES">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="NOMBRE" ColumnName="NOMBRE" />
+          <ScalarProperty Name="SEXO" ColumnName="SEXO" />
+          <ScalarProperty Name="EDAD" ColumnName="EDAD" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="PAT_SOLICITUD">
+      <EntityTypeMapping TypeName="Model.PAT_SOLICITUD">
+        <MappingFragment StoreEntitySet="PAT_SOLICITUD">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="SOLICITUD" ColumnName="SOLICITUD" />
+          <ScalarProperty Name="CODIGO_BARRA" ColumnName="CODIGO_BARRA" />
+          <ScalarProperty Name="ID_HOSPITAL" ColumnName="ID_HOSPITAL" />
+          <ScalarProperty Name="ID_TIPO_MUESTRA" ColumnName="ID_TIPO_MUESTRA" />
+          <ScalarProperty Name="ID_PACIENTE" ColumnName="ID_PACIENTE" />
+          <ScalarProperty Name="ID_CLIENTE" ColumnName="ID_CLIENTE" />
+          <ScalarProperty Name="DESCRIPCION" ColumnName="DESCRIPCION" />
+          <ScalarProperty Name="ESTADO" ColumnName="ESTADO" />
+          <ScalarProperty Name="ID_COLABORADOR" ColumnName="ID_COLABORADOR" />
+          <ScalarProperty Name="CREADO_EN" ColumnName="CREADO_EN" />
+          <ScalarProperty Name="CREADO_POR" ColumnName="CREADO_POR" />
+          <ScalarProperty Name="ACTUALIZADO_EN" ColumnName="ACTUALIZADO_EN" />
+          <ScalarProperty Name="ACTUALIZADO_POR" ColumnName="ACTUALIZADO_POR" />
+          <ScalarProperty Name="FECHA_MUESTRA" ColumnName="FECHA_MUESTRA" />
+          <ScalarProperty Name="ESTADO_COLABORADOR" ColumnName="ESTADO_COLABORADOR" />
+          <ScalarProperty Name="ID_ASIGNO" ColumnName="ID_ASIGNO" />
+          <ScalarProperty Name="FECHA_ASIGNACION" ColumnName="FECHA_ASIGNACION" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="PAT_TIPO_EXAMEN">
+      <EntityTypeMapping TypeName="Model.PAT_TIPO_EXAMEN">
+        <MappingFragment StoreEntitySet="PAT_TIPO_EXAMEN">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="NOMBRE" ColumnName="NOMBRE" />
+          <ScalarProperty Name="CODIGO" ColumnName="CODIGO" />
+          <ScalarProperty Name="ACTIVO" ColumnName="ACTIVO" />
+          <ScalarProperty Name="MACROSCOPICO" ColumnName="MACROSCOPICO" />
+          <ScalarProperty Name="MICROSCOPICO" ColumnName="MICROSCOPICO" />
+          <ScalarProperty Name="DIAGNOSTICO" ColumnName="DIAGNOSTICO" />
+          <ScalarProperty Name="CORRELATIVO" ColumnName="CORRELATIVO" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="PAT_TIPO_EXAMEN_PRECIOS">
+      <EntityTypeMapping TypeName="Model.PAT_TIPO_EXAMEN_PRECIOS">
+        <MappingFragment StoreEntitySet="PAT_TIPO_EXAMEN_PRECIOS">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="ID_TIPO_EXAMEN" ColumnName="ID_TIPO_EXAMEN" />
+          <ScalarProperty Name="NOMBRE" ColumnName="NOMBRE" />
+          <ScalarProperty Name="PRECIO" ColumnName="PRECIO" />
+          <ScalarProperty Name="PREDETERMINADO" ColumnName="PREDETERMINADO" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="PAT_TIPO_MUESTRA">
+      <EntityTypeMapping TypeName="Model.PAT_TIPO_MUESTRA">
+        <MappingFragment StoreEntitySet="PAT_TIPO_MUESTRA">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="NOMBRE" ColumnName="NOMBRE" />
+          <ScalarProperty Name="ID_TIPO_EXAMEN" ColumnName="ID_TIPO_EXAMEN" />
+          <ScalarProperty Name="PRECIO" ColumnName="PRECIO" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="SEG_ACCESO_USUARIO">
+      <EntityTypeMapping TypeName="Model.SEG_ACCESO_USUARIO">
+        <MappingFragment StoreEntitySet="SEG_ACCESO_USUARIO">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="ID_MODULO" ColumnName="ID_MODULO" />
+          <ScalarProperty Name="ID_OPCION" ColumnName="ID_OPCION" />
+          <ScalarProperty Name="ID_ROL" ColumnName="ID_ROL" />
+          <ScalarProperty Name="ACCESO" ColumnName="ACCESO" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="SEG_LOG_AUDITORIA">
+      <EntityTypeMapping TypeName="Model.SEG_LOG_AUDITORIA">
+        <MappingFragment StoreEntitySet="SEG_LOG_AUDITORIA">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="TABLA" ColumnName="TABLA" />
+          <ScalarProperty Name="CAMPO" ColumnName="CAMPO" />
+          <ScalarProperty Name="ID_ORIGEN" ColumnName="ID_ORIGEN" />
+          <ScalarProperty Name="ACCION" ColumnName="ACCION" />
+          <ScalarProperty Name="FECHA_HORA" ColumnName="FECHA_HORA" />
+          <ScalarProperty Name="VALOR_ANTERIOR" ColumnName="VALOR_ANTERIOR" />
+          <ScalarProperty Name="VALOR_ACTUAL" ColumnName="VALOR_ACTUAL" />
+          <ScalarProperty Name="USUARIO" ColumnName="USUARIO" />
+          <ScalarProperty Name="IP" ColumnName="IP" />
+          <ScalarProperty Name="HOST" ColumnName="HOST" />
+          <ScalarProperty Name="FECHA_HORA_REAL" ColumnName="FECHA_HORA_REAL" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="SEG_MODULO">
+      <EntityTypeMapping TypeName="Model.SEG_MODULO">
+        <MappingFragment StoreEntitySet="SEG_MODULO">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="DESCRIPCION" ColumnName="DESCRIPCION" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="SEG_OPCION">
+      <EntityTypeMapping TypeName="Model.SEG_OPCION">
+        <MappingFragment StoreEntitySet="SEG_OPCION">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="ID_MODULO" ColumnName="ID_MODULO" />
+          <ScalarProperty Name="ID_PADRE" ColumnName="ID_PADRE" />
+          <ScalarProperty Name="DESCRIPCION" ColumnName="DESCRIPCION" />
+          <ScalarProperty Name="URL" ColumnName="URL" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="SEG_PARAMETRO">
+      <EntityTypeMapping TypeName="Model.SEG_PARAMETRO">
+        <MappingFragment StoreEntitySet="SEG_PARAMETRO">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="CODIGO" ColumnName="CODIGO" />
+          <ScalarProperty Name="VALOR" ColumnName="VALOR" />
+          <ScalarProperty Name="DESCRIPCION" ColumnName="DESCRIPCION" />
+          <ScalarProperty Name="ID_MODULO" ColumnName="ID_MODULO" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="SEG_PERMISO">
+      <EntityTypeMapping TypeName="Model.SEG_PERMISO">
+        <MappingFragment StoreEntitySet="SEG_PERMISO">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="CODIGO" ColumnName="CODIGO" />
+          <ScalarProperty Name="DESCRIPCION" ColumnName="DESCRIPCION" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="SEG_ROL">
+      <EntityTypeMapping TypeName="Model.SEG_ROL">
+        <MappingFragment StoreEntitySet="SEG_ROL">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="NOMBRE" ColumnName="NOMBRE" />
+          <ScalarProperty Name="DESCRIPCION" ColumnName="DESCRIPCION" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="SEG_ROL_PERMISO">
+      <EntityTypeMapping TypeName="Model.SEG_ROL_PERMISO">
+        <MappingFragment StoreEntitySet="SEG_ROL_PERMISO">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="ID_ROL" ColumnName="ID_ROL" />
+          <ScalarProperty Name="ID_PERMISO" ColumnName="ID_PERMISO" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="SEG_ROL_USUARIO">
+      <EntityTypeMapping TypeName="Model.SEG_ROL_USUARIO">
+        <MappingFragment StoreEntitySet="SEG_ROL_USUARIO">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="ID_ROL" ColumnName="ID_ROL" />
+          <ScalarProperty Name="ID_DOCTOR" ColumnName="ID_DOCTOR" />
+          <ScalarProperty Name="IS_DOCTOR" ColumnName="IS_DOCTOR" />
+          <ScalarProperty Name="IS_PATOLOGO" ColumnName="IS_PATOLOGO" />
+          <ScalarProperty Name="USUARIO" ColumnName="USUARIO" />
+          <ScalarProperty Name="CLAVE" ColumnName="CLAVE" />
+          <ScalarProperty Name="NOMBRE" ColumnName="NOMBRE" />
+          <ScalarProperty Name="CORREO" ColumnName="CORREO" />
+          <ScalarProperty Name="FOTO" ColumnName="FOTO" />
+          <ScalarProperty Name="FOTO_TIPO" ColumnName="FOTO_TIPO" />
+          <ScalarProperty Name="ESTADO" ColumnName="ESTADO" />
+          <ScalarProperty Name="IS_COLABORADOR" ColumnName="IS_COLABORADOR" />
+          <ScalarProperty Name="ID_COLABORADOR" ColumnName="ID_COLABORADOR" />
+          <ScalarProperty Name="FIRMA" ColumnName="FIRMA" />
+          <ScalarProperty Name="FIRMA_TIPO" ColumnName="FIRMA_TIPO" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="SEG_USUARIOS_CLIENTES">
+      <EntityTypeMapping TypeName="Model.SEG_USUARIOS_CLIENTES">
+        <MappingFragment StoreEntitySet="SEG_USUARIOS_CLIENTES">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="ID_USUARIO" ColumnName="ID_USUARIO" />
+          <ScalarProperty Name="ID_CLIENTES" ColumnName="ID_CLIENTES" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="SEG_USUARIOS_HOSPITALES">
+      <EntityTypeMapping TypeName="Model.SEG_USUARIOS_HOSPITALES">
+        <MappingFragment StoreEntitySet="SEG_USUARIOS_HOSPITALES">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="ID_USUARIO" ColumnName="ID_USUARIO" />
+          <ScalarProperty Name="ID_HOSPITALES" ColumnName="ID_HOSPITALES" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="VIEW_CAMPANIAS">
+      <EntityTypeMapping TypeName="Model.VIEW_CAMPANIAS">
+        <MappingFragment StoreEntitySet="VIEW_CAMPANIAS">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="ID_LABORATORIO" ColumnName="ID_LABORATORIO" />
+          <ScalarProperty Name="LABORATORIO" ColumnName="LABORATORIO" />
+          <ScalarProperty Name="ID_TIPO_EXAMEN" ColumnName="ID_TIPO_EXAMEN" />
+          <ScalarProperty Name="TIPO_EXAMEN" ColumnName="TIPO_EXAMEN" />
+          <ScalarProperty Name="NOMBRE" ColumnName="NOMBRE" />
+          <ScalarProperty Name="DESCRIPCION" ColumnName="DESCRIPCION" />
+          <ScalarProperty Name="CANTIDAD_TOTAL" ColumnName="CANTIDAD_TOTAL" />
+          <ScalarProperty Name="CANTIDAD_USADOS" ColumnName="CANTIDAD_USADOS" />
+          <ScalarProperty Name="CANTIDAD_DISPONIBLE" ColumnName="CANTIDAD_DISPONIBLE" />
+          <ScalarProperty Name="PRECIO_CONJUNTO" ColumnName="PRECIO_CONJUNTO" />
+          <ScalarProperty Name="PRECIO_UNITARIO" ColumnName="PRECIO_UNITARIO" />
+          <ScalarProperty Name="ESTADO" ColumnName="ESTADO" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="VIEW_COMPARATIVO_MES_ANIO">
+      <EntityTypeMapping TypeName="Model.VIEW_COMPARATIVO_MES_ANIO">
+        <MappingFragment StoreEntitySet="VIEW_COMPARATIVO_MES_ANIO">
+          <ScalarProperty Name="anio" ColumnName="anio" />
+          <ScalarProperty Name="N_mes" ColumnName="N_mes" />
+          <ScalarProperty Name="mes" ColumnName="mes" />
+          <ScalarProperty Name="Contador" ColumnName="Contador" />
+          <ScalarProperty Name="Valor" ColumnName="Valor" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="VIEW_DASH_ACTUAL_ANTERIOR">
+      <EntityTypeMapping TypeName="Model.VIEW_DASH_ACTUAL_ANTERIOR">
+        <MappingFragment StoreEntitySet="VIEW_DASH_ACTUAL_ANTERIOR">
+          <ScalarProperty Name="ANIO_N" ColumnName="ANIO_N" />
+          <ScalarProperty Name="MES" ColumnName="MES" />
+          <ScalarProperty Name="CONTADOR" ColumnName="CONTADOR" />
+          <ScalarProperty Name="VALOR" ColumnName="VALOR" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="VIEW_DASH_EXAMEN_X_TIPO">
+      <EntityTypeMapping TypeName="Model.VIEW_DASH_EXAMEN_X_TIPO">
+        <MappingFragment StoreEntitySet="VIEW_DASH_EXAMEN_X_TIPO">
+          <ScalarProperty Name="NOMBRE" ColumnName="NOMBRE" />
+          <ScalarProperty Name="CANTIDAD" ColumnName="CANTIDAD" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="VIEW_EXAMENES">
+      <EntityTypeMapping TypeName="Model.VIEW_EXAMENES">
+        <MappingFragment StoreEntitySet="VIEW_EXAMENES">
+          <ScalarProperty Name="ID_EXAMEN" ColumnName="ID_EXAMEN" />
+          <ScalarProperty Name="CODIGO" ColumnName="CODIGO" />
+          <ScalarProperty Name="ESTADO_EXAMEN" ColumnName="ESTADO_EXAMEN" />
+          <ScalarProperty Name="ID_TIPO_EXAMEN" ColumnName="ID_TIPO_EXAMEN" />
+          <ScalarProperty Name="EXAMEN" ColumnName="EXAMEN" />
+          <ScalarProperty Name="ID_TIPO_MUESTRA" ColumnName="ID_TIPO_MUESTRA" />
+          <ScalarProperty Name="MUESTRA" ColumnName="MUESTRA" />
+          <ScalarProperty Name="ID_PACIENTE" ColumnName="ID_PACIENTE" />
+          <ScalarProperty Name="PACIENTE" ColumnName="PACIENTE" />
+          <ScalarProperty Name="ID_CLIENTE" ColumnName="ID_CLIENTE" />
+          <ScalarProperty Name="CLIENTE" ColumnName="CLIENTE" />
+          <ScalarProperty Name="ID_HOSPITAL" ColumnName="ID_HOSPITAL" />
+          <ScalarProperty Name="HOSPITAL" ColumnName="HOSPITAL" />
+          <ScalarProperty Name="ID_PATOLOGO" ColumnName="ID_PATOLOGO" />
+          <ScalarProperty Name="PATOLOGO" ColumnName="PATOLOGO" />
+          <ScalarProperty Name="ID_ASEGURADORA" ColumnName="ID_ASEGURADORA" />
+          <ScalarProperty Name="ASEGURADORA" ColumnName="ASEGURADORA" />
+          <ScalarProperty Name="PORCENTAJE_ASEGURADORA" ColumnName="PORCENTAJE_ASEGURADORA" />
+          <ScalarProperty Name="PRECIO_BASE" ColumnName="PRECIO_BASE" />
+          <ScalarProperty Name="PRECIO_PAGO" ColumnName="PRECIO_PAGO" />
+          <ScalarProperty Name="PAGO_CLIENTE" ColumnName="PAGO_CLIENTE" />
+          <ScalarProperty Name="ESTADO_PAGO_CLIENTE" ColumnName="ESTADO_PAGO_CLIENTE" />
+          <ScalarProperty Name="ID_METODO_PAGO_CLIENTE" ColumnName="ID_METODO_PAGO_CLIENTE" />
+          <ScalarProperty Name="METODO_PAGO_CLIENTE" ColumnName="METODO_PAGO_CLIENTE" />
+          <ScalarProperty Name="FECHA_PAGO_CLIENTE" ColumnName="FECHA_PAGO_CLIENTE" />
+          <ScalarProperty Name="PAGO_ASEGURADORA" ColumnName="PAGO_ASEGURADORA" />
+          <ScalarProperty Name="ESTADO_PAGO_ASEGURADORA" ColumnName="ESTADO_PAGO_ASEGURADORA" />
+          <ScalarProperty Name="ID_METODO_PAGO_ASEGURADORA" ColumnName="ID_METODO_PAGO_ASEGURADORA" />
+          <ScalarProperty Name="METODO_PAGO_ASEGURADORA" ColumnName="METODO_PAGO_ASEGURADORA" />
+          <ScalarProperty Name="FECHA_PAGO_ASEGURADORA" ColumnName="FECHA_PAGO_ASEGURADORA" />
+          <ScalarProperty Name="ESTADO_PAGO_TOTAL" ColumnName="ESTADO_PAGO_TOTAL" />
+          <ScalarProperty Name="CREADO_EN" ColumnName="CREADO_EN" />
+          <ScalarProperty Name="ID_CREADO_POR" ColumnName="ID_CREADO_POR" />
+          <ScalarProperty Name="CREADO_POR" ColumnName="CREADO_POR" />
+          <ScalarProperty Name="ACTUALIZADO_EN" ColumnName="ACTUALIZADO_EN" />
+          <ScalarProperty Name="ID_ACTUALIZADO_POR" ColumnName="ID_ACTUALIZADO_POR" />
+          <ScalarProperty Name="ACTUALIZADO_POR" ColumnName="ACTUALIZADO_POR" />
+          <ScalarProperty Name="ID_COLABORADOR" ColumnName="ID_COLABORADOR" />
+          <ScalarProperty Name="COLABORADOR" ColumnName="COLABORADOR" />
+          <ScalarProperty Name="ESTADO_COLABORADOR" ColumnName="ESTADO_COLABORADOR" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="VIEW_IMAGEN_DIAGNOSTICO_EXAMEN">
+      <EntityTypeMapping TypeName="Model.VIEW_IMAGEN_DIAGNOSTICO_EXAMEN">
+        <MappingFragment StoreEntitySet="VIEW_IMAGEN_DIAGNOSTICO_EXAMEN">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="ID_EXAMEN" ColumnName="ID_EXAMEN" />
+          <ScalarProperty Name="FOTO" ColumnName="FOTO" />
+          <ScalarProperty Name="FOTO_NOMBRE" ColumnName="FOTO_NOMBRE" />
+          <ScalarProperty Name="RUTA_FOTO_FS" ColumnName="RUTA_FOTO_FS" />
+          <ScalarProperty Name="TIPO_MUESTA" ColumnName="TIPO_MUESTA" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="VIEW_IMAGEN_MACROSCOPICO_EXAMEN">
+      <EntityTypeMapping TypeName="Model.VIEW_IMAGEN_MACROSCOPICO_EXAMEN">
+        <MappingFragment StoreEntitySet="VIEW_IMAGEN_MACROSCOPICO_EXAMEN">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="ID_EXAMEN" ColumnName="ID_EXAMEN" />
+          <ScalarProperty Name="FOTO" ColumnName="FOTO" />
+          <ScalarProperty Name="FOTO_NOMBRE" ColumnName="FOTO_NOMBRE" />
+          <ScalarProperty Name="RUTA_FOTO_FS" ColumnName="RUTA_FOTO_FS" />
+          <ScalarProperty Name="TIPO_MUESTA" ColumnName="TIPO_MUESTA" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="VIEW_IMAGEN_MICROSCOPICO_EXAMEN">
+      <EntityTypeMapping TypeName="Model.VIEW_IMAGEN_MICROSCOPICO_EXAMEN">
+        <MappingFragment StoreEntitySet="VIEW_IMAGEN_MICROSCOPICO_EXAMEN">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="ID_EXAMEN" ColumnName="ID_EXAMEN" />
+          <ScalarProperty Name="FOTO" ColumnName="FOTO" />
+          <ScalarProperty Name="FOTO_NOMBRE" ColumnName="FOTO_NOMBRE" />
+          <ScalarProperty Name="RUTA_FOTO_FS" ColumnName="RUTA_FOTO_FS" />
+          <ScalarProperty Name="TIPO_MUESTA" ColumnName="TIPO_MUESTA" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="VIEW_MONITOR">
+      <EntityTypeMapping TypeName="Model.VIEW_MONITOR">
+        <MappingFragment StoreEntitySet="VIEW_MONITOR">
+          <ScalarProperty Name="TIPO" ColumnName="TIPO" />
+          <ScalarProperty Name="ACTUAL" ColumnName="ACTUAL" />
+          <ScalarProperty Name="SIGUIENTE" ColumnName="SIGUIENTE" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="VIEW_PARETO_PAGOS_PENDIENTES">
+      <EntityTypeMapping TypeName="Model.VIEW_PARETO_PAGOS_PENDIENTES">
+        <MappingFragment StoreEntitySet="VIEW_PARETO_PAGOS_PENDIENTES">
+          <ScalarProperty Name="nombre" ColumnName="nombre" />
+          <ScalarProperty Name="pendientes" ColumnName="pendientes" />
+          <ScalarProperty Name="examenes" ColumnName="examenes" />
+          <ScalarProperty Name="acumulados" ColumnName="acumulados" />
+          <ScalarProperty Name="eqv" ColumnName="eqv" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="VIEW_RESULTADO_EXAMEN">
+      <EntityTypeMapping TypeName="Model.VIEW_RESULTADO_EXAMEN">
+        <MappingFragment StoreEntitySet="VIEW_RESULTADO_EXAMEN">
+          <ScalarProperty Name="ID_EXAMEN" ColumnName="ID_EXAMEN" />
+          <ScalarProperty Name="TIPO_EXAMEN" ColumnName="TIPO_EXAMEN" />
+          <ScalarProperty Name="CODIGO" ColumnName="CODIGO" />
+          <ScalarProperty Name="CODIGO_BARRA" ColumnName="CODIGO_BARRA" />
+          <ScalarProperty Name="ID_HOSPITAL" ColumnName="ID_HOSPITAL" />
+          <ScalarProperty Name="HOSPITAL" ColumnName="HOSPITAL" />
+          <ScalarProperty Name="ID_TIPO_MUESTRA" ColumnName="ID_TIPO_MUESTRA" />
+          <ScalarProperty Name="MUESTRA" ColumnName="MUESTRA" />
+          <ScalarProperty Name="ID_PACIENTE" ColumnName="ID_PACIENTE" />
+          <ScalarProperty Name="PACIENTE" ColumnName="PACIENTE" />
+          <ScalarProperty Name="SEXO" ColumnName="SEXO" />
+          <ScalarProperty Name="EDAD" ColumnName="EDAD" />
+          <ScalarProperty Name="ID_CLIENTE" ColumnName="ID_CLIENTE" />
+          <ScalarProperty Name="MEDICO" ColumnName="MEDICO" />
+          <ScalarProperty Name="ID_ASEGURADORA" ColumnName="ID_ASEGURADORA" />
+          <ScalarProperty Name="ASEGURADORA" ColumnName="ASEGURADORA" />
+          <ScalarProperty Name="DIAGNOSTICO" ColumnName="DIAGNOSTICO" />
+          <ScalarProperty Name="MACROSCOPICO" ColumnName="MACROSCOPICO" />
+          <ScalarProperty Name="MICROSCOPICO" ColumnName="MICROSCOPICO" />
+          <ScalarProperty Name="ESTADO" ColumnName="ESTADO" />
+          <ScalarProperty Name="FECHA_REPORTE" ColumnName="FECHA_REPORTE" />
+          <ScalarProperty Name="FECHA_RECIBIDA" ColumnName="FECHA_RECIBIDA" />
+          <ScalarProperty Name="MACRO" ColumnName="MACRO" />
+          <ScalarProperty Name="MICRO" ColumnName="MICRO" />
+          <ScalarProperty Name="DIAG" ColumnName="DIAG" />
+          <ScalarProperty Name="FIRMA" ColumnName="FIRMA" />
+          <ScalarProperty Name="PATOLOGO" ColumnName="PATOLOGO" />
+          <ScalarProperty Name="EXPEDIENTE" ColumnName="EXPEDIENTE" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="VIEW_TIPO_EXAMEN">
+      <EntityTypeMapping TypeName="Model.VIEW_TIPO_EXAMEN">
+        <MappingFragment StoreEntitySet="VIEW_TIPO_EXAMEN">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="NOMBRE" ColumnName="NOMBRE" />
+          <ScalarProperty Name="CODIGO" ColumnName="CODIGO" />
+          <ScalarProperty Name="ACTIVO" ColumnName="ACTIVO" />
+          <ScalarProperty Name="MACROSCOPICO" ColumnName="MACROSCOPICO" />
+          <ScalarProperty Name="MICROSCOPICO" ColumnName="MICROSCOPICO" />
+          <ScalarProperty Name="DIAGNOSTICO" ColumnName="DIAGNOSTICO" />
+          <ScalarProperty Name="CORRELATIVO" ColumnName="CORRELATIVO" />
+          <ScalarProperty Name="PLANTILLA_MACROSCOPICO" ColumnName="PLANTILLA_MACROSCOPICO" />
+          <ScalarProperty Name="PLANTILLA_MICROSCOPICO" ColumnName="PLANTILLA_MICROSCOPICO" />
+          <ScalarProperty Name="PLANTILLA_DIAGNOSTICO" ColumnName="PLANTILLA_DIAGNOSTICO" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="VIEW_EXAMENES1">
+      <EntityTypeMapping TypeName="Model.VIEW_EXAMENES1">
+        <MappingFragment StoreEntitySet="VIEW_EXAMENES1">
+          <ScalarProperty Name="CODIGO" ColumnName="CODIGO" />
+          <ScalarProperty Name="ESTADO_EXAMEN" ColumnName="ESTADO_EXAMEN" />
+          <ScalarProperty Name="ID_TIPO_EXAMEN" ColumnName="ID_TIPO_EXAMEN" />
+          <ScalarProperty Name="EXAMEN" ColumnName="EXAMEN" />
+          <ScalarProperty Name="ID_TIPO_MUESTRA" ColumnName="ID_TIPO_MUESTRA" />
+          <ScalarProperty Name="MUESTRA" ColumnName="MUESTRA" />
+          <ScalarProperty Name="ID_PACIENTE" ColumnName="ID_PACIENTE" />
+          <ScalarProperty Name="PACIENTE" ColumnName="PACIENTE" />
+          <ScalarProperty Name="ID_CLIENTE" ColumnName="ID_CLIENTE" />
+          <ScalarProperty Name="CLIENTE" ColumnName="CLIENTE" />
+          <ScalarProperty Name="ID_HOSPITAL" ColumnName="ID_HOSPITAL" />
+          <ScalarProperty Name="HOSPITAL" ColumnName="HOSPITAL" />
+          <ScalarProperty Name="ID_PATOLOGO" ColumnName="ID_PATOLOGO" />
+          <ScalarProperty Name="PATOLOGO" ColumnName="PATOLOGO" />
+          <ScalarProperty Name="ID_ASEGURADORA" ColumnName="ID_ASEGURADORA" />
+          <ScalarProperty Name="ASEGURADORA" ColumnName="ASEGURADORA" />
+          <ScalarProperty Name="PORCENTAJE_ASEGURADORA" ColumnName="PORCENTAJE_ASEGURADORA" />
+          <ScalarProperty Name="PRECIO_BASE" ColumnName="PRECIO_BASE" />
+          <ScalarProperty Name="PRECIO_PAGO" ColumnName="PRECIO_PAGO" />
+          <ScalarProperty Name="PAGO_CLIENTE" ColumnName="PAGO_CLIENTE" />
+          <ScalarProperty Name="ESTADO_PAGO_CLIENTE" ColumnName="ESTADO_PAGO_CLIENTE" />
+          <ScalarProperty Name="ID_METODO_PAGO_CLIENTE" ColumnName="ID_METODO_PAGO_CLIENTE" />
+          <ScalarProperty Name="METODO_PAGO_CLIENTE" ColumnName="METODO_PAGO_CLIENTE" />
+          <ScalarProperty Name="FECHA_PAGO_CLIENTE" ColumnName="FECHA_PAGO_CLIENTE" />
+          <ScalarProperty Name="PAGO_ASEGURADORA" ColumnName="PAGO_ASEGURADORA" />
+          <ScalarProperty Name="ESTADO_PAGO_ASEGURADORA" ColumnName="ESTADO_PAGO_ASEGURADORA" />
+          <ScalarProperty Name="ID_METODO_PAGO_ASEGURADORA" ColumnName="ID_METODO_PAGO_ASEGURADORA" />
+          <ScalarProperty Name="METODO_PAGO_ASEGURADORA" ColumnName="METODO_PAGO_ASEGURADORA" />
+          <ScalarProperty Name="FECHA_PAGO_ASEGURADORA" ColumnName="FECHA_PAGO_ASEGURADORA" />
+          <ScalarProperty Name="ESTADO_PAGO_TOTAL" ColumnName="ESTADO_PAGO_TOTAL" />
+          <ScalarProperty Name="CREADO_EN" ColumnName="CREADO_EN" />
+          <ScalarProperty Name="ID_CREADO_POR" ColumnName="ID_CREADO_POR" />
+          <ScalarProperty Name="CREADO_POR" ColumnName="CREADO_POR" />
+          <ScalarProperty Name="ACTUALIZADO_EN" ColumnName="ACTUALIZADO_EN" />
+          <ScalarProperty Name="ID_ACTUALIZADO_POR" ColumnName="ID_ACTUALIZADO_POR" />
+          <ScalarProperty Name="ACTUALIZADO_POR" ColumnName="ACTUALIZADO_POR" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <FunctionImportMapping FunctionName="Model.Store.FN_BALANCE_INGRESOS" FunctionImportName="FN_BALANCE_INGRESOS">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="Model.FN_BALANCE_INGRESOS_Result">
+          <ScalarProperty Name="INGRESOS" ColumnName="INGRESOS" />
+          <ScalarProperty Name="INGRESOS_RANGO" ColumnName="INGRESOS_RANGO" />
+          <ScalarProperty Name="INGRESOS_FUERA_RANGO" ColumnName="INGRESOS_FUERA_RANGO" />
+          <ScalarProperty Name="PAGOS_CLIENTE" ColumnName="PAGOS_CLIENTE" />
+          <ScalarProperty Name="PAGOS_ASEGURADORA" ColumnName="PAGOS_ASEGURADORA" />
+          <ScalarProperty Name="OTROS_INGRESOS" ColumnName="OTROS_INGRESOS" />
+          <ScalarProperty Name="TOTAL_INGRESOS" ColumnName="TOTAL_INGRESOS" />
+          <ScalarProperty Name="EGRESOS" ColumnName="EGRESOS" />
+          <ScalarProperty Name="BALANCE" ColumnName="BALANCE" />
+          <ScalarProperty Name="PENDIENTE_RANGO" ColumnName="PENDIENTE_RANGO" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionName="Model.Store.FN_EGRESOS_RANGO" FunctionImportName="FN_EGRESOS_RANGO">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="Model.FN_EGRESOS_RANGO_Result">
+          <ScalarProperty Name="CATEGORIA" ColumnName="CATEGORIA" />
+          <ScalarProperty Name="DESCRIPCION" ColumnName="DESCRIPCION" />
+          <ScalarProperty Name="COSTO" ColumnName="COSTO" />
+          <ScalarProperty Name="FECHA" ColumnName="FECHA" />
+          <ScalarProperty Name="USUARIO" ColumnName="USUARIO" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionName="Model.Store.FN_ESTADO_CUENTA" FunctionImportName="FN_ESTADO_CUENTA">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="Model.FN_ESTADO_CUENTA_Result">
+          <ScalarProperty Name="ID_EXAMEN" ColumnName="ID_EXAMEN" />
+          <ScalarProperty Name="CODIGO" ColumnName="CODIGO" />
+          <ScalarProperty Name="FECHA" ColumnName="FECHA" />
+          <ScalarProperty Name="PACIENTE" ColumnName="PACIENTE" />
+          <ScalarProperty Name="EXAMEN" ColumnName="EXAMEN" />
+          <ScalarProperty Name="MUESTRA" ColumnName="MUESTRA" />
+          <ScalarProperty Name="VALOR" ColumnName="VALOR" />
+          <ScalarProperty Name="CLIENTE" ColumnName="CLIENTE" />
+          <ScalarProperty Name="ESTADO_EXAMEN" ColumnName="ESTADO_EXAMEN" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionName="Model.Store.FN_INGRESOS_EN_RANGO" FunctionImportName="FN_INGRESOS_EN_RANGO">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="Model.FN_INGRESOS_EN_RANGO_Result">
+          <ScalarProperty Name="CODIGO" ColumnName="CODIGO" />
+          <ScalarProperty Name="PACIENTE" ColumnName="PACIENTE" />
+          <ScalarProperty Name="CLIENTE" ColumnName="CLIENTE" />
+          <ScalarProperty Name="HOSPITAL" ColumnName="HOSPITAL" />
+          <ScalarProperty Name="PATOLOGO" ColumnName="PATOLOGO" />
+          <ScalarProperty Name="ASEGURADORA" ColumnName="ASEGURADORA" />
+          <ScalarProperty Name="EXAMEN" ColumnName="EXAMEN" />
+          <ScalarProperty Name="MUESTRA" ColumnName="MUESTRA" />
+          <ScalarProperty Name="INGRESO" ColumnName="INGRESO" />
+          <ScalarProperty Name="PAGO_CLIENTE" ColumnName="PAGO_CLIENTE" />
+          <ScalarProperty Name="PAGO_SEGURO" ColumnName="PAGO_SEGURO" />
+          <ScalarProperty Name="CREADO" ColumnName="CREADO" />
+          <ScalarProperty Name="FECHA_PAGO_CLIENTE" ColumnName="FECHA_PAGO_CLIENTE" />
+          <ScalarProperty Name="METODO_PAGO_CLIENTE" ColumnName="METODO_PAGO_CLIENTE" />
+          <ScalarProperty Name="FECHA_PAGO_ASEGURADORA" ColumnName="FECHA_PAGO_ASEGURADORA" />
+          <ScalarProperty Name="METODO_PAGO_ASEGURADORA" ColumnName="METODO_PAGO_ASEGURADORA" />
+          <ScalarProperty Name="ESTADO_PAGO_CLIENTE" ColumnName="ESTADO_PAGO_CLIENTE" />
+          <ScalarProperty Name="ESTADO_PAGO_ASEGURADORA" ColumnName="ESTADO_PAGO_ASEGURADORA" />
+          <ScalarProperty Name="ESTADO_PAGO_TOTAL" ColumnName="ESTADO_PAGO_TOTAL" />
+          <ScalarProperty Name="CREADO_POR" ColumnName="CREADO_POR" />
+          <ScalarProperty Name="ACTUALIZADO" ColumnName="ACTUALIZADO" />
+          <ScalarProperty Name="ACTUALIZADO_POR" ColumnName="ACTUALIZADO_POR" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionName="Model.Store.FN_INGRESOS_FUERA_RANGO" FunctionImportName="FN_INGRESOS_FUERA_RANGO">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="Model.FN_INGRESOS_FUERA_RANGO_Result">
+          <ScalarProperty Name="CODIGO" ColumnName="CODIGO" />
+          <ScalarProperty Name="PACIENTE" ColumnName="PACIENTE" />
+          <ScalarProperty Name="CLIENTE" ColumnName="CLIENTE" />
+          <ScalarProperty Name="HOSPITAL" ColumnName="HOSPITAL" />
+          <ScalarProperty Name="PATOLOGO" ColumnName="PATOLOGO" />
+          <ScalarProperty Name="ASEGURADORA" ColumnName="ASEGURADORA" />
+          <ScalarProperty Name="EXAMEN" ColumnName="EXAMEN" />
+          <ScalarProperty Name="MUESTRA" ColumnName="MUESTRA" />
+          <ScalarProperty Name="INGRESO" ColumnName="INGRESO" />
+          <ScalarProperty Name="PAGO_CLIENTE" ColumnName="PAGO_CLIENTE" />
+          <ScalarProperty Name="PAGO_SEGURO" ColumnName="PAGO_SEGURO" />
+          <ScalarProperty Name="CREADO" ColumnName="CREADO" />
+          <ScalarProperty Name="FECHA_PAGO_CLIENTE" ColumnName="FECHA_PAGO_CLIENTE" />
+          <ScalarProperty Name="METODO_PAGO_CLIENTE" ColumnName="METODO_PAGO_CLIENTE" />
+          <ScalarProperty Name="FECHA_PAGO_ASEGURADORA" ColumnName="FECHA_PAGO_ASEGURADORA" />
+          <ScalarProperty Name="METODO_PAGO_ASEGURADORA" ColumnName="METODO_PAGO_ASEGURADORA" />
+          <ScalarProperty Name="ESTADO_PAGO_CLIENTE" ColumnName="ESTADO_PAGO_CLIENTE" />
+          <ScalarProperty Name="ESTADO_PAGO_ASEGURADORA" ColumnName="ESTADO_PAGO_ASEGURADORA" />
+          <ScalarProperty Name="ESTADO_PAGO_TOTAL" ColumnName="ESTADO_PAGO_TOTAL" />
+          <ScalarProperty Name="CREADO_POR" ColumnName="CREADO_POR" />
+          <ScalarProperty Name="ACTUALIZADO" ColumnName="ACTUALIZADO" />
+          <ScalarProperty Name="ACTUALIZADO_POR" ColumnName="ACTUALIZADO_POR" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionName="Model.Store.FN_OTROS_INGRESOS_RANGO" FunctionImportName="FN_OTROS_INGRESOS_RANGO">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="Model.FN_OTROS_INGRESOS_RANGO_Result">
+          <ScalarProperty Name="NOMBRE" ColumnName="NOMBRE" />
+          <ScalarProperty Name="CONCEPTO" ColumnName="CONCEPTO" />
+          <ScalarProperty Name="MONTO" ColumnName="MONTO" />
+          <ScalarProperty Name="FECHA" ColumnName="FECHA" />
+          <ScalarProperty Name="USUARIO" ColumnName="USUARIO" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionName="Model.Store.FN_PENDIENTES_EN_RANGO" FunctionImportName="FN_PENDIENTES_EN_RANGO">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="Model.FN_PENDIENTES_EN_RANGO_Result">
+          <ScalarProperty Name="CODIGO" ColumnName="CODIGO" />
+          <ScalarProperty Name="PACIENTE" ColumnName="PACIENTE" />
+          <ScalarProperty Name="CLIENTE" ColumnName="CLIENTE" />
+          <ScalarProperty Name="HOSPITAL" ColumnName="HOSPITAL" />
+          <ScalarProperty Name="PATOLOGO" ColumnName="PATOLOGO" />
+          <ScalarProperty Name="ASEGURADORA" ColumnName="ASEGURADORA" />
+          <ScalarProperty Name="EXAMEN" ColumnName="EXAMEN" />
+          <ScalarProperty Name="MUESTRA" ColumnName="MUESTRA" />
+          <ScalarProperty Name="INGRESO" ColumnName="INGRESO" />
+          <ScalarProperty Name="PAGO_CLIENTE" ColumnName="PAGO_CLIENTE" />
+          <ScalarProperty Name="PAGO_SEGURO" ColumnName="PAGO_SEGURO" />
+          <ScalarProperty Name="CREADO" ColumnName="CREADO" />
+          <ScalarProperty Name="FECHA_PAGO_CLIENTE" ColumnName="FECHA_PAGO_CLIENTE" />
+          <ScalarProperty Name="FECHA_PAGO_ASEGURADORA" ColumnName="FECHA_PAGO_ASEGURADORA" />
+          <ScalarProperty Name="ESTADO_PAGO_CLIENTE" ColumnName="ESTADO_PAGO_CLIENTE" />
+          <ScalarProperty Name="ESTADO_PAGO_ASEGURADORA" ColumnName="ESTADO_PAGO_ASEGURADORA" />
+          <ScalarProperty Name="ESTADO_PAGO_TOTAL" ColumnName="ESTADO_PAGO_TOTAL" />
+          <ScalarProperty Name="CREADO_POR" ColumnName="CREADO_POR" />
+          <ScalarProperty Name="ACTUALIZADO" ColumnName="ACTUALIZADO" />
+          <ScalarProperty Name="ACTUALIZADO_POR" ColumnName="ACTUALIZADO_POR" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+  </EntityContainerMapping>
+</Mapping>

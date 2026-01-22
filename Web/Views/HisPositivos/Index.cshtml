@@ -1,0 +1,108 @@
+﻿@using Blo
+@using Model
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@section Scripts {
+    <script type='text/javascript'>
+        $(document).ready(function () {
+            var grid;
+
+            editando = false;
+
+
+            //AQUI SE ESTABLACEN LAS PROPIEDADES Y EVENTOS DEL GRID
+            grid = $("#gridExamenes").grid({
+                uiLibrary: "bootstrap",
+                minWidth: 600,
+                autoLoad: false,
+                columns: [
+                    { field: "CODIGO", title: "Codigo", sortable: true },
+                    { field: "FECHA_RECIBIDA", title: "Fecha Examen", width: 100, align: 'center', type: 'date', format: 'dd/mm/yyyy', sortable: true },
+                    { field: "CLIENTE", title: "Doctor" },
+                    { field: "TIPO_MUESTRA", title: "Tipo de Muestra" },
+                    { field: "PACIENTE", title: "Paciente" },
+                    { field: "PATOLOGO", title: "Patólogo" },
+                    { field: "ESTADO", title: "Estado", sortable: true },
+                    { title: "", field: "Accion", width: 40 }
+
+                ],
+                pager: { enable: true, limit: 10, sizes: [5, 10, 20, 100] }
+            });
+
+            grid.clear();
+            grid.reload();
+
+               grid.on("cellDataBound", function (e, $wrapper, id, column, record) {
+                 if (column.field == "Accion") {
+                     if (record.ESTADO == '@PAT_EXAMENES.ESTADO_FINALIZADO') {
+                         $wrapper.html('<a target="_blank" title="Imprimir" href="../LabExamenesDiagnostico/Reporte?id=' + record.ID +'">' +
+                             '<span class="glyphicon glyphicon-print btn bg-black btn-xs"></span></a>');
+                     }
+                 }
+             });
+
+               //EVENTO QUE PERMITE BUSCAR POR TODOS LOS CAMPOS
+               function Search() {
+                   grid.reload({ page: 1, searchString: $("#txtBuscar").val() });
+               }
+
+               $('#txtBuscar').keypress(function (e) {
+                   if (e.which == 13) {
+                       Search();
+                   }
+               });
+
+               //EVENTOS DE BOTONES
+               $("#btnBuscar").on("click", Search);
+
+
+             //Anular ENTER en etiquetas input
+            $('textarea').keypress(function (e) {
+                if (e.which == 13) {
+                    return false;
+                }
+            })
+
+
+         });
+    </script>
+}
+
+<!-- Content Header (Page header) -->
+<section class="content-header">
+    <h1>
+        RESULTADO EXAMENES
+        <small>POSITIVOS</small>
+    </h1>
+</section>
+
+
+<!-- Main content -->
+<section class="content" style="padding-top:0; padding-bottom:0; ">
+    <div class="box box-primary" style="margin-bottom:0; ">
+        <div class="box-body">
+
+            <div class="row">
+
+                <div class="input-group pull-right">
+                    <input type="text" id="txtBuscar" class="form-control" placeholder="Buscar ...">
+                    <span class="input-group-btn">
+                        <button type="submit" id="btnBuscar" class="btn btn-primary"><span class='glyphicon glyphicon glyphicon-search'></span></button>
+                    </span>
+                </div>
+
+            </div>
+
+
+
+            <div class="table-responsive" style="overflow-y: hidden; ">
+                <input id="ID" type="hidden" name="ID" value="">
+                <input id="ID_CLIENTE" type="hidden" name="ID_CLIENTE" value="@ViewBag.ID_CLIENTE">
+                @*Definicion de tabla y origen da datos (Metodo del controller)*@
+                <table id="gridExamenes" data-source="@Url.Action("GetPositivos")"></table>
+            </div>
+        </div>
+    </div><!-- /.box -->
+</section><!-- /.content -->

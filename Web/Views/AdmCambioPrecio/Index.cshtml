@@ -1,0 +1,313 @@
+﻿@using Blo
+@using Model
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@section Scripts {
+    <script type='text/javascript'>
+        $(document).ready(function () {
+            var gridA;
+            var gridB;
+
+
+
+         //ANALIZAR SELECCION MULTIPLE (GRID) ASEGURADORA
+        $("#btnAplicar").on("click", function () {
+            bootbox.confirm("@PropertiesBlo.msgConfirmacion", function (result) {
+                if (result) {
+                    var ids = gridA.getSelections();
+
+                    if (ids.length > 0) {
+                        $.ajax({ url: '@Url.Action("SaveCambioPrecio")', type: "POST", data: $("#formCambioPrecio").serialize() })
+                           .done(function (data, textStatus, jqXHR) {
+                               Mensajes(data.mensaje);
+                               gridA.reload();
+                           })
+                           .fail(function (data, textStatus, jqXHR) {
+                               $().toastmessage('showErrorToast', "@PropertiesBlo.msgFallo");
+                           });
+                    }
+                };
+            });
+        });
+            
+
+        //PERMITE LLENAR LOS CAMPOS CON SUS CORESPONDIENTES VALORES
+        function Edit(e) {
+            $("#ID").val(e.data.record.ID);
+            $("#ID_EXAMEN").val(e.data.record.ID_EXAMEN);
+            $("#PRECIO_ACTUAL").val(e.data.record.PRECIO);
+            $("#PRECIO_SOLICITA").val(e.data.record.PRECIO_SOLICITA);
+            $("#RAZON").val(e.data.record.RAZON);
+            $("#ESTADO_SOLICITUD").val(e.data.record.ESTADO_SOLICITUD);
+            $("#ESTADO_SOLICITUD").change();
+            $("#PRECIO_AUTORIZA").val(e.data.record.PRECIO_SOLICITA);
+            $("#myModalCambioPrecio").modal("show");
+        }
+
+
+        //AQUI SE ESTABLACEN LAS PROPIEDADES Y EVENTOS DEL GRID
+        gridA = $("#grid").grid({
+            uiLibrary: "bootstrap",
+            minWidth: 600,
+            //autoLoad: false,
+            //primaryKey: 'ID_EXAMEN',
+            //selectionType: 'multiple',
+            //selectionMethod: 'checkbox',
+//            inlineEditing: { mode: 'command' },
+            columns: [
+                { title: "", field: "Edit", width: 42, type: "icon", icon: "glyphicon-pencil btn btn-default btn-xs", tooltip: "Editar", events: { "click": Edit } },            
+                { field: "CODIGO", title: "Código", width: 80, align: 'center', sortable: true },
+                { field: "CLIENTE", title: "Cliente", width: 150, align: 'center', sortable: true },
+                { field: "PACIENTE", title: "Paciente", width: 150, align: 'center', sortable: true },
+                { field: "SOLICITA", title: "Solicitado por:", width: 150, align: 'center', sortable: true },
+                { field: "FECHA_SOLICITA", title: "Fecha Solicitado", width: 90, align: 'center', type: 'date', format: 'dd/mm/yyyy', sortable: true },
+                { field: "PRECIO_SOLICITA", title: "Precio Solicitado", align: 'right', width: 100, tmpl: "<span class='currency'>{PRECIO_SOLICITA}</span>", sortable: true },
+                { field: "PRECIO", title: "Precio Examen", align: 'right', width: 100, tmpl: "<span class='currency'>{PRECIO}</span>", sortable: true},
+                { field: "RAZON", title: "Motivo Solicitud:", width: 150, align: 'center', sortable: true },
+                { field: "ESTADO", title: "Estado", width: 90, align: 'center', sortable: true },
+                { field: "PRECIO_AUTORIZA", title: "Precio Autorizado", align: 'right', width: 100,  tmpl: "<span class='currency'>{PRECIO_AUTORIZA}</span>", sortable: true },
+                { field: "AUTORIZA", title: "Autorizado por:", width: 150, align: 'center', sortable: true },
+                { field: "FECHA_AUTIROZA", title: "Fecha Resolución", width: 90, align: 'center', type: 'date', format: 'dd/mm/yyyy', sortable: true },
+                { field: "OBSERVACION", title: "Observación:", width: 150, align: 'center', sortable: true },
+               
+            ],
+
+            pager: { enable: true, limit: 5, sizes: [5, 10, 20, 100] }
+        });
+        gridA.on('dataBound', function (e, records, totalRecords) {
+            $(".currency").inputmask({ removeMaskOnSubmit: true, autoUnmask: true, alias: "numeric", prefix: "$ ", groupSeparator: ',', autoGroup: true, digits: 2, digitsOptional: false, placeholder: '0' });
+        });
+        gridA.on('dataBound', function (e, records, totalRecords) {
+            $(".porcent").inputmask({ clearMaskOnLostFocus: false, removeMaskOnSubmit: true, autoUnmask: true, alias: "percentage", groupSeparator: ',', autoGroup: true, digits: 2, digitsOptional: false, placeholder: '0' });
+        });
+
+
+        //EVENTO QUE PERMITE BUSCAR POR TODOS LOS CAMPOS
+        function Search() {
+            gridA.reload({ page: 1, searchString: $("#txtBuscar").val() });
+        }
+
+
+        $('#txtBuscar').keypress(function (e) {
+            if (e.which == 13) {
+                Search();
+            }
+        });
+
+              //EVENTOS DE BOTONES
+        $("#btnBuscar").on("click", Search);
+
+             //Asignacion de Select2 a una clase CSS
+             $(".select2-single").select2({
+                 language: "es",
+                 width: '100%'
+             });
+
+
+                //REALIZA LA LLAMADA A UN MODAL PARA UN NUEVO REGISTRO
+             function AddCambioPrecio() {
+                 $("#myModalCambioPrecio").modal("show");
+                 $("#PRECIO_ACTUAL").val($("#PRECIO_PAGO").val());
+                // $("#ID_EXAMEN").val($("#ID").val());
+             }
+
+             $("#btnCambioPrecio").on("click", AddCambioPrecio);
+             //VALIDACIONES DEL FORMULARIO
+             $('#formCambioPrecio').formValidation({
+                   icon: {
+                       valid: 'glyphicon glyphicon-ok',
+                       invalid: 'glyphicon glyphicon-remove',
+                       validating: 'glyphicon glyphicon-refresh'
+                   },
+                   fields: {
+                       @*PRECIO_SOLICITADO: {
+                           validators: {
+                               notEmpty: {
+                                       message: '@PropertiesBlo.msgRequerido'
+                                    }
+                           }
+                    },*@
+                       ESTADO_SOLICITUD: {
+                           validators: {
+                               notEmpty: {
+                                       message: '@PropertiesBlo.msgRequerido'
+                                    }
+                           }
+                    }
+                }
+             })
+
+             //<<<<<FormValidation - Inicio de eventos de validacion>>>>>>>>>>
+             .on('success.field.fv', function (e, data) {
+               var $parent = data.element.parents('.form-group');
+               $parent.removeClass('has-success');
+               data.element.data('fv.icon').hide();
+             })
+             .on('success.form.fv', function (e) {
+               e.preventDefault();
+               var $form = $(e.target);
+               var bv = $form.data('formValidation');
+
+               //Envio de datos
+               $.ajax({ url: $form.attr('action'), type: "POST", data: $form.serialize() })
+                   .done(function (data, textStatus, jqXHR) {
+                       $("#myModalCambioPrecio").modal("hide");
+                       Mensajes(data.mensaje);
+                   })
+                   .fail(function (data, textStatus, jqXHR) {
+                       $("#myModalCambioPrecio").modal("hide");
+                       $().toastmessage('showErrorToast', "@PropertiesBlo.msgFallo");
+                   });
+               });
+
+             //AL CERRAR EL MODAL SE REESTABLECN LOS VALORES
+             $('#myModalCambioPrecio').on('hide.bs.modal', function () {
+                 $('#formCambioPrecio').trigger("reset"); // Resetea los valores de todos campos
+                 $("#formCambioPrecio").formValidation('resetForm'); // Elimina las clases de validacion
+                 gridA.reload({ page: 1, searchString: $("#txtBuscar").val() });
+             })
+
+         });
+    </script>
+}
+
+<!-- Content Header (Page header) -->
+<section class="content-header">
+    <h1>
+        GESTION DE SOLICITUDES
+        <small>ADMINISTRACION</small>
+    </h1>
+</section>
+
+
+<!-- Main content -->
+<section class="content" style="padding-top:0;padding-bottom:0;">
+    <div class="box box-primary" style="margin-bottom:0;">
+        <div class="box-body">
+
+            <div class="box box-primary box-solid">
+                <div class="box-header with-border">
+                    <h3 class="box-title">SOLICITUDES DE CAMBIO DE PRECIO</h3>
+                    <div class="box-tools pull-right">
+                        <button type="button" class="btn btn-box-tool" data-widget="collapse">
+                            <i class="fa fa-minus"></i>
+                        </button>
+                    </div>
+                </div>
+                <!-- /.box-header -->
+                <div class="box-body">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="input-group pull-right">
+                                <input type="text" id="txtBuscar" class="form-control" placeholder="Buscar por código, Cliente o Paciente">
+                                <span class="input-group-btn">
+                                    <button type="submit" id="btnBuscarAseguradora" class="form-control btn btn-primary"><span class='glyphicon glyphicon glyphicon-search'></span></button>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="table-responsive">
+                                @*Definicion de tabla y origen da datos (Metodo del controller)*@
+                                <table id="grid" data-source="@Url.Action("GetSolicitudes")"></table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- /.box-body -->
+                @*<div class="box-footer clearfix">
+                    <div class="row">*@
+                        @*<div class="col-md-3">
+                            <div class="form-group">
+                                <label>...</label>
+                                <button type="button" id="btnAplicar" class="form-control btn btn-primary"> Atender solicitud</button>
+                            </div>
+                        </div>*@                                 
+                        @*<div class="col-md-6">
+                            <div class="form-group">
+                                <label for="ESTADO_SOLICIUD">Resolucion:</label>                                
+                                <select id="ESTADO_SOLICIUD" name="ESTADO_SOLICIUD" class="form-control select2-single">                                    
+                                        <option value=1>APROBADO</option>
+                                    <option value=2>RECHAZADO</option>                                    
+                                </select>
+                                <button type="button" id="btnAplicar" class="form-control btn btn-primary"> Atender solicitud</button>
+                            </div>
+                        </div>*@
+                        @*<div class="col-md-6">
+                            <label for="OBSERVACION">Observación:</label>
+                            <textarea class="form-control " title="Observación" rows="3"  id="OBSERVACION" name="OBSERVACION"  maxlength="8000"></textarea>
+                        </div>*@
+                @*</div>
+            </div>*@
+
+
+
+        </div>
+
+
+</div>
+    </div><!-- /.box -->
+</section><!-- /.content -->
+
+<!--MODAL-->
+<div id='myModalCambioPrecio' class='modal fade' data-backdrop="static">
+    <div class="modal-dialog">
+        <form id="formCambioPrecio" action="AdmCambioPrecio/SaveCambioPrecio" method="post">
+            <div class="panel panel-primary">
+                <div class="panel-heading">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">x</button>
+                    Solicitud Cambio de precio
+                </div>
+                <div class="panel-body">
+                    <input id="ID" type="hidden" name="ID" value="">
+                    <input id="ID_EXAMEN" type="hidden" name="ID_EXAMEN">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="PRECIO_ACTUAL">Precio Actual:</label>
+                                <input class="form-control  currency" id="PRECIO_ACTUAL" name="PRECIO_ACTUAL" value="" type="text" maxlength="10" readonly />
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="PRECIO_SOLICITA">Precio Solicitado:</label>
+                                <input class="form-control  currency" id="PRECIO_SOLICITA" name="PRECIO_SOLICITA" type="text" required maxlength="10" readonly />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="RAZON">Justificación:</label>
+                        <textarea class="form-control " id="RAZON" name="RAZON" type="text" rows="3" maxlength="8000" readonly> </textarea>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="ESTADO_SOLICITUD">Estado:</label>
+                                <select id=ESTADO_SOLICITUD name=ESTADO_SOLICITUD class="form-control select2-single">
+                                    <option value=0>Solicitado</option>
+                                    <option value=1>Aprobado</option>
+                                    <option value=2>Rechazado</option>
+                                </select>
+                            </div>
+                            </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="PRECIO_AUTORIZA">Precio Autorizado:</label>
+                                <input class="form-control  currency" id="PRECIO_AUTORIZA" name="PRECIO_AUTORIZA" type="text" required maxlength="10" />
+                            </div>
+                            </div>
+                        </div>
+                            <div class="form-group">
+                                <label for="OBSERVACION">Observación:</label>
+                                <textarea class="form-control " id="OBSERVACION" name="OBSERVACION" type="text" rows="3" maxlength="8000"> </textarea>
+                            </div>
+                        </div>
+                        <div class="panel-footer text-right">
+                            <button class="btn btn-default" data-dismiss="modal">@PropertiesBlo.btnCancelar</button>
+                            <input type="submit" id="btnGuardarCambioPrecio" value="@PropertiesBlo.btnGuardar" class="btn btn-primary">
+                        </div>
+                    </div>
+</form>
+    </div>
+</div>

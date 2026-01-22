@@ -1,0 +1,152 @@
+@using Blo
+@using Model
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@section Scripts {
+    <script type='text/javascript'>
+
+        function Diagnostico(id) {
+            window.location.href = "../LabAgregarDiagnostico?id=" + id;
+        }
+
+
+        function VerSeguimiento(id) {
+                //Envio de datos
+                $.ajax({ url:"../LabExamenes/_VerSeguimiento" , type: "POST", data: {id:id} })
+                    .done(function (data, textStatus, jqXHR) {
+                        $("#Contenedor_VerSeguimiento").html(data);
+                        $("#myModalSeg").modal("show");
+                   })
+                   .fail(function (data, textStatus, jqXHR) {
+                       $().toastmessage('showErrorToast', "@PropertiesBlo.msgFallo");
+                   });
+        }
+
+        $(document).ready(function () {
+           var grid;
+
+             //AQUI SE ESTABLACEN LAS PROPIEDADES Y EVENTOS DEL GRID
+             grid = $("#gridExamenes").grid({
+                uiLibrary: "bootstrap",
+                minWidth: 600,
+                autoLoad: false,
+                columns: [
+                    { field: "CODIGO", title: "Codigo", width: 150,sortable: true },
+                    { field: "CREADO_EN", title: "Fecha", type: 'date', format: 'dd/mm/yyyy', width: 90},
+                   { field: "TIPO_MUESTRA", title: "Tipo de Muestra" },
+                   { field: "PACIENTE", title: "Paciente" },
+                   { field: "CLIENTE", title: "Médico Remitente" },
+                   { field:"PATOLOGO", title: "Patólogo"},
+                   { field:"ESTADO",title:"Estado",sortable: true },
+                   { title: "", field: "Accion", width: 100}
+                ],
+                pager: { enable: true, limit: 10, sizes: [5, 10, 20,100] }
+             });
+            
+
+             grid.clear();
+             grid.reload({ page: 1, idEstados: $("#idEstados").val(), idTipoMuestras: $("#idTipoMuestras").val()  });
+
+             grid.on("cellDataBound", function (e, $wrapper, id, column, record) {
+                 if (column.field == "Accion") {
+                     if (record.ESTADO == '@PAT_EXAMENES.ESTADO_FINALIZADO') {
+                         $wrapper.html('<a title="Ver Seguimiento" href="#"  onclick="VerSeguimiento(' + record.ID + ')">' +
+                             '<span class="glyphicon glyphicon-time btn btn-default btn-xs"></span></a>' + '&nbsp;' +
+                             '<a target="_blank" title="Imprimir" href="../LabExamenesDiagnostico/Reporte?id=' + record.ID + '">' +
+                             '<span class="glyphicon glyphicon-print btn bg-black btn-xs"></span></a>' + '&nbsp;' +
+                             '<a target="_self" title="Corregir" href="../LabAgregarDiagnostico?id=' + record.ID + '">' +
+                             '<span class="glyphicon glyphicon-refresh btn bg-red btn-xs"></span></a>');
+                     }
+                     else {
+                         $wrapper.html(
+                             '<a title="Ver Seguimiento" href="#"  onclick="VerSeguimiento(' + record.ID + ')">' +
+                             '<span class="glyphicon glyphicon-time btn btn-default btn-xs"></span></a>' + '&nbsp;' +
+                             '<a title="Diagnóstico" href="#"  onclick="Diagnostico(' + record.ID + ')">' +
+                             '<span class="fa fa-heartbeat btn btn-success btn-xs"></span></a>');
+                     }
+                 }
+             });
+
+
+             //EVENTO QUE PERMITE BUSCAR POR TODOS LOS CAMPOS
+             function Search() {
+                 grid.reload({ page: 1, searchString: $("#txtBuscar").val() });
+             }
+
+             $('#txtBuscar').keypress(function (e) {
+                 if (e.which == 13) {
+                     Search();
+                 }
+             });
+
+             $("#idEstados").change(function () {
+                 grid.clear();
+                 grid.reload({ page: 1, idEstados: $("#idEstados").val(), idTipoMuestras: $("#idTipoMuestras").val() });
+             });
+
+             $("#idTipoMuestras").change(function () {
+                 grid.clear();
+                 grid.reload({ page: 1, idEstados: $("#idEstados").val(), idTipoMuestras: $("#idTipoMuestras").val() });
+             });
+
+        });
+     </script>
+}
+
+<!-- Content Header (Page header) -->
+<section class="content-header">
+   <h1>
+   EXAMENES
+       <small>LABORATORIO</small>
+   </h1>
+</section>
+
+
+<!-- Main content -->
+<section class="content" style="padding-top:0; padding-bottom:0; ">
+   <div class="box box-primary" style="margin-bottom:0; ">
+       <div class="box-body">
+           
+            <div class="row">
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <select id="idEstados" class="form-control">
+                            @foreach (var item in (List<string>)ViewBag.estados)
+                            {
+                                <option value="@item">@item</option>
+                            }
+                        </select>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <select id="idTipoMuestras" class="form-control">
+                            <option value="0">TODOS</option>
+                            @foreach (var item in (List<PAT_TIPO_MUESTRA>)ViewBag.tipoMuestras)
+                            {
+                                <option value=@item.ID>@item.NOMBRE</option>
+                            }
+                        </select>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="input-group pull-right">
+                        <input type="text" id="txtBuscar" class="form-control" placeholder="Buscar código o paciente">
+                        <span class="input-group-btn">
+                            <button type="submit" id="btnBuscar" class="btn btn-primary"><span class='glyphicon glyphicon glyphicon-search'></span></button>
+                        </span>
+                    </div>
+                </div>
+            </div>
+           <div class="table-responsive" style="overflow-y: hidden; ">
+               @*Definicion de tabla y origen da datos (Metodo del controller)*@
+               <table id="gridExamenes" data-source="@Url.Action("GetExamenes")"></table>
+           </div>
+       </div>
+   </div><!-- /.box -->
+</section><!-- /.content -->
+
+
+<div id="Contenedor_VerSeguimiento"></div>

@@ -1,0 +1,1180 @@
+@using Blo
+@using Model
+@{
+    PAT_SOLICITUD solicitud = (PAT_SOLICITUD)ViewBag.Solicitud;
+    var hospital = "";
+    var muestra = "";
+    var paciente = "";
+    var cliente = "";
+    var referencia = "";
+    if (solicitud != null)
+    {
+        hospital = solicitud.ID_HOSPITAL.ToString();
+        paciente = solicitud.ID_PACIENTE.ToString();
+        cliente = solicitud.ID_CLIENTE.ToString();
+        referencia = solicitud.SOLICITUD.ToString();
+        muestra = solicitud.ID_TIPO_MUESTRA.ToString();
+    }
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+
+}
+
+@section Scripts {
+    <script type='text/javascript'>
+
+
+        $(document).ready(function () {
+            var grid;
+
+            editando = false;
+
+            function LoadSolicitud() {
+
+                $("#ID").val(""); //campos ocultos
+                $("#ID_HOSPITAL").val(@hospital);
+                $("#ID_HOSPITAL").change();
+                $("#ID_TIPO_MUESTRA").val(@muestra);
+                $("#ID_TIPO_MUESTRA").change();
+                $("#ID_CLIENTE").val(@cliente);
+                $("#ID_CLIENTE").change();
+                $("#ID_ASEGURADORA").val(0);
+                $("#ID_ASEGURADORA").change();
+                $("#ID_PATOLOGO").val("");
+                $("#ID_PATOLOGO").change();
+                $("#ESTADO_PAGO").val(@PAT_EXAMENES.PAGO_PENDIENTE);
+                $("#ESTADO_PAGO").change();
+                $("#ID_SUCURSAL").val("");
+                $("#ID_SUCURSAL").change();
+                $("#ID_CAMPANIA").val("");
+                $("#ID_CAMPANIA").change();
+                $("#REFERENCIA").val("@referencia");
+                $("#ID_PACIENTE").val(@paciente);
+
+                $("#myModal").modal("show");
+            }
+
+            console.log("@ViewBag.cargarModal");
+
+            if ("@ViewBag.cargarModal" == "S") {
+                LoadSolicitud();
+            }
+
+            //PERMITE LLENAR LOS CAMPOS CON SUS CORESPONDIENTES VALORES
+            function Edit(e) {
+
+                editando =  true;
+
+                //ID Examen
+                $("#ID").val(e.data.record.ID);
+                //Hospital
+                $("#ID_HOSPITAL").val(e.data.record.ID_HOSPITAL);
+                $("#ID_HOSPITAL").change();
+                //Tipo Muestra
+                $("#ID_TIPO_MUESTRA").val(e.data.record.ID_TIPO_MUESTRA);
+                $("#ID_TIPO_MUESTRA").change();
+                //Campa a
+                CampaniasxTipoExamen(e.data.record.ID_TIPO_MUESTRA, e.data.record.ID_CAMPANIA);
+                //Sucursal
+                $("#ID_SUCURSAL").val(e.data.record.ID_SUCURSAL);
+                $("#ID_SUCURSAL").change();
+                //Cliente
+                $("#ID_CLIENTE").val(e.data.record.ID_CLIENTE);
+                $("#ID_CLIENTE").change();
+                //Patologo
+                $("#ID_PATOLOGO").val(e.data.record.ID_PATOLOGO);
+                $("#ID_PATOLOGO").change();
+                //Aseguradora
+                $("#ID_ASEGURADORA").val(e.data.record.ID_ASEGURADORA);
+                $("#ID_ASEGURADORA").change();
+                //Diagnostico clinico
+                $("#DIAGNOSTICO_CLINICO").val(e.data.record.DIAGNOSTICO_CLINICO);
+                //Historia Clinica
+                $("#HISTORIA_CLINICA").val(e.data.record.HISTORIA_CLINICA);
+                //Tratamiento
+                $("#TRATAMIENTO").val(e.data.record.TRATAMIENTO);
+                //Estudios Previos
+                $("#BIOPSIAS_PREVIAS").val(e.data.record.BIOPSIAS_PREVIAS);
+                //Descripcion
+                $("#DESCRIPCION").val(e.data.record.DESCRIPCION);
+
+                //Estado de pago
+                $("#ESTADO_PAGO").val(e.data.record.ESTADO_PAGO);
+                $("#ESTADO_PAGO").change();
+                //Metodo de pago
+                $("#ID_METODOPAGO").val(e.data.record.ID_METODOPAGO);
+                $("#ID_METODOPAGO").change();
+                //Precio pagado
+                $("#PRECIO_PAGO").val(e.data.record.PRECIO_PAGO);
+                $("#PRECIO_PAGO").change();
+                //EXPEDIENTE
+                $("#EXPEDIENTE").val(e.data.record.EXPEDIENTE);
+
+                //Deshabilitados
+
+
+                $("#PAGO_CLIENTE").val(e.data.record.PAGO_CLIENTE);
+                $("#PAGO_ASEGURADORA").val(e.data.record.PAGO_ASEGURADORA);
+                $("#PORCENTAJE_ASEGURADORA").val(e.data.record.PORCENTAJE_ASEGURADORA);
+
+                //Estado del examen
+                $("#ESTADO").val(e.data.record.ESTADO);
+
+               // editando = false;
+
+                $("#myModal").modal("show");
+            }
+
+
+            //REALIZA LA LLAMADA A UN MODAL PARA UN NUEVO REGUISTRO
+            function Add() {
+                $("#ID").val(""); //campos ocultos
+                $("#ID_HOSPITAL").val("");
+                $("#ID_HOSPITAL").change();
+                $("#ID_TIPO_MUESTRA").val("");
+                $("#ID_TIPO_MUESTRA").change();
+                $("#ID_CLIENTE").val("");
+                $("#ID_CLIENTE").change();
+                $("#ID_ASEGURADORA").val(0);
+                $("#ID_ASEGURADORA").change();
+                $("#ID_PATOLOGO").val("");
+                $("#ID_PATOLOGO").change();
+                $("#ESTADO_PAGO").val(@PAT_EXAMENES.PAGO_PENDIENTE);
+                $("#ESTADO_PAGO").change();
+                $("#ID_SUCURSAL").val("");
+                $("#ID_SUCURSAL").change();
+                $("#ID_CAMPANIA").val("");
+                $("#ID_CAMPANIA").change();
+                $("#REFERENCIA").val("");
+                $("#EXPEDIENTE").val("");
+
+                $("#myModal").modal("show");
+            }
+
+            //EVENTO PARA ELIMINAR UN REGISTRO
+            function Remove(e) {
+                bootbox.confirm("@PropertiesBlo.msgConfirmacion", function (result) {
+                    if (result) {
+                        $.ajax({ url: "../LabExamenes/Remove", type: "POST", data: { id: e.data.record.ID } })
+                            .done(function (data, textStatus, jqXHR) {
+                                grid.reload();
+                                Mensajes(data.mensaje);
+                            })
+                            .fail(function (data, textStatus, jqXHR) {
+                                $().toastmessage('showErrorToast', "@PropertiesBlo.msgFallo");
+                            });
+                    }
+                });
+            }
+
+           function VerSeguimiento(e) {
+               //Envio de datos
+               $.ajax({ url: "../LabExamenes/_VerSeguimiento", type: "POST", data: { id: e.data.record.ID} })
+                .done(function (data, textStatus, jqXHR) {
+                    $("#Contenedor_VerSeguimiento").html(data);
+                    $("#myModalSeg").modal("show");
+                })
+                .fail(function (data, textStatus, jqXHR) {
+                    $().toastmessage('showErrorToast', "@PropertiesBlo.msgFallo");
+                });
+            }
+
+
+            //AQUI SE ESTABLACEN LAS PROPIEDADES Y EVENTOS DEL GRID
+            grid = $("#gridExamenes").grid({
+                uiLibrary: "bootstrap",
+                minWidth: 600,
+                autoLoad: false,
+                columns: [
+                    { field: "CODIGO", title: "Codigo", sortable: true },
+                    { field: "HOSPITAL", title: "Hospital" },
+                    { field: "EXPEDIENTE", title: "Expediente" },
+                    { field: "TIPO_MUESTRA", title: "Tipo de Muestra" },
+                    { field: "PATOLOGO", title: "Pat logo" },
+                    { field: "ESTADO", title: "Estado", sortable: true },
+                    { title: "", field: "Reasignacion", width: 42, type: "icon", icon: "glyphicon glyphicon-repeat btn btn-primary btn-xs", tooltip: "Reasignaci n de Paciente", events: { "click": AddReasignacion } },
+                    { title: "", field: "Seguimiento", width: 42, type: "icon", icon: "glyphicon glyphicon-time btn btn-default btn-xs", tooltip: "Ver Seguimiento", events: { "click": VerSeguimiento } },
+                    { title: "", field: "Edit", width: 42, type: "icon", icon: "glyphicon-pencil btn btn-default btn-xs", tooltip: "Editar", events: { "click": Edit } },
+                    { title: "", field: "Delete", width: 42, type: "icon", icon: "glyphicon-trash btn btn-danger btn-xs", tooltip: "Eliminar", events: { "click": Remove } }
+                ],
+                pager: { enable: true, limit: 10, sizes: [5, 10, 20, 100] }
+            });
+
+            grid.clear();
+            grid.reload({ page: 1, idPaciente: $("#ID_PACIENTE").val() });
+
+            //EVENTOS DE BOTONES
+            $("#btnAgregarExamenes").on("click", Add);
+            $("#btnGuardarExamenes").on("click", function () {
+                bootbox.confirm("@PropertiesBlo.msgConfirmacion", function (result) {
+                    if (result)
+                        $("#formExamenes").submit();
+                });
+            });
+
+            //VALIDACIONES DEL FORMULARIO
+            $('#formExamenes').formValidation({
+                icon: {
+                    valid: 'glyphicon glyphicon-ok',
+                    invalid: 'glyphicon glyphicon-remove',
+                    validating: 'glyphicon glyphicon-refresh'
+                },
+                fields: {
+                    ID_CLIENTE: {
+                        validators: {
+                            notEmpty: {
+                                message: '@PropertiesBlo.msgRequerido'
+                            }
+                        }
+                    },
+                    ID_HOSPITAL: {
+                        validators: {
+                            notEmpty: {
+                                message: '@PropertiesBlo.msgRequerido'
+                            }
+                        }
+                    },
+                    ID_SUCURSAL: {
+                        validators: {
+                            notEmpty: {
+                                message: '@PropertiesBlo.msgRequerido'
+                            }
+                        }
+                    },
+                    ID_TIPO_MUESTRA: {
+                        validators: {
+                            notEmpty: {
+                                message: '@PropertiesBlo.msgRequerido'
+                            }
+                        }
+                    },
+                    ID_PATOLOGO: {
+                        validators: {
+                            notEmpty: {
+                                message: '@PropertiesBlo.msgRequerido'
+                            }
+                        }
+                    },
+                    ESTADO_PAGO: {
+                        validators: {
+                            notEmpty: {
+                                message: '@PropertiesBlo.msgRequerido'
+                            }
+                        }
+                    }
+                    @*,
+                    ID_METODOPAGO: {
+                        validators: {
+                            notEmpty: {
+                                message: '@PropertiesBlo.msgRequerido'
+                            }
+                        }
+                    },
+                    PRECIO_PAGO: {
+                        validators: {
+                            notEmpty: {
+                                message: '@PropertiesBlo.msgRequerido'
+                            }
+                        }
+                    }*@
+                }
+            })
+
+                //<<<<<FormValidation - Inicio de eventos de validacion>>>>>>>>>>
+                .on('success.field.fv', function (e, data) {
+                    var $parent = data.element.parents('.form-group');
+                    $parent.removeClass('has-success');
+                    data.element.data('fv.icon').hide();
+                })
+                .on('success.form.fv', function (e) {
+                    e.preventDefault();
+
+
+                  //  $("#PAGO_CLIENTE").prop("disabled", false);
+                  //  $("#PAGO_ASEGURADORA").prop("disabled", false);
+
+                    var $form = $(e.target);
+                    var bv = $form.data('formValidation');
+
+
+                        //Envio de datos
+                        $.ajax({ url: $form.attr('action'), type: "POST", data: $("#formExamenes").serialize() })
+                            .done(function (data, textStatus, jqXHR) {
+                                $("#myModal").modal("hide");
+                                Mensajes(data.mensaje);
+                                grid.reload();
+                            })
+                            .fail(function (data, textStatus, jqXHR) {
+                                $("#myModal").modal("hide");
+                                $().toastmessage('showErrorToast', "@PropertiesBlo.msgFallo");
+                            });
+
+
+                  //  $("#PAGO_CLIENTE").prop("disabled", true);
+                   // $("#PAGO_ASEGURADORA").prop("disabled", true);
+
+                });
+
+            //$("#PAGO_CLIENTE").prop("disabled", true);
+            //$("#PAGO_ASEGURADORA").prop("disabled", true);
+
+
+            //AL CERRAR EL MODAL SE REESTABLECN LOS VALORES
+            $('#myModal').on('hide.bs.modal', function () {
+                $('#formExamenes').trigger("reset"); // Resetea los valores de todos campos
+                $("#formExamenes").formValidation('resetForm'); // Elimina las clases de validacion
+            })
+
+
+            // ----------------SE COMENTO PARA MOSTRAR VALORES DE PAGO Y FORMA DE PAGO PARA EDICION------------------------/////
+            //$("#ESTADO_PAGO").change(function () {
+            //    if ($("#ESTADO_PAGO").val() == 0) {
+            //        $("#ID_METODOPAGO").prop("disabled", true);
+            //    }
+            //    else {
+            //        $("#ID_METODOPAGO").prop("disabled", false);
+            //    }
+            //    $("#ID_METODOPAGO").val("");
+            //        $("#ID_METODOPAGO").change();
+
+            //});
+
+
+            //function distribuir_pago() {
+            //    if ($("#ID_ASEGURADORA").val() == 0) {
+
+            //        $("#PORCENTAJE_ASEGURADORA").val(0);
+            //        $("#PAGO_ASEGURADORA").val(0);
+            //        $("#PAGO_CLIENTE").val($("#PRECIO_PAGO").val());
+            //    }
+            //    else {
+
+            //        var parteSeguro = ((parseFloat($("#PRECIO_PAGO").val()).toFixed(2) * parseFloat($("#PORCENTAJE_ASEGURADORA").val()).toFixed(2)) / 100).toFixed(2);
+            //        var parteCliente = parseFloat(parseFloat($("#PRECIO_PAGO").val()).toFixed(2) - parteSeguro  ).toFixed(2);
+            //        $("#PAGO_ASEGURADORA").val(parteSeguro);
+            //        $("#PAGO_CLIENTE").val(parteCliente);
+            //    }
+            //}
+
+
+            function distribuir_pago() {
+
+
+                var parteSeguro;
+                var parteCliente;
+
+
+                //if ($("#ID_ASEGURADORA").val() == 0) {
+
+                //    $("#PORCENTAJE_ASEGURADORA").val(0);
+                //    $("#PAGO_ASEGURADORA").val(0);
+                //    $("#PAGO_CLIENTE").val($("#PRECIO_PAGO").val());
+                //}
+
+                //else {
+                if ($("#PORCENTAJE_ASEGURADORA").val() != 0 && $("#ID_ASEGURADORA").val() != 0)
+                {
+                   parteSeguro = ((parseFloat($("#PRECIO_PAGO").val()).toFixed(2) * parseFloat($("#PORCENTAJE_ASEGURADORA").val()).toFixed(2)) / 100).toFixed(2);
+                   parteCliente = parseFloat(parseFloat($("#PRECIO_PAGO").val()).toFixed(2) - parteSeguro).toFixed(2);
+                    $("#PAGO_ASEGURADORA").val(parteSeguro);
+                    $("#PAGO_CLIENTE").val(parteCliente);
+
+                }
+
+            }
+
+
+            //$("#ID_ASEGURADORA").change(function () {
+            //    if ($("#ID_ASEGURADORA").val() == 0) {
+            //        $("#PORCENTAJE_ASEGURADORA").prop("disabled", true);
+            //    }
+            //    else {
+            //        $("#PORCENTAJE_ASEGURADORA").prop("disabled", false);
+            //    }
+            //    $("#PORCENTAJE_ASEGURADORA").val("");
+
+            //    distribuir_pago();
+            //});
+
+            //$("#PORCENTAJE_ASEGURADORA").focusout(function () {
+            //    distribuir_pago();
+
+            //});
+
+
+            // $("#PRECIO_PAGO").focusout(function () {
+            //     distribuir_pago();
+
+            // });
+
+
+            //AGREGAR MAS MUESTRAS //EVENTOS DE BOTONES
+             //REALIZA LA LLAMADA A UN MODAL PARA UN NUEVO REGUISTRO
+             function AddTipoMuestra() {
+                 $("#myModalTipoMuestra").modal("show");
+             }
+
+             $("#btnAgregarTipoMuestra").on("click", AddTipoMuestra);
+             //VALIDACIONES DEL FORMULARIO
+             $('#formTipoMuestra').formValidation({
+                   icon: {
+                       valid: 'glyphicon glyphicon-ok',
+                       invalid: 'glyphicon glyphicon-remove',
+                       validating: 'glyphicon glyphicon-refresh'
+                   },
+                   fields: {
+                       NOMBRE: {
+                           validators: {
+                               notEmpty: {
+                                       message: '@PropertiesBlo.msgRequerido'
+                                    }
+                           }
+                    },
+                       ID_TIPO_EXAMEN: {
+                           validators: {
+                               notEmpty: {
+                                       message: '@PropertiesBlo.msgRequerido'
+                                    }
+                           }
+                    },
+                }
+             })
+
+             //<<<<<FormValidation - Inicio de eventos de validacion>>>>>>>>>>
+             .on('success.field.fv', function (e, data) {
+               var $parent = data.element.parents('.form-group');
+               $parent.removeClass('has-success');
+               data.element.data('fv.icon').hide();
+             })
+             .on('success.form.fv', function (e) {
+               e.preventDefault();
+               var $form = $(e.target);
+               var bv = $form.data('formValidation');
+
+               //Envio de datos
+               $.ajax({ url: $form.attr('action'), type: "POST", data: $form.serialize() })
+                   .done(function (data, textStatus, jqXHR) {
+                       $("#myModalTipoMuestra").modal("hide");
+                       Mensajes(data.mensaje);
+
+                       $("#ID_TIPO_MUESTRA").empty();
+                       $.each(data.TiposMuestras, function (i, item) {
+                           $("#ID_TIPO_MUESTRA").append("<option value='" + item.ID + "'>" + item.NOMBRE + "</option>");
+                       });
+                       //Seleccionar valor predetermindo
+                       $("#ID_TIPO_MUESTRA").val(data.id);
+                       $("#ID_TIPO_MUESTRA").change();
+
+                   })
+                   .fail(function (data, textStatus, jqXHR) {
+                       $("#myModalTipoMuestra").modal("hide");
+                       $().toastmessage('showErrorToast', "@PropertiesBlo.msgFallo");
+                   });
+               });
+
+             //AL CERRAR EL MODAL SE REESTABLECN LOS VALORES
+             $('#myModalTipoMuestra').on('hide.bs.modal', function () {
+                   $('#formTipoMuestra').trigger("reset"); // Resetea los valores de todos campos
+                   $("#formTipoMuestra").formValidation('resetForm'); // Elimina las clases de validacion
+             })
+
+
+
+             //AGREGAR MAS HOSPITALES //EVENTOS DE BOTONES
+             //REALIZA LA LLAMADA A UN MODAL PARA UN NUEVO REGISTRO
+             function AddHospital() {
+                 $("#myModalHospital").modal("show");
+             }
+
+             $("#btnAgregarHospital").on("click", AddHospital);
+
+             function DescargarPrecio() {
+                 if ($("#ID_ASEGURADORA").val() != null && $("#ID_ASEGURADORA").val() != 0)
+                 {
+                     var win = window.open("../AdmAseguradora/DescargarArchivo?id=" + $("#ID_ASEGURADORA").val(), '_blank');
+                     win.focus();
+                }
+             }
+
+             $("#btnDescargarPrecios").on("click", DescargarPrecio);
+
+             //VALIDACIONES DEL FORMULARIO
+              $('#formHospitales').formValidation({
+                   icon: {
+                       valid: 'glyphicon glyphicon-ok',
+                       invalid: 'glyphicon glyphicon-remove',
+                       validating: 'glyphicon glyphicon-refresh'
+                   },
+                   fields: {
+                       CODIGO: {
+                           validators: {
+                               notEmpty: {
+                                       message: '@PropertiesBlo.msgRequerido'
+                               },
+                               remote: {
+                                   url: '../LabExamenes/ValidaCod',
+                                   type: 'POST',
+                                   delay: 2000
+                               }
+                           }
+                    },
+                       NOMBRE: {
+                           validators: {
+                               notEmpty: {
+                                       message: '@PropertiesBlo.msgRequerido'
+                                    }
+                           }
+                    }
+
+                }
+             })
+
+             //<<<<<FormValidation - Inicio de eventos de validacion>>>>>>>>>>
+             .on('success.field.fv', function (e, data) {
+               var $parent = data.element.parents('.form-group');
+               $parent.removeClass('has-success');
+               data.element.data('fv.icon').hide();
+             })
+             .on('success.form.fv', function (e) {
+                 e.preventDefault();
+
+
+               var $form = $(e.target);
+               var bv = $form.data('formValidation');
+
+                 //Envio de datos
+               $.ajax({ url: $form.attr('action'), type: "POST", data: $form.serialize()})
+                   .done(function (data, textStatus, jqXHR) {
+                       $("#myModalHospital").modal("hide");
+                       Mensajes(data.mensaje);
+
+                       $.each(data.Hospitales, function (i, item) {
+                           $("#ID_HOSPITAL").append("<option value='" + item.ID + "'>" + item.NOMBRE + "</option>");
+                       });
+                       //Seleccionar valor predetermindo
+                       $("#ID_HOSPITAL").val(data.id);
+                       $("#ID_HOSPITAL").change();
+                   })
+                   .fail(function (data, textStatus, jqXHR) {
+                       $("#myModalHospital").modal("hide");
+                       $().toastmessage('showErrorToast', "@PropertiesBlo.msgFallo");
+                   });
+
+               });
+
+
+             //AL CERRAR EL MODAL SE REESTABLECN LOS VALORES
+             $('#myModalHospital').on('hide.bs.modal', function () {
+                   $('#formHospital').trigger("reset"); // Resetea los valores de todos campos
+                   $("#formHospital").formValidation('resetForm'); // Elimina las clases de validacion
+             })
+
+
+
+             //AGREGAR MAS HOSPITALES //EVENTOS DE BOTONES
+             //REALIZA LA LLAMADA A UN MODAL PARA UN NUEVO REGISTRO
+             function AddReasignacion(e) {
+                 $("#ID_EXAMEN_REA").val(e.data.record.ID);
+                 $("#ID_PACIENTE_REA").val();
+                 $("#ID_PACIENTE_REA").change();
+                 $("#myModalRea").modal("show");
+             }
+
+             //VALIDACIONES DEL FORMULARIO
+              $('#formRea').formValidation({
+                   icon: {
+                       valid: 'glyphicon glyphicon-ok',
+                       invalid: 'glyphicon glyphicon-remove',
+                       validating: 'glyphicon glyphicon-refresh'
+                   },
+                   fields: {
+                       ID_PACIENTE_REA: {
+                           validators: {
+                               notEmpty: {
+                                       message: '@PropertiesBlo.msgRequerido'
+                                    }
+                           }
+                    }
+
+                }
+             })
+
+             //<<<<<FormValidation - Inicio de eventos de validacion>>>>>>>>>>
+             .on('success.field.fv', function (e, data) {
+               var $parent = data.element.parents('.form-group');
+               $parent.removeClass('has-success');
+               data.element.data('fv.icon').hide();
+             })
+             .on('success.form.fv', function (e) {
+                 e.preventDefault();
+
+
+               var $form = $(e.target);
+               var bv = $form.data('formValidation');
+
+                 //Envio de datos
+               $.ajax({ url: $form.attr('action'), type: "POST", data: $form.serialize()})
+                   .done(function (data, textStatus, jqXHR) {
+                       $("#myModalRea").modal("hide");
+                       Mensajes(data.mensaje);
+                       grid.reload({ page: 1, idPaciente: $("#ID_PACIENTE").val() });
+                   })
+                   .fail(function (data, textStatus, jqXHR) {
+                       $("#myModalRea").modal("hide");
+                       $().toastmessage('showErrorToast', "@PropertiesBlo.msgFallo");
+                   });
+
+               });
+
+
+             //AL CERRAR EL MODAL SE REESTABLECN LOS VALORES
+              $('#myModalRea').on('hide.bs.modal', function () {
+                  $('#formRea').trigger("reset"); // Resetea los valores de todos campos
+                  $("#formRea").formValidation('resetForm'); // Elimina las clases de validacion
+             })
+
+             //Anular ENTER en etiquetas input
+            $('textarea').keypress(function (e) {
+                if (e.which == 13) {
+                    return false;
+                }
+            })
+
+            // PRECIO POR MUESTRA.
+            function PrecioExamen(muestra) {
+                Pace.ignore(function () {
+                    $.post('@Url.Action("PrecioExamen")', { muestra: muestra }, function (response) {
+
+                        $("#PRECIO_PAGO").val(response.valor);
+                        $('#formExamenes').formValidation('revalidateField', 'PRECIO_PAGO');
+                        distribuir_pago();
+                    }, 'json');
+                });
+            }
+
+
+            // PRECIO POR MUESTRA.
+            function CampaniasxTipoExamen(muestra, selectVal) {
+                Pace.ignore(function () {
+                       $.post('@Url.Action("GetCampaniasxTipoMuestra")', { id: muestra }, function (response) {
+
+                           $("#ID_CAMPANIA").empty();
+                           if (selectVal == 0)
+                               $("#ID_CAMPANIA").append("<option value='' selected >Ninguno ...</option>");
+                           else
+                               $("#ID_CAMPANIA").append("<option value=''>Ninguno ...</option>");
+
+                           $.each(response.lista, function (i, item) {
+                               $("#ID_CAMPANIA").append("<option value='" + item.ID + "'>" + item.NOMBRE + "</option>");
+                           });
+
+                           if (selectVal != 0) {
+                               //Seleccionar valor predetermindo
+                               $("#ID_CAMPANIA").val(selectVal);
+                               $("#ID_CAMPANIA").change();
+                           }
+                    }, 'json');
+                });
+            }
+
+        // DEPARTAMENTOS POR PAIS.
+        function DepartamentosXPais(pais, selectVal) {
+            Pace.ignore(function () {
+                $.post('@Url.Action("DepartamentosXPais")', { pais: pais }, function (response) {
+
+                    $("#ID_MUNICIPIO").empty();
+                    $("#ID_DEPARTAMENTO").empty();
+                    $.each(response.departamentos, function (i, item) {
+                        $("#ID_DEPARTAMENTO").append("<option value='" + item.ID + "'>" + item.DESCRIPCION + "</option>");
+                    });
+                    //Seleccionar valor predetermindo
+                    $("#ID_DEPARTAMENTO").val(selectVal);
+                    $("#ID_DEPARTAMENTO").change();
+
+                }, 'json');
+            });
+        }
+
+       // MUNICIPIOS POR DEPARTAMENTO
+        function MunicipiosXDepartamento(pais, depto, selectVal) {
+            Pace.ignore(function () {
+                $.post('@Url.Action("MunicipiosXDepartamento")', { pais: pais, depto: depto }, function (response) {
+
+                    $("#ID_MUNICIPIO").empty();
+                    $.each(response.municipios, function (i, item) {
+                        $("#ID_MUNICIPIO").append("<option value='" + item.ID + "'>" + item.DESCRIPCION + "</option>");
+                    });
+                    //Seleccionar valor predetermindo
+                    $("#ID_MUNICIPIO").val(selectVal);
+                    $("#ID_MUNICIPIO").change();
+
+                }, 'json');
+            });
+        }
+
+          // OBTENER DEPARTAMENTO,MUNICIPIO
+        function GetDetpMuni(pais, depto,municipio) {
+            Pace.ignore(function () {
+                $.post('@Url.Action("GetDetpMuni")', { pais: pais, depto: depto }, function (response) {
+
+                    $("#ID_DEPARTAMENTO").empty();
+                    $("#ID_MUNICIPIO").empty();
+
+                    $.each(response.departamentos, function (i, item) {
+                        $("#ID_DEPARTAMENTO").append("<option value='" + item.ID + "'>" + item.DESCRIPCION + "</option>");
+                    });
+
+                    $.each(response.municipios, function (i, item) {
+                        $("#ID_MUNICIPIO").append("<option value='" + item.ID + "'>" + item.DESCRIPCION + "</option>");
+                    });
+
+                    //Seleccionar valor predetermindo
+                    $("#ID_PAIS").val(pais);
+                    $("#ID_PAIS").change();
+                    $("#ID_DEPARTAMENTO").val(depto);
+                    $("#ID_DEPARTAMENTO").change();
+                    $("#ID_MUNICIPIO").val(municipio);
+                    $("#ID_MUNICIPIO").change();
+
+                    editando = false;
+
+                }, 'json');
+            });
+        }
+
+        //Asignacion de Select2 a una clase CSS
+        $(".select2-single").select2({
+            language: "es",
+            width: '100%'
+        });
+
+        // Anidando departamentos
+        $("#ID_PAIS").change(function () {
+            if (!editando)
+                DepartamentosXPais($(this).val(), 0);
+        });
+
+        // Anidando municipios
+        $("#ID_DEPARTAMENTO").change(function () {
+            if (!editando)
+                MunicipiosXDepartamento($("#ID_PAIS").val(), $(this).val(), 0);
+        });
+
+
+        //// Anidando precio
+        $("#ID_TIPO_MUESTRA").change(function () {
+            if (!editando) {
+                PrecioExamen($(this).val());
+                CampaniasxTipoExamen($(this).val(),0);
+            }
+        });
+
+
+        //// Anidando precio
+        $("#ID_CAMPANIA").change(function () {
+            if (!editando) {
+                if ($("#ID_CAMPANIA").val() == "") {
+                    $("#ID_TIPO_MUESTRA").change();
+
+                  //  $("#ESTADO_PAGO").val('@PAT_EXAMENES.PAGO_PENDIENTE');
+                    $("#ESTADO_PAGO").change();
+                    $('#formExamenes').formValidation('revalidateField', 'ID_METODOPAGO');
+                }
+                else {
+                    Pace.ignore(function () {
+                        $.post('@Url.Action("PrecioExamenCampania")', { idCampania: $("#ID_CAMPANIA").val() }, function (response) {
+                            $("#PRECIO_PAGO").val(response.valor);
+                            $('#formExamenes').formValidation('revalidateField', 'PRECIO_PAGO');
+                            distribuir_pago();
+
+                //            $("#ESTADO_PAGO").val('@PAT_EXAMENES.PAGO_TOTAL');
+                            $("#ESTADO_PAGO").change();
+                            $("#ID_METODOPAGO").val(7);
+                            $('#formExamenes').formValidation('revalidateField', 'ID_METODOPAGO');
+                        }, 'json');
+                    });
+                }
+            }
+        });
+
+         });
+    </script>
+}
+
+<!-- Content Header (Page header) -->
+<section class="content-header">
+    <h1>
+        EXAMENES DE: @ViewBag.nombrePaciente
+        <small>LABORATORIO</small>
+    </h1>
+</section>
+
+
+<!-- Main content -->
+<section class="content" style="padding-top:0; padding-bottom:0; ">
+    <div class="box box-primary" style="margin-bottom:0; ">
+        <div class="box-body">
+
+            <div class="row">
+                <div class="col-md-3">
+                    <button type="button" id="btnAgregarExamenes" class="btn btn-primary pull-left"><span class='glyphicon glyphicon-plus'></span>@PropertiesBlo.btnNuevo</button>
+                </div>
+            </div>
+            <div class="table-responsive" style="overflow-y: hidden; ">
+                @*Definicion de tabla y origen da datos (Metodo del controller)*@
+                <table id="gridExamenes" data-source="@Url.Action("GetExamenes")"></table>
+            </div>
+        </div>
+    </div><!-- /.box -->
+</section><!-- /.content -->
+<!--MODAL-->
+<div id='myModal' class='modal fade custom-width in' data-backdrop="static">
+    <div class="modal-dialog" style="width :80%">
+        <form id="formExamenes" action="/LabExamenes/Save" method="post">
+
+            <div class="panel panel-primary">
+                <div class="panel-heading">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">x</button>
+                    Examen
+                </div>
+                <div class="panel-body">
+                    <input id="ID" type="hidden" name="ID" value="">
+                    <input id="ID_PACIENTE" type="hidden" name="ID_PACIENTE" value="@ViewBag.ID_PACIENTE">
+                    <input id="REFERENCIA" type="hidden" name="REFERENCIA" value="">
+
+                    <div class="row">
+                        <div class="col-md-6">
+
+
+                            <div class="form-group">
+                                <label for="ID_HOSPITAL">Hospital:</label>
+                                <div class="input-group">
+                                    <select id=ID_HOSPITAL name=ID_HOSPITAL class="form-control select2-single">
+                                        <option value="">Seleccione ...</option>
+                                        @foreach (ADM_HOSPITALES item in (List<ADM_HOSPITALES>)ViewBag.hospitales)
+                                        {
+                                            <option value=@item.ID>@item.NOMBRE</option>
+                                        }
+                                    </select>
+                                    <span class="input-group-btn">
+                                        <button id="btnAgregarHospital" type="button" class="btn btn-success btn-flat">Nuevo</button>
+                                    </span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="EXPEDIENTE">Expediente:</label>
+                                    <input class="form-control " id="EXPEDIENTE" name="EXPEDIENTE" type="text" maxlength="8000">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="ID_TIPO_MUESTRA">Tipo de Muestra:</label>
+                                @*<div class="input-group">*@
+                                <select id=ID_TIPO_MUESTRA name=ID_TIPO_MUESTRA class="form-control select2-single">
+                                    <option value="">Seleccione ...</option>
+                                    @foreach (PAT_TIPO_MUESTRA item in (List<PAT_TIPO_MUESTRA>)ViewBag.tipoMuestras)
+                                    {
+                                        <option value=@item.ID>@item.NOMBRE</option>
+                                    }
+                                </select>
+                                @*<span class="input-group-btn">
+                                        <button id="btnAgregarTipoMuestra" type="button" class="btn btn-success btn-flat">Nuevo</button>
+                                    </span>*@
+                                @*</div>*@
+                            </div>
+
+                            <div class="form-group">
+                                <label for="ID_CAMPANIA">Campa a:</label>
+                                <select id=ID_CAMPANIA name=ID_CAMPANIA class="form-control select2-single">
+                                    <option value="">Ninguno ...</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="ID_SUCURSAL">Sucursal:</label>
+                                <select id=ID_SUCURSAL name=ID_SUCURSAL class="form-control select2-single">
+                                    <option value="">Seleccione ...</option>
+                                    @foreach (ADM_SUCURSALES item in (List<ADM_SUCURSALES>)ViewBag.sucursales)
+                                    {
+                                        <option value=@item.ID>@item.NOMBRE</option>
+                                    }
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="ID_CLIENTE">M dico Remitente:</label>
+                                <select id=ID_CLIENTE name=ID_CLIENTE class="form-control select2-single">
+                                    <option value="">Seleccione ...</option>
+                                    @foreach (ADM_CLIENTES item in (List<ADM_CLIENTES>)ViewBag.clientes)
+                                    {
+                                        <option value=@item.ID>@item.NOMBRE</option>
+                                    }
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="ID_PATOLOGO">Pat logo:</label>
+                                <select id=ID_PATOLOGO name=ID_PATOLOGO class="form-control select2-single">
+                                    <option value="">Seleccione ...</option>
+                                    @foreach (SEG_ROL_USUARIO item in (List<SEG_ROL_USUARIO>)ViewBag.patologos)
+                                    {
+                                        <option value=@item.ID>@item.NOMBRE</option>
+                                    }
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="ID_ASEGURADORA">Aseguradora:</label>
+                                <div class="input-group">
+                                    <select id=ID_ASEGURADORA name=ID_ASEGURADORA class="form-control select2-single">
+                                        <option value="0">Ninguno</option>
+                                        @foreach (ADM_ASEGURADORAS item in (List<ADM_ASEGURADORAS>)ViewBag.aseguradoras)
+                                        {
+                                            <option value=@item.ID>@item.NOMBRE</option>
+                                        }
+                                    </select>
+                                    <span class="input-group-btn">
+                                        <button id="btnDescargarPrecios" type="button" class="btn btn-warning btn-flat">Precios</button>
+                                    </span>
+                                </div>
+
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="DIAGNOSTICO_CLINICO">Diagn stico Cl nico:</label>
+                                <textarea class="form-control " id="DIAGNOSTICO_CLINICO" name="DIAGNOSTICO_CLINICO" type="text" rows="2" maxlength="8000"> </textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="HISTORIA_CLINICA">Historia Cl nica:</label>
+                                <textarea class="form-control " id="HISTORIA_CLINICA" name="HISTORIA_CLINICA" type="text" rows="2" maxlength="8000"> </textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="TRATAMIENTO">Tratamiento:</label>
+                                <textarea class="form-control " id="TRATAMIENTO" name="TRATAMIENTO" type="text" rows="2" maxlength="8000"> </textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="BIOPSIAS_PREVIAS">Biopsias Previas:</label>
+                                <textarea class="form-control " id="BIOPSIAS_PREVIAS" name="BIOPSIAS_PREVIAS" type="text" rows="3" maxlength="8000"> </textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="DESCRIPCION">Descripci n:</label>
+                                <textarea class="form-control " id="DESCRIPCION" name="DESCRIPCION" type="text" rows="3" maxlength="8000"> </textarea>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label for="PORCENTAJE_ASEGURADORA">Participaci n Aseguradora:</label>
+                                <input class="form-control porcent" id="PORCENTAJE_ASEGURADORA" name="PORCENTAJE_ASEGURADORA" type="text" maxlength="10" />
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label for="PAGO_CLIENTE">Pago Cliente:</label>
+                                <input class="form-control  currency" id="PAGO_CLIENTE" name="PAGO_CLIENTE" type="text" maxlength="10" />
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label for="PAGO_ASEGURADORA">Pago Aseguradora:</label>
+                                <input class="form-control currency " id="PAGO_ASEGURADORA" name="PAGO_ASEGURADORA" type="text" maxlength="10" />
+                            </div>
+                        </div>
+                        <hr />
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label for="ESTADO_PAGO">Estado de Pago:</label>
+                                <select id="ESTADO_PAGO" name="ESTADO_PAGO" class="form-control">
+                                    <option value="">Seleccione</option>
+                                    <option value="@PAT_EXAMENES.PAGO_PENDIENTE">No Pagado</option>
+                                    <option value="@PAT_EXAMENES.PAGO_PARCIAL">Pago Parcial</option>
+                                    <option value="@PAT_EXAMENES.PAGO_TOTAL">Pagado</option>
+
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label for="ID_METODOPAGO">Forma de Pago:</label>
+                                <select id=ID_METODOPAGO name=ID_METODOPAGO class="form-control">
+                                    <option value="">Seleccione ...</option>
+                                    @foreach (ADM_METODO_PAGO item in (List<ADM_METODO_PAGO>)ViewBag.metodosPagos)
+                                    {
+                                        <option value=@item.ID>@item.NOMBRE</option>
+                                    }
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label for="PRECIO_PAGO">Precio:</label>
+                                <input class="form-control currency " id="PRECIO_PAGO" name="PRECIO_PAGO" type="text" maxlength="10" />
+                            </div>
+                        </div>
+                        <hr />
+                    </div>
+
+
+                </div>
+                <div class="panel-footer text-right">
+                    <input id="ESTADO" type="hidden" name="ESTADO">
+
+                    <button class="btn btn-default" data-dismiss="modal">@PropertiesBlo.btnCancelar</button>
+                    <input type="button" id="btnGuardarExamenes" value="@PropertiesBlo.btnGuardar" class="btn btn-primary">
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+
+
+<!--MODAL-->
+<div id='myModalTipoMuestra' class='modal fade' data-backdrop="static">
+    <div class="modal-dialog">
+        <form id="formTipoMuestra" action="/LabExamenes/SaveTipoMuestra" method="post">
+
+            <div class="panel panel-primary">
+                <div class="panel-heading">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">x</button>
+                    Tipo de Muestra
+                </div>
+                <div class="panel-body">
+                    <input id="ID_MUESTRA" type="hidden" name="ID" value="0">
+
+                    <div class="form-group">
+                        <label for="NOMBRE">Nombre:</label>
+                        <textarea class="form-control " id="NOMBRE_MUESTRA" name="NOMBRE" type="text" rows="3" maxlength="250"> </textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="ID_TIPO_EXAMEN">Tipo de Examen:</label>
+                        <select id=ID_TIPO_EXAMEN name=ID_TIPO_EXAMEN class="form-control select2-single">
+                            <option value="">Seleccione ...</option>
+                            @foreach (PAT_TIPO_EXAMEN item in (List<PAT_TIPO_EXAMEN>)ViewBag.tipoExamen)
+                            {
+                                if (item.ACTIVO)
+                                {
+                                    <option value=@item.ID>@item.NOMBRE</option>
+                                }
+                            }
+                        </select>
+                    </div>
+
+                </div>
+                <div class="panel-footer text-right">
+                    <button class="btn btn-default" data-dismiss="modal">@PropertiesBlo.btnCancelar</button>
+                    <input type="submit" id="btnGuardarTipoMuestra" value="@PropertiesBlo.btnGuardar" class="btn btn-primary">
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+<!--MODAL-->
+<div id='myModalHospital' class='modal fade' data-backdrop="static">
+    <div class="modal-dialog">
+        <form id="formHospitales" action="/LabExamenes/SaveHospital" method="post">
+            <div class="panel panel-primary">
+                <div class="panel-heading">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">x</button>
+                    HOSPITALES
+                </div>
+                <div class="panel-body">
+                    <input id="ID_HOSPITAL" type="hidden" name="ID" value="">
+
+                    <div class="form-group">
+                        <label for="CODIGO">Codigo:</label>
+                        <input class="form-control " id="CODIGO" name="CODIGO" type="text" maxlength="15">
+                    </div>
+                    <div class="form-group">
+                        <label for="NOMBRE">Nombre:</label>
+                        <input class="form-control " id="NOMBRE_HOSPITAL" name="NOMBRE" type="text" maxlength="255">
+                    </div>
+                    <div class="form-group">
+                        <label for="ID_PAIS">Pais:</label>
+                        <select id=ID_PAIS name=ID_PAIS class="form-control select2-single">
+                            <option value="">Seleccione ...</option>
+                            @foreach (ADM_CAT_PAISES item in (List<ADM_CAT_PAISES>)ViewBag.pais)
+                            {
+                                <option value=@item.ID>@item.DESCRIPCION</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="ID_DEPARTAMENTO">Departamento:</label>
+                        <select id=ID_DEPARTAMENTO name=ID_DEPARTAMENTO class="form-control select2-single">
+                            <option value="">Seleccione ...</option>
+                            @foreach (ADM_CAT_DEPARTAMENTOS item in (List<ADM_CAT_DEPARTAMENTOS>)ViewBag.departamento)
+                            {
+                                <option value=@item.ID>@item.DESCRIPCION</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="ID_MUNICIPIO">Municipio:</label>
+                        <select id=ID_MUNICIPIO name=ID_MUNICIPIO class="form-control select2-single">
+                            <option value="">Seleccione ...</option>
+                            @foreach (ADM_CAT_MUNICIPIOS item in (List<ADM_CAT_MUNICIPIOS>)ViewBag.municipio)
+                            {
+                                <option value=@item.ID>@item.DESCRIPCION</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="DIRECCION">Direccion:</label>
+                        <textarea class="form-control " id="DIRECCION" name="DIRECCION" type="text" rows="3" maxlength="8000"> </textarea>
+                    </div>
+                </div>
+                <div class="panel-footer text-right">
+                    <button class="btn btn-default" data-dismiss="modal">@PropertiesBlo.btnCancelar</button>
+                    <input type="submit" id="btnGuardarHospitales" value="@PropertiesBlo.btnGuardar" class="btn btn-primary">
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!--MODAL-->
+<div id='myModalRea' class='modal fade' data-backdrop="static">
+    <div class="modal-dialog">
+        <form id="formRea" action="/LabExamenes/SaveReasignacion" method="post">
+            <div class="panel panel-primary">
+                <div class="panel-heading">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">x</button>
+                    Reasignaci n de Paciente
+                </div>
+                <div class="panel-body">
+                    <input id="ID_EXAMEN_REA" type="hidden" name="ID_EXAMEN_REA" value="">
+
+
+                    <div class="form-group">
+                        <label for="ID_PACIENTE_REA">Paciente:</label>
+                        <select id=ID_PACIENTE_REA name=ID_PACIENTE_REA class="form-control select2-single">
+                            <option value="">Seleccione ...</option>
+                            @foreach (PAT_PACIENTES item in (List<PAT_PACIENTES>)ViewBag.pacientes)
+                            {
+                                <option value=@item.ID>@item.NOMBRE</option>
+                            }
+                        </select>
+                    </div>
+                </div>
+                <div class="panel-footer text-right">
+                    <button class="btn btn-default" data-dismiss="modal">@PropertiesBlo.btnCancelar</button>
+                    <input type="submit" id="btnGuardarRea" value="@PropertiesBlo.btnGuardar" class="btn btn-primary">
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div id="Contenedor_VerSeguimiento"></div>
+
